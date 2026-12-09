@@ -39,7 +39,7 @@ Open the integration from **Tools** → **SoftMouse integration**. Until credent
 
 The **SoftMouse Integration** page holds your connection and import defaults. Credentials are personal (one SoftMouse account per BrainSTEM user) and stored encrypted.
 
-![The SoftMouse Integration credentials form before connecting: Username and Password, the subject naming convention and the Browse & Import defaults.]({{site.baseurl}}/assets/images/screenshots/softmouse-credentials.png)
+![The SoftMouse Integration credentials form before connecting: Username and Password, the subject naming convention and the Browse & Import defaults.]({{site.baseurl}}/assets/images/screenshots/softmouse-credentials.png){: width="1440" }
 {: .screenshot }
 *The SoftMouse Integration credentials form before connecting: Username and Password, the subject naming convention and the Browse & Import defaults.*
 

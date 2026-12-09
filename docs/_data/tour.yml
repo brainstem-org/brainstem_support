@@ -60,7 +60,7 @@ chapters:
     cues:
       - {t: 0.0, text: "Every record through the REST API, from Python or MATLAB", doc: "/api/", link: "Explore the API"}
       - {t: 6.2, text: "The AI assistant searches your records in plain language", doc: "/webinterface/ai-assistant/", link: "About the AI assistant"}
-      - {t: 15.0, text: "It answers with the matching records, within your permissions", doc: "/tutorials/working-with-ai/", link: "Working with AI"}
+      - {t: 15.0, text: "It answers with the matching records, within your permissions", doc: "/tutorials/ai-assistant/", link: "Try the AI assistant"}
   - file: "06-integrations.webm"
     poster: "06-integrations.jpg"
     title: "Integrations and import"

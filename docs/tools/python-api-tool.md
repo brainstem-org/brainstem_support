@@ -27,7 +27,7 @@ Version 2.1 addresses every resource of the current data model, including specim
 pip install brainstem_python_api_tools
 ```
 
-Python 3.8 or newer; the only dependency is `requests`.
+Python 3.10 or newer from version 2.2 on (2.1.1 is the last release for Python 3.8 and 3.9); the only dependency is `requests`.
 
 ## Authentication
 
@@ -63,7 +63,7 @@ Create a token on your [token page](https://www.brainstem.org/private/users/toke
 export BRAINSTEM_API_TOKEN="<token>"
 ```
 
-`BrainstemClient()` picks it up automatically. You can also pass it explicitly with `BrainstemClient(token="<token>")`. For how long a token stays valid, see [API authentication](/api/#authentication).
+`BrainstemClient()` picks it up automatically. You can also pass it explicitly with `BrainstemClient(token="<token>")`. For a script that only loads records, tick **Read only** when you create the token: `load` and the direct exports work, `save` and `delete` are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)). For how long a token stays valid, see [API authentication](/api/#authentication).
 
 ### Public data without an account
 {: .no_toc}

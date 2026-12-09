@@ -3,6 +3,7 @@ layout: default
 title: Get started!
 parent: Tutorials
 nav_order: 1
+nav_group: First steps
 ---
 
 # Get Started with BrainSTEM
@@ -26,7 +27,7 @@ This tutorial takes you from a new account to your first project, subject and se
 
 Your dashboard opens with a **Getting started** card that tracks the lab basics in three groups: **Collaborate** (join or create a group, invite your first teammate), **Prepare your environment** (add your first setup, behavioral assay, inventory and data storage) and **Structure your work** (create your first project, subject and session). The sections below follow the same three groups. Once you are done, remove the card with **Add widget** → **Manage widgets**.
 
-![The Getting started card with eight of nine steps done: the open step, Invite your first teammate, is at the top, and the completed steps are listed below in their three groups]({{site.baseurl}}/assets/images/screenshots/dashboard-getting-started.png)
+![The Getting started card with eight of nine steps done: the open step, Invite your first teammate, is at the top, and the completed steps are listed below in their three groups]({{site.baseurl}}/assets/images/screenshots/dashboard-getting-started.png){: width="450" }
 {: .screenshot }
 *The Getting started card with eight of nine steps done: the open step, Invite your first teammate, is at the top, and the completed steps are listed below in their three groups*
 
@@ -62,7 +63,7 @@ A project holds your subjects and sessions and decides who can see them.
 3. Enter the **Project name** and choose the **Authenticated groups** that should have access. The groups you select get Contributor access.
 4. Click **Create and continue**. Everything else can be filled in on the form that opens.
 
-![The add project form filled in: the project name and the authenticated groups, then Create and continue.]({{site.baseurl}}/assets/images/screenshots/get-started-project-form.png)
+![The add project form filled in: the project name and the authenticated groups, then Create and continue.]({{site.baseurl}}/assets/images/screenshots/get-started-project-form.png){: width="957" }
 {: .screenshot }
 *The add project form filled in: the project name and the authenticated groups, then Create and continue.*
 
@@ -77,7 +78,7 @@ A subject is one experimental animal.
 3. Enter the **Subject name**, choose your project under **Projects**, and set **Sex**, **Species** and **Status**. **Strain** is optional; its list shows only strains of the chosen species.
 4. Click **Create and continue**.
 
-![The add subject form filled in: name, project, sex, species, strain and status, then Create and continue.]({{site.baseurl}}/assets/images/screenshots/get-started-subject-form.png)
+![The add subject form filled in: name, project, sex, species, strain and status, then Create and continue.]({{site.baseurl}}/assets/images/screenshots/get-started-subject-form.png){: width="957" }
 {: .screenshot }
 *The add subject form filled in: name, project, sex, species, strain and status, then Create and continue.*
 
@@ -97,9 +98,9 @@ A session records one occasion with a subject: a recording, an imaging run, a tr
 3. Enter the **Session name**, set **Session type** to *Subject* (*Specimen* is for ex vivo material), choose your project under **Projects**, pick your subject under **Subjects** and set the **Status**.
 4. Click **Create and continue**. The session's behaviors, data acquisitions, manipulations and epochs are added on the tabs of the form that opens; the workflow tutorials show how.
 
-![The add session form: name, session type Subject and project, with the Subjects list open to pick the subjects of the session.]({{site.baseurl}}/assets/images/screenshots/get-started-session-form.png)
+![The add session form filled in: name, session type Subject, project, the subject and the status, then Create and continue.]({{site.baseurl}}/assets/images/screenshots/get-started-session-form.png){: width="957" }
 {: .screenshot }
-*The add session form: name, session type Subject and project, with the Subjects list open to pick the subjects of the session.*
+*The add session form filled in: name, session type Subject, project, the subject and the status, then Create and continue.*
 
 {% include walkthrough.html slug="get-started-create-session" caption="Creating a session: name, session type, project, the subjects it was run on and status; the video ends with the pointer on Create and continue." %}
 
@@ -113,7 +114,7 @@ All session fields are described on the [Session]({{site.baseurl}}/datamodel/ste
 
 ## Two shortcuts
 
-- **Find entries by asking.** The **AI assistant**, from the corner button on every private page, answers plain-language questions such as "Show sessions with silicon probe implants in the hippocampus". It only returns entries you may read and never changes anything. See [AI assistant]({{site.baseurl}}/webinterface/ai-assistant/).
+- **Find entries by asking.** The **AI assistant**, from the corner button on every private page, answers plain-language questions such as "Show sessions with silicon probe implants in the hippocampus". It only returns entries you may read and never changes anything. See the [AI Assistant]({{site.baseurl}}/tutorials/ai-assistant) tutorial.
 - **Already have data in spreadsheets?** The [import tool]({{site.baseurl}}/webinterface/import-tool/) creates subjects, sessions, procedures and other entries from a filled-in template.
 
 ## Next steps

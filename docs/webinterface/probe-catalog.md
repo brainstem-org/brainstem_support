@@ -3,7 +3,7 @@ layout: default
 title: Probe catalog
 parent: Assistants and references
 grand_parent: Web interface
-nav_order: 3
+nav_order: 4
 ---
 
 # Probe catalog
@@ -25,7 +25,7 @@ Silicon probes and ECoG arrays are recorded in BrainSTEM through the material ch
 
 Probe designs are consumables of the type **Silicon probe design** or **ECoG array design** (under **Resources** → **Consumables**). Each design carries the geometry of the probe in its type-specific details: number of shanks, shank length, width and pitch, number of channels, site layout and pitch, reference sites, and where available the individual site coordinates. Like all shared catalog entries they are visible to every user.
 
-![The top of a silicon probe design's details page: name, supplier, type and the type-specific details, such as the recording-site layout, the number of shanks and the shank dimensions.]({{site.baseurl}}/assets/images/screenshots/probe-catalog-page.png)
+![The top of a silicon probe design's details page: name, supplier, type and the type-specific details, such as the recording-site layout, the number of shanks and the shank dimensions.]({{site.baseurl}}/assets/images/screenshots/probe-catalog-page.png){: width="1440" }
 {: .screenshot }
 *The top of a silicon probe design's details page: name, supplier, type and the type-specific details, such as the recording-site layout, the number of shanks and the shank dimensions.*
 

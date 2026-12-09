@@ -38,6 +38,7 @@ The pages in this section describe each part of the interface. The four pages yo
 
 - [__AI assistant__]({{"webinterface/ai-assistant/"|absolute_url}}): The assistant drawer for searching your records in plain language, its settings and privacy
 - [__Atlases and coordinates__]({{"webinterface/atlases-and-coordinates/"|absolute_url}}): Coordinate systems, the atlas selector, brain region pickers and the coordinate viewer
+- [__Coordinate planner__]({{"webinterface/coordinate-planner/"|absolute_url}}): Trying coordinates in an atlas before surgery and creating a planned procedure from the plan
 - [__Probe catalog__]({{"webinterface/probe-catalog/"|absolute_url}}): Silicon probe and ECoG array designs as consumables, with schematics
 
 ### [Managing entries]({{"webinterface/managing-entries/"|absolute_url}})

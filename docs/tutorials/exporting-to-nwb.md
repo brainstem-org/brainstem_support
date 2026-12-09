@@ -3,6 +3,7 @@ layout: default
 title: Exporting to NWB
 parent: Tutorials
 nav_order: 11
+nav_group: Share and export
 ---
 
 # Exporting to NWB
@@ -179,4 +180,4 @@ Everything that could not be written is listed in the manifest with a reason.
 - **Prepare the metadata**: the converter can only write what BrainSTEM holds. The [Electrophysiology Workflow]({{site.baseurl}}/tutorials/electrophysiology-workflow) and [Ex vivo workflow]({{site.baseurl}}/tutorials/specimen-workflow) show which records to fill.
 - **Understand the export**: the [Exports]({{site.baseurl}}/api/export/) page describes the JSON format in full.
 - **Read the mapping**: the [brainstem-nwb]({{site.baseurl}}/tools/brainstem-nwb/) page has the table of what goes where, and `brainstem-nwb mapping` prints the full specification.
-- **Let an agent do it**: the `brainstem-export` [agent skill]({{site.baseurl}}/tools/agent-skills/) drives the converter from a plain-language request; see [Working with AI]({{site.baseurl}}/tutorials/working-with-ai).
+- **Let an agent do it**: the `brainstem-export` [agent skill]({{site.baseurl}}/tools/agent-skills/) drives the converter from a plain-language request; see [MCP Server and Agent Skills]({{site.baseurl}}/tutorials/mcp-server/#step-17-do-what-only-an-editor-can).

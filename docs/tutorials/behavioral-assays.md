@@ -3,6 +3,7 @@ layout: default
 title: Behavioral Assays
 parent: Tutorials
 nav_order: 4
+nav_group: Set up your lab
 ---
 # Behavioral Assays
 {: .no_toc}
@@ -31,7 +32,7 @@ The assay also names a **behavioral paradigm** from the shared taxonomy, so that
 1. Go to **Personal attributes** → **Behavioral assays** in the left menu.
 2. Click **Add behavioral assay**.
 
-![A behavioral assay's form: setup category and type, behavioral category and paradigm, licenses, visibility and description.]({{site.baseurl}}/assets/images/screenshots/behavioral-assay-form.png)
+![A behavioral assay's form: setup category and type, behavioral category and paradigm, licenses, visibility and description.]({{site.baseurl}}/assets/images/screenshots/behavioral-assay-form.png){: width="1440" }
 {: .screenshot }
 *A behavioral assay's form: setup category and type, behavioral category and paradigm, licenses, visibility and description.*
 

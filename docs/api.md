@@ -67,12 +67,12 @@ BrainSTEM uses **Personal Access Tokens** (PATs) for API authentication. Because
 |------------|----------|---------------|----------|
 | **Personal Access Token** | One year from creation. Using the token does not extend it; create a new one before it expires. | Web UI, or the device authorization flow built into the Python and MATLAB tools | Scripts, integrations, CLI tools, AI assistants |
 
-A user can hold up to 10 active tokens. Each token has a name, records when and from where it was last used, and can be revoked at any time. Revocation takes effect immediately. [Checking a token](#checking-a-token) shows when it expires.
+A user can hold up to 10 personal tokens. Each token has a name and an access level, **Read & write** or **Read only**, records when it was last used, and can be deleted at any time. Deleting takes effect immediately. [Checking a token](#checking-a-token) shows when it expires.
 
 ### Option 1: Create a token in the web UI
 {: .no_toc}
 
-Open your [API token management page](https://www.brainstem.org/private/users/tokens/) (Profile → **Security & access** → **API tokens**), click **Create New Personal Access Token**, enter a descriptive name such as "Analysis pipeline" and confirm. You are asked to confirm your password and 2FA code first. Copy the token right away; it is shown only once.
+Open your [API tokens page](https://www.brainstem.org/private/users/tokens/) (avatar menu → **Security & access** → **API tokens**) and click **Create token**. You are asked to confirm your password and 2FA code first. Enter a **Token name** such as "Analysis pipeline", tick **Read only** if the script only needs to read (see [Read-only tokens](#read-only-tokens)), and click **Create token**. Copy the token right away; it is shown only once.
 
 Use it as a bearer token:
 
@@ -82,7 +82,19 @@ curl -H "Authorization: Bearer $BRAINSTEM_API_TOKEN" \
 ```
 
 {: .important }
-> A token has no scopes: whoever holds it can read, change, delete and publish with all your rights until it expires a year later or you revoke it. Keep it out of shared code and notebooks, for example in the `BRAINSTEM_API_TOKEN` environment variable that all BrainSTEM tools read, and revoke it on your token page if it leaks.
+> Whoever holds a **Read & write** token can read, change, delete and publish with all your rights until it expires a year later or you delete it. A **Read only** token can read everything you can read, and nothing more. Keep every token out of shared code and notebooks, for example in the `BRAINSTEM_API_TOKEN` environment variable that all BrainSTEM tools read, and delete it on your token page if it leaks.
+
+### Read-only tokens
+{: .no_toc}
+
+A token created with **Read only** ticked "can read records you have access to, but cannot create, change, or delete them". Use one for everything that only reads: analysis scripts, dashboards, a pipeline that pulls metadata, a shared computer, an AI agent that searches and exports.
+
+- **What works:** every `GET` request on the private and public portals: lists, single records, the recent-activity feed, token information and direct exports (`GET .../export/`).
+- **What is refused:** every `POST`, `PUT`, `PATCH` and `DELETE`, whatever your role in the project. The answer is `403` with `"detail": "This token may only read: ..."`, and it comes before the request is looked at, so nothing is validated or changed. This includes requesting a background export job, which is a `POST`; use the direct export instead.
+- **Where it applies:** in the REST API, in the Python and MATLAB tools and the `brainstem` command line when they use the token (`BRAINSTEM_API_TOKEN`), and on the [MCP server](/api/mcp/#connecting), which then offers no writing tools.
+- **How to tell:** the token page shows **Access: Read only** or **Read & write** beside each token. The level is fixed when the token is created; to change it, create a new token and delete the old one.
+
+Tokens issued by the device authorization flow below are **Read & write**. For read-only access from a command-line tool, create a **Read only** token in the web UI and set it as `BRAINSTEM_API_TOKEN`.
 
 ### Option 2: Device authorization flow
 {: .no_toc}
@@ -91,7 +103,7 @@ The Python and MATLAB tools and the `brainstem` command line sign you in through
 
 In a headless environment (a server or a container without a browser) the tool prints the approval URL and a short code; open the URL on any device, enter the code and approve.
 
-A token obtained this way appears on your token page with the client name and a timestamp, has the same one-year lifetime, and can be revoked like any other. The requests behind the flow are described under [Device authorization protocol](#device-authorization-protocol), for authors of other clients.
+A token obtained this way appears on your token page under **Personal tokens** with the client name and a timestamp, has the same one-year lifetime, and can be deleted like any other. The requests behind the flow are described under [Device authorization protocol](#device-authorization-protocol), for authors of other clients.
 
 ### Checking a token
 {: .no_toc}
@@ -104,7 +116,8 @@ A token obtained this way appears on your token page with the client name and a 
 - **Python:** `BrainstemClient()` reads `BRAINSTEM_API_TOKEN`, then a cached token, and otherwise opens the browser; `BrainstemClient(headless=True)` prints the code instead. See the [Python API tool](/tools/python-api-tool/).
 - **MATLAB:** `BrainstemClient()` reads `BRAINSTEM_API_TOKEN`, then a cached token, and otherwise opens the browser. See the [MATLAB API tool](/tools/matlab-api-tool/).
 - **Web API tool:** uses your browser session; no token needed. See the [Web API tool](/tools/web-api-tool/).
-- **MCP and agent skills:** configure the bearer header once; see [MCP server](/api/mcp/) and [Agent skills](/tools/agent-skills/).
+- **MCP server:** sign in from the AI application, or send a token in the bearer header; see [MCP server](/api/mcp/#connecting).
+- **Agent skills:** `brainstem login` in your own terminal, or `BRAINSTEM_API_TOKEN`; see [Agent skills](/tools/agent-skills/#connecting-to-brainstem).
 
 Both clients and the NWB exporter also read `BRAINSTEM_API_URL` to talk to another server than `https://www.brainstem.org`.
 
@@ -113,8 +126,9 @@ Both clients and the NWB exporter also read `BRAINSTEM_API_URL` to talk to anoth
 
 - Never type your password into a script. Use the device flow or create a token in the web UI.
 - Keep tokens out of version control, logs and shared notebooks.
-- Give each script, machine and AI application its own named token so you can revoke one without touching the others.
-- Delete unused tokens on your [token management page](https://www.brainstem.org/private/users/tokens/).
+- Give each script, machine and AI application its own named token so you can delete one without touching the others.
+- Create the token **Read only** unless the script has to write.
+- Delete unused tokens on your [API tokens page](https://www.brainstem.org/private/users/tokens/).
 
 ### Device authorization protocol
 {: .no_toc}
@@ -208,7 +222,7 @@ Every resource has its own page with its fields, write rules, permissions and ex
 - **[Exports](/api/export/)**: a project or a session as one versioned JSON document.
 - **[Public schemas](/api/public-schemas/)**: the permanent URLs of every schema version.
 - **[Agent reference](/api/reference/)**: the server's own machine-readable description of its API.
-- **[MCP server](/api/mcp/)**: access to the data model and your records for AI applications such as Claude Code and Cursor.
+- **[MCP server](/api/mcp/)**: access to the data model and your records for AI applications such as Claude, ChatGPT and Cursor.
 
 ## Public vs private portals
 
@@ -371,7 +385,7 @@ Procedures, specimen procedures, sessions and breedings carry a `status` of `pla
 | `400` `{"field": [...]}` | validation failed | fix the named fields |
 | `400` `["Invalid nested filter field: x"]` | a filter followed a relation that is not nestable | filter by ids instead |
 | `401` | token missing, invalid, expired or revoked | sign in again or create a new token |
-| `403` | no permission for this record or action | ask a project manager for the role you need |
+| `403` | no permission for this record or action, or a write with a [read-only token](#read-only-tokens) | ask a project manager for the role you need, or use a **Read & write** token |
 | `404` | no such record, or not visible to you | the record may exist in a project you cannot read |
 | `409` | stale write (material lists) or export job not ready | re-read and retry, or wait |
 | `429` | rate limited | wait and retry; do not loop |

@@ -3,6 +3,7 @@ layout: default
 title: Manage Projects
 parent: Tutorials
 nav_order: 6
+nav_group: Set up your lab
 ---
 
 # Managing Projects
@@ -24,9 +25,9 @@ A project holds a study's subjects, sessions and procedures, and decides who can
 2. Open the project.
 3. Click **Manage**. The **Manage permissions** page opens. Everyone with access can open it; only Managers and Owners can change it.
 
-![The project's Manage permissions page: a member (Alex Sample, Contributor) and a group (SAMPLE Lab, Contributor, Manager and Owner) with their Contributor, Manager, Owner and Remove boxes, and the Invite user and Invite group buttons.]({{site.baseurl}}/assets/images/screenshots/project-manage-members.png)
+![The project's Manage permissions page: a member (Alex Sample, Contributor) and a group (Spatial Memory Lab, Contributor, Manager and Owner) with their Contributor, Manager, Owner and Remove boxes, and the Invite user and Invite group buttons.]({{site.baseurl}}/assets/images/screenshots/project-manage-members.png){: width="1440" }
 {: .screenshot }
-*The project's Manage permissions page: a member (Alex Sample, Contributor) and a group (SAMPLE Lab, Contributor, Manager and Owner) with their Contributor, Manager, Owner and Remove boxes, and the Invite user and Invite group buttons.*
+*The project's Manage permissions page: a member (Alex Sample, Contributor) and a group (Spatial Memory Lab, Contributor, Manager and Owner) with their Contributor, Manager, Owner and Remove boxes, and the Invite user and Invite group buttons.*
 
 ## Step 2: Invite your lab group
 

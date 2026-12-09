@@ -5,3 +5,11 @@
 <!-- For iPad <link rel="apple-touch-icon" sizes="72x72" href="https://support.brainstem.org/assets/images/BrainSTEMLogoFavicon72.png"> -->
 
 <!-- For iPad Retina display <link rel="apple-touch-icon" sizes="144x144" href="https://support.brainstem.org/assets/images/BrainSTEMLogoFavicon144.png"> -->
+
+<script>
+/* A click on a screenshot opens the picture itself, at full size, in a new tab. */
+document.addEventListener('click', function (event) {
+  var picture = event.target.closest && event.target.closest('.screenshot img, img.screenshot');
+  if (picture && !picture.closest('a')) { window.open(picture.currentSrc || picture.src, '_blank', 'noopener'); }
+});
+</script>

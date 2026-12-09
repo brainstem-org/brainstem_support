@@ -3,6 +3,7 @@ layout: default
 title: Share data publicly
 parent: Tutorials
 nav_order: 10
+nav_group: Share and export
 ---
 
 # Sharing Data Publicly in BrainSTEM
@@ -62,7 +63,7 @@ You need Owner on the project.
 3. Click the **Edit** button to access the project settings
 4. In **Project visibility**, switch from **Private** to **Public**
 
-![The project Edit form: switching Project visibility to Public opens the "Make this project public?" dialog]({{site.baseurl}}/assets/images/screenshots/project-public-access-dialog.png)
+![The project Edit form: switching Project visibility to Public opens the "Make this project public?" dialog]({{site.baseurl}}/assets/images/screenshots/project-public-access-dialog.png){: width="1440" }
 {: .screenshot }
 *The project Edit form: switching **Project visibility** to **Public** opens the "Make this project public?" confirmation dialog*
 
@@ -72,7 +73,7 @@ You need Owner on the project.
 
 **What happens after making a project public:**
 - The project appears on the **public portal** at [www.brainstem.org/public](https://www.brainstem.org/public/), which needs no account. Visitors get read-only lists and details pages; filters, column settings, exports and bulk actions are reserved for signed-in users.
-- Anyone can read the project through the **public API** at `https://www.brainstem.org/api/public/...` without a token, and MCP clients without a token see it too (see [MCP server]({{site.baseurl}}/api/mcp/)).
+- Anyone can read the project through the **public API** at `https://www.brainstem.org/api/public/...` without a token, and AI applications read it without an account through the public MCP address (see [MCP server]({{site.baseurl}}/api/mcp/#connecting)).
 - The **Interactive data model** on the public portal (`/public/datamodel/`) still requires signing in; the copy on this site at [Interactive data model]({{site.baseurl}}/datamodel/?view=interactive) does not.
 - Anonymous visitors do not see planned entries (see above).
 

@@ -3,6 +3,7 @@ layout: default
 title: Lab Infrastructure
 parent: Tutorials
 nav_order: 3
+nav_group: Set up your lab
 ---
 
 # Setting Up Lab Infrastructure in BrainSTEM
@@ -39,7 +40,7 @@ Equipment and stock point to entries of the shared catalogs: a **hardware device
 
 ## Step 1: Create the setups
 
-![A setup's form: name, setup category and type, location, visibility, description, image and specifications; its equipment is a separate tab.]({{site.baseurl}}/assets/images/screenshots/setup-form.png)
+![A setup's form: name, setup category and type, location, visibility, description, image and specifications; its equipment is a separate tab.]({{site.baseurl}}/assets/images/screenshots/setup-form.png){: width="1440" }
 {: .screenshot }
 *A setup's form: name, setup category and type, location, visibility, description, image and specifications; its equipment is a separate tab.*
 
@@ -62,9 +63,9 @@ The setup categories are In Vitro, Ex Vivo, Anesthetized In Vivo, Head-Fixed Awa
 
 ## Step 2: Add equipment to the setups
 
-![An equipment entry's form: an amplifier in a setup, with its hardware device, date and coordinates.]({{site.baseurl}}/assets/images/screenshots/equipment-form.png)
+![An equipment entry's form: a data acquisition system in a setup, with its hardware device, date and coordinates.]({{site.baseurl}}/assets/images/screenshots/equipment-form.png){: width="1440" }
 {: .screenshot }
-*An equipment entry's form: an amplifier in a setup, with its hardware device, date and coordinates.*
+*An equipment entry's form: a data acquisition system in a setup, with its hardware device, date and coordinates.*
 
 1. Go to **Personal attributes** → **Setups** → **Equipment** and click **Add equipment**.
 2. Enter the **Equipment name** "Neuropixels System", select the **Type of equipment** "Data acquisition system" and the **Setup** "Theta Maze Rig".
@@ -95,7 +96,7 @@ Field definitions are on the [Inventories]({{site.baseurl}}/datamodel/personal_a
 
 ## Step 4: Add a consumable stock
 
-![A consumable stock entry's form (here a NeuroNexus silicon probe from the demo data): inventory, dates, status, storage and the type-specific details.]({{site.baseurl}}/assets/images/screenshots/consumable-stock-form.png)
+![A consumable stock entry's form (here a NeuroNexus silicon probe from the demo data): inventory, dates, status, storage and the type-specific details.]({{site.baseurl}}/assets/images/screenshots/consumable-stock-form.png){: width="1440" }
 {: .screenshot }
 *A consumable stock entry's form (here a NeuroNexus silicon probe from the demo data): inventory, dates, status, storage and the type-specific details.*
 

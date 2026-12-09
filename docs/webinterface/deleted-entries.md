@@ -47,7 +47,7 @@ The **Deleted {plural}** page lists the entries you may restore, 50 per page, wi
 
 Click **Review** on a deleted entry. The **Recover {entry}** page says: "Review the deleted entry below. Recover restores the object and its tracked related records." It shows the **Deleted Entry**, its **Recoverable Fields**, the **Previous Version** and the **Differences From Previous Version**. Click **Recover** to restore it, or **Cancel**.
 
-![Recovering a deleted session: the fields that will come back, the previous version, and the differences; Recover restores it.]({{site.baseurl}}/assets/images/screenshots/deleted-entries-recover-page.png)
+![Recovering a deleted session: the fields that will come back, the previous version, and the differences; Recover restores it.]({{site.baseurl}}/assets/images/screenshots/deleted-entries-recover-page.png){: width="1440" }
 {: .screenshot }
 *Recovering a deleted session: the fields that will come back, the previous version, and the differences; Recover restores it.*
 

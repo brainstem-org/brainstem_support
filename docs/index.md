@@ -31,7 +31,7 @@ Whether you run a small lab or manage large collaborative projects, BrainSTEM pr
 - **Collaboration and compliance**: object-level permissions through projects and groups, procedure episodes with severity classifications, licenses and protocols, and planned records.
 - **Shared resources and taxonomies**: a catalog of consumables (including hundreds of silicon probe and ECoG array designs), hardware devices and suppliers; species, strains, atlases with brain-region trees and coordinate previews; new entries can be submitted with an RRID or DOI.
 - **Open science**: one-click public sharing of projects, a public portal and API, versioned JSON exports, STAR Methods reports, and conversion to NWB files for DANDI.
-- **Programmable and AI ready**: a REST API with Python and MATLAB tools, permanent URLs for every schema version and a machine-readable reference generated from the server; an in-app assistant that searches your records, an MCP server for Claude, Cursor and other assistants, and agent skills for coding agents, all bound by your permissions.
+- **Programmable and AI ready**: a REST API with Python and MATLAB tools, permanent URLs for every schema version and a machine-readable reference generated from the server; an in-app assistant that searches your records, an MCP server for Claude, ChatGPT, Cursor and other AI applications, and agent skills for coding agents, all bound by your permissions.
 - **Integrations and import**: batch entry checked row by row, CSV import with a template for every record type, SoftMouse colony import, and an interactive data model to explore how everything connects.
 {: .tour-features }
 
@@ -60,7 +60,7 @@ New to BrainSTEM? The tutorials guide you from account creation to complete expe
 - [Ex vivo workflows with specimen sets, specimen procedures and slice sessions]({{ "/tutorials/specimen-workflow/"|absolute_url}})
 - [Public data sharing]({{ "/tutorials/sharing-project-publicly/"|absolute_url}}), [exports and NWB conversion]({{ "/tutorials/exporting-to-nwb/"|absolute_url}})
 - [Submitting resources and taxonomies]({{ "/tutorials/submit-resource-and-taxonomies/"|absolute_url}})
-- [Working with the AI assistant, the MCP server and agent skills]({{ "/tutorials/working-with-ai/"|absolute_url}})
+- [Finding entries with the AI assistant]({{ "/tutorials/ai-assistant/"|absolute_url}}), and [BrainSTEM in Claude, ChatGPT and your editor with the MCP server and agent skills]({{ "/tutorials/mcp-server/"|absolute_url}})
 
 [Get started tutorial]({{ "/tutorials/get_started/"|absolute_url}}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2}
 [View all tutorials]({{ "/tutorials/"|absolute_url}}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2}

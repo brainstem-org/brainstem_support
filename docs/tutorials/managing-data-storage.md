@@ -3,6 +3,7 @@ layout: default
 title: Managing Data Storage
 parent: Tutorials
 nav_order: 5
+nav_group: Set up your lab
 ---
 
 # Managing Data Storage
@@ -30,7 +31,7 @@ A session names its data storage, and the project, subject and session each carr
 
 ## Step 1: Create the data storage
 
-![A data storage's form: name, location, description, the data organization rows and the data protocols with their public access value.]({{site.baseurl}}/assets/images/screenshots/data-storage-form.png)
+![A data storage's form: name, location, description, the data organization rows and the data protocols with their public access value.]({{site.baseurl}}/assets/images/screenshots/data-storage-form.png){: width="1440" }
 {: .screenshot }
 *A data storage's form: name, location, description, the data organization rows and the data protocols with their public access value.*
 

@@ -26,7 +26,7 @@ Long forms are split into tabs. The first tab holds the general fields; further 
 - Procedure, specimen procedure and experimental interface: **Materials**, and on implant procedures **Experimental interfaces (N)**.
 - Subject: procedures, episodes and subject logs with quick-log buttons.
 
-![A procedure's General tab: type, date, subject, episode, setup, equipment, atlas, target regions, licenses, protocol, performer and status; Materials and Experimental interfaces are tabs.]({{site.baseurl}}/assets/images/screenshots/forms-procedure-general.png)
+![A procedure's General tab: type, date, subject, episode, setup, equipment, atlas, target regions, licenses, protocol, performer and status; Materials and Experimental interfaces are tabs.]({{site.baseurl}}/assets/images/screenshots/forms-procedure-general.png){: width="1440" }
 {: .screenshot }
 *A procedure's General tab: type, date, subject, episode, setup, equipment, atlas, target regions, licenses, protocol, performer and status; Materials and Experimental interfaces are tabs.*
 
@@ -40,7 +40,7 @@ Dropdowns for related entries are searchable: click the field and type to filter
 - Plus **Add another {entry type}** opens an empty form for a new entry in a popup. The popup inherits the filters of the parent form, for example the selected species.
 - Eye **View selected {entry type}** opens the selected entry read-only.
 
-![Chained selectors: the Strain list offers only strains of the chosen species.]({{site.baseurl}}/assets/images/screenshots/forms-chained-selector.png)
+![Chained selectors: the Strain list offers only strains of the chosen species.]({{site.baseurl}}/assets/images/screenshots/forms-chained-selector.png){: width="1440" }
 {: .screenshot }
 *Chained selectors: the Strain list offers only strains of the chosen species.*
 
@@ -139,7 +139,7 @@ Templates copy the type, details, coordinates, equipment, target regions, licens
 
 ## Duplication
 
-![Guided duplicate page of a subject: name field with (Copy), the Copy as a plan option, the related-record checkboxes with counts (here Procedures and Subject logs ticked), and the Back and Check copy buttons]({{site.baseurl}}/assets/images/screenshots/forms-duplication-page.png)
+![Guided duplicate page of a subject: name field with (Copy), the Copy as a plan option, the related-record checkboxes with counts (here Procedures and Subject logs ticked), and the Back and Check copy buttons]({{site.baseurl}}/assets/images/screenshots/forms-duplication-page.png){: width="1440" }
 {: .screenshot }
 *Guided duplicate page of a subject: name field with (Copy), the Copy as a plan option, the related-record checkboxes with counts (here Procedures and Subject logs ticked), and the Back and Check copy buttons*
 
@@ -166,7 +166,7 @@ Projects, setups, inventories, protocols, licenses and behavioral assays have a 
 {: .warning }
 > Making a project public makes all its related content visible to everyone, including anonymous visitors: its subjects, sessions and the modules recorded in them. Templates shared with the project become visible read-only as well. See [Public data]({{"publicdata/"|absolute_url}}) for exactly what becomes public.
 
-![Switching a project to Public asks for confirmation before anything is shared.]({{site.baseurl}}/assets/images/screenshots/project-public-access-dialog.png)
+![Switching a project to Public asks for confirmation before anything is shared.]({{site.baseurl}}/assets/images/screenshots/project-public-access-dialog.png){: width="1440" }
 {: .screenshot }
 *Switching a project to Public asks for confirmation before anything is shared.*
 

@@ -24,7 +24,7 @@ Anonymous visitors to the public portal see a reduced list view without filters,
 
 Above the table you find:
 
-![The procedures list with its toolbar: search, Filters, Columns and the filter chips.]({{site.baseurl}}/assets/images/screenshots/list-view-procedures.png)
+![The procedures list with its toolbar: search, Filters, Columns and the filter chips.]({{site.baseurl}}/assets/images/screenshots/list-view-procedures.png){: width="1440" }
 {: .screenshot }
 *The procedures list with its toolbar: search, Filters, Columns and the filter chips.*
 
@@ -82,7 +82,7 @@ Click the **Anatomical region** pill to open the **Anatomical regions filter** d
 - **Show only available regions** hides regions with no data; a **Refresh availability** button recounts. Dots mark **Data available** and **Data available in subregions**.
 - Up to 50 regions can be selected at once.
 
-![The Anatomical regions filter dialog of the procedures list: atlas choice, region search, the region tree, and the subregion and availability options.]({{site.baseurl}}/assets/images/screenshots/list-view-region-filter-dialog.png)
+![The Anatomical regions filter dialog of the procedures list: atlas choice, region search, the region tree, and the subregion and availability options.]({{site.baseurl}}/assets/images/screenshots/list-view-region-filter-dialog.png){: width="1440" }
 {: .screenshot }
 *The Anatomical regions filter dialog of the procedures list: atlas choice, region search, the region tree, and the subregion and availability options.*
 
@@ -104,7 +104,7 @@ The values of filters, the search term, the sort order and the page number are s
 
 The **Filter by active projects** switch (shown as **Active projects** when space is short) appears in the toolbar of project-scoped lists: sessions, subjects, projects, cohorts, collections, breedings, specimens, specimen sets, procedures, data acquisitions, manipulations, episodes, interfaces, templates and logs. It also appears in the dashboard tools bar.
 
-![Manage active projects: choose the projects you are working on; lists and selectors can then be narrowed to them.]({{site.baseurl}}/assets/images/screenshots/list-view-active-projects.png)
+![Manage active projects: choose the projects you are working on; lists and selectors can then be narrowed to them.]({{site.baseurl}}/assets/images/screenshots/list-view-active-projects.png){: width="1440" }
 {: .screenshot }
 *Manage active projects: choose the projects you are working on; lists and selectors can then be narrowed to them.*
 
@@ -143,7 +143,7 @@ Lists show 50 entries per page with page links at the bottom. The page size cann
 
 Hover over a row to reveal its actions: **Edit**, **Quick edit** (a popup with the most used fields of sessions, subjects and personal attributes), **View only** (eye icon, when you cannot change the entry) and a **More actions** menu with **Duplicate**, **Create template** and **Delete**.
 
-![A row's actions in the procedures list: the pencil opens the form, and More actions offers Duplicate, Create template and Delete.]({{site.baseurl}}/assets/images/screenshots/list-view-row-actions.png)
+![A row's actions in the procedures list: the pencil opens the form, and More actions offers Duplicate, Create template and Delete.]({{site.baseurl}}/assets/images/screenshots/list-view-row-actions.png){: width="1440" }
 {: .screenshot }
 *A row's actions in the procedures list: the pencil opens the form, and More actions offers Duplicate, Create template and Delete.*
 
@@ -165,7 +165,7 @@ Tick the checkboxes of several rows and pick an action from the dropdown (privat
 | **Mark selected planned specimen procedures as performed** | Specimen procedures |
 | **Mark selected planned breedings as started** | Breedings |
 
-![The bulk actions dropdown of the subjects list: assign the selected subjects to a project or a cohort, enroll planned subjects, delete or export the selected entries, then Go.]({{site.baseurl}}/assets/images/screenshots/list-view-bulk-actions.png)
+![The bulk actions dropdown of the subjects list: assign the selected subjects to a project or a cohort, enroll planned subjects, delete or export the selected entries, then Go.]({{site.baseurl}}/assets/images/screenshots/list-view-bulk-actions.png){: width="1347" }
 {: .screenshot }
 *The bulk actions dropdown of the subjects list: assign the selected subjects to a project or a cohort, enroll planned subjects, delete or export the selected entries, then Go.*
 

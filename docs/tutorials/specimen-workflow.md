@@ -3,6 +3,7 @@ layout: default
 title: Ex vivo workflow
 parent: Tutorials
 nav_order: 9
+nav_group: Record a complete experiment
 ---
 
 # Ex vivo: slices, sections and cultures
@@ -105,7 +106,7 @@ Sessions have a **Session type**: **Subject** sessions take subjects, **Specimen
 
 1. Go to **Sessions** and click **Add session**.
 
-![A specimen-based session's form: session type Specimen with the specimen set it was recorded on.]({{site.baseurl}}/assets/images/screenshots/specimen-session-form.png)
+![A specimen-based session's form: session type Specimen with the specimen set it was recorded on.]({{site.baseurl}}/assets/images/screenshots/specimen-session-form.png){: width="1440" }
 {: .screenshot }
 *A specimen-based session's form: session type Specimen with the specimen set it was recorded on.*
 
@@ -206,7 +207,7 @@ Fixation (immersion) has no type-specific fields; its duration and temperature a
 4. On the **Materials** tab the type declares its roles. Add the required **Fixative** (for example 4% PFA from your consumable stock) and optionally a **Buffer**, a **Wash solution** and a **Storage medium**.
 5. Fixation has two stage types, **Fixation** and **Wash**. Click **+ Add stage** to record each step with its conditions (for the Fixation stage: **Applied/contact duration** 24 h, **Applied/contact temperature** 4 °C, **Agitation** Static), and set the **Stage** of each material to the step it took part in. Materials that belong to no step go under **Whole procedure**.
 
-![The Materials tab of a fixation by immersion: the Fixation stage (24 h, 4 °C, static, 20 mL) with its fixative, a 16% paraformaldehyde solution diluted from consumable stock, and Whole procedure for materials not tied to one stage.]({{site.baseurl}}/assets/images/screenshots/specimen-procedure-materials.png)
+![The Materials tab of a fixation by immersion: the Fixation stage (24 h, 4 °C, static, 20 mL) with its fixative, a 16% paraformaldehyde solution diluted from consumable stock, and Whole procedure for materials not tied to one stage.]({{site.baseurl}}/assets/images/screenshots/specimen-procedure-materials.png){: width="1009" }
 {: .screenshot }
 *The Materials tab of a fixation by immersion: the Fixation stage (24 h, 4 °C, static, 20 mL) with its fixative, a 16% paraformaldehyde solution diluted from consumable stock, and Whole procedure for materials not tied to one stage.*
 
@@ -232,9 +233,9 @@ Antibodies from the catalog carry their RRID, which the STAR Methods report and 
 
 Record **Sectioning** or **Cryosectioning** on the fixed set. Then create a new specimen set of type **Section series** with **Source specimen set** pointing to the slice series. The new set starts from the conditions of its source.
 
-![A specimen set's full form, as it opens after Create and continue: a coronal section series with its type, status, subject, source specimen set, starting conditions, quality, item count, target regions, dates, storage and the type-specific details.]({{site.baseurl}}/assets/images/screenshots/specimen-set-form.png)
+![The lineage fields of a specimen set's form (here a section series): type and status, the subject and the source specimen set, the starting conditions, quality and item count.]({{site.baseurl}}/assets/images/screenshots/specimen-set-form.png){: width="1006" }
 {: .screenshot }
-*A specimen set's full form, as it opens after Create and continue: a coronal section series with its type, status, subject, source specimen set, starting conditions, quality, item count, target regions, dates, storage and the type-specific details.*
+*The lineage fields of a specimen set's form (here a section series): type and status, the subject and the source specimen set, the starting conditions, quality and item count.*
 
 ## What you have now
 

@@ -36,7 +36,7 @@ The header of a details page offers, depending on the model and your permissions
 | **Export** | Download dropdown, see below |
 | **Planned** pill | Shown while the entry is planned; the transition buttons (**Mark as performed** and others) are on its form. See [Planning]({{"webinterface/planning/"|absolute_url}}) |
 
-![A session's details page: history, API, Graph, Duplicate, Export and Edit in the header, the related entries as tabs.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-session.png)
+![A session's details page: history, API, Graph, Duplicate, Export and Edit in the header, the related entries as tabs.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-session.png){: width="1440" }
 {: .screenshot }
 *A session's details page: history, API, Graph, Duplicate, Export and Edit in the header, the related entries as tabs.*
 
@@ -65,7 +65,7 @@ Hovering over a chip or a name shows a summary popup of that entry.
 
 The **Graph** button opens the entry in the **Data graph**: your entries counted in boxes by kind, narrowed to what belongs to or is linked to the selected entry. Open a box to list its entries; pick an entry to narrow every count to it. The data graph is also reachable from **Tools** → **Data graph**, and the full model diagram from **Help & Documentation** → **Interactive data model**. A self-hosted version of the diagram is available on this site at [Interactive data model]({{"datamodel/"|absolute_url}}?view=interactive).
 
-![The data graph for a session: every kind of entry it belongs to or links to, counted, with the session's details on the right.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-data-graph.png)
+![The data graph for a session: every kind of entry it belongs to or links to, counted, with the session's details on the right.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-data-graph.png){: width="1440" }
 {: .screenshot }
 *The data graph for a session: every kind of entry it belongs to or links to, counted, with the session's details on the right.*
 
@@ -73,7 +73,7 @@ The **Graph** button opens the entry in the **Data graph**: your entries counted
 
 The history icon opens the list of saved revisions of the entry with **Date/time**, **User** and **Action** (for example "Changed name, description.", "Updated via API." or a planning transition). Choose a revision to see it and revert to it. The history is available to users with change permission on the entry; on projects it is limited to project owners. Subjects, sessions and specimen sets also link to their history from the change form.
 
-![The change history of an entry: when it changed, by whom and why; choose a date to see or revert to that version.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-history.png)
+![The change history of an entry: when it changed, by whom and why; choose a date to see or revert to that version.]({{site.baseurl}}/assets/images/screenshots/single-entry-view-history.png){: width="1440" }
 {: .screenshot }
 *The change history of an entry: when it changed, by whom and why; choose a date to see or revert to that version.*
 

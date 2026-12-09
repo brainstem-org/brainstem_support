@@ -30,7 +30,7 @@ The private dashboard starts with three columns:
 | Middle | **Latest changes**, **Subjects**, **Inventories**, **Hardware device statistics** |
 | Right | **Subject status**, **Sessions**, **Setups**, **Strain statistics** |
 
-![The dashboard: Getting started, Latest changes and Subject status at the top, then widgets for projects, sessions, subjects, data storage, setups and consumable statistics.]({{site.baseurl}}/assets/images/screenshots/dashboard-overview.png)
+![The dashboard: Getting started, Latest changes and Subject status at the top, then widgets for projects, sessions, subjects, data storage, setups and consumable statistics.]({{site.baseurl}}/assets/images/screenshots/dashboard-overview.png){: width="1440" }
 {: .screenshot }
 *The dashboard: Getting started, Latest changes and Subject status at the top, then widgets for projects, sessions, subjects, data storage, setups and consumable statistics.*
 
@@ -81,9 +81,9 @@ The **Latest changes** widget lists recent changes across the projects you can r
 
 Click the clock icon in the header (on mobile: **Tools** → **Recent activity**) to open the **Recent Activity** dialog. It lists the changes you are allowed to see, 50 at a time, with a **Load More** button. Each card shows the record type and a link to the entry, when it was created or updated, who made the change, a **New** or **Changed** tag and a **Changes:** summary of up to six fields.
 
-![Recent Activity: changes across your projects, filtered by who, when, kind of record and kind of change.]({{site.baseurl}}/assets/images/screenshots/dashboard-recent-activity.png)
+![Recent Activity, here showing My Changes: changes across your projects, filtered by who, when, kind of record and kind of change.]({{site.baseurl}}/assets/images/screenshots/dashboard-recent-activity.png){: width="1440" }
 {: .screenshot }
-*Recent Activity: changes across your projects, filtered by who, when, kind of record and kind of change.*
+*Recent Activity, here showing My Changes: changes across your projects, filtered by who, when, kind of record and kind of change.*
 
 Filters at the top of the dialog:
 

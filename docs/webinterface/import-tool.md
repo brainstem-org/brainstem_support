@@ -29,7 +29,7 @@ For colony data from SoftMouse use the [SoftMouse integration]({{"webinterface/s
 
 Batch entry is a spreadsheet-like grid with dropdowns, date pickers and tag editors. Nothing is written until you validate the rows and confirm the import.
 
-![Batch entry for subjects after Validate current tab: one new row, one that already exists, and one blocked because a required field is missing; the summary line counts them.]({{site.baseurl}}/assets/images/screenshots/import-tool-batch-grid.png)
+![Batch entry for subjects after Validate current tab: one new row, one that already exists, and one blocked because a required field is missing; the summary line counts them.]({{site.baseurl}}/assets/images/screenshots/import-tool-batch-grid.png){: width="1440" }
 {: .screenshot }
 *Batch entry for subjects after Validate current tab: one new row, one that already exists, and one blocked because a required field is missing; the summary line counts them.*
 
@@ -108,7 +108,7 @@ Click **Validate current tab**. Every row gets a status pill and the panel shows
 
 The **CSV import** tab has three sections: **Projects**, **Subjects** and **Sessions**. Each section offers templates, a field reference and an upload area.
 
-![The CSV import tab: the three steps (download a template, prepare your data, upload and review), the recommended order (projects, subjects, sessions, then related data), and the Projects section with its template, field reference and upload area.]({{site.baseurl}}/assets/images/screenshots/import-tool-csv.png)
+![The CSV import tab: the three steps (download a template, prepare your data, upload and review), the recommended order (projects, subjects, sessions, then related data), and the Projects section with its template, field reference and upload area.]({{site.baseurl}}/assets/images/screenshots/import-tool-csv.png){: width="1440" }
 {: .screenshot }
 *The CSV import tab: the three steps (download a template, prepare your data, upload and review), the recommended order (projects, subjects, sessions, then related data), and the Projects section with its template, field reference and upload area.*
 

@@ -47,7 +47,7 @@ client = BrainstemClient();                     % picks it up automatically
 client = BrainstemClient('token', '<token>');   % or pass it directly
 ```
 
-For how long a token stays valid, see [API authentication](/api/#authentication). The client warns when fewer than 15 days remain.
+For how long a token stays valid, see [API authentication](/api/#authentication). The client warns when fewer than 15 days remain. For a script that only loads records, tick **Read only** when you create the token: loading and the direct exports work, saving and deleting are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)).
 
 ### Interactive sign-in (desktop MATLAB)
 {: .no_toc}

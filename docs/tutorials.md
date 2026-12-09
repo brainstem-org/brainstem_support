@@ -42,9 +42,16 @@ Pick the workflow closest to your own experiments; each one goes from subject to
 - [**Share data publicly**]({{site.baseurl}}/tutorials/sharing-project-publicly/): Make a project and its personal attributes public, and what the public portal shows.
 - [**Exporting to NWB**]({{site.baseurl}}/tutorials/exporting-to-nwb/): Download a project or session export and convert it to NWB files with brainstem-nwb.
 
+### 5. Work with AI
+{: .no_toc}
+
+Both tutorials ask about the records of the Ephys Workflow; your own records work as well.
+
+- [**AI Assistant**]({{site.baseurl}}/tutorials/ai-assistant/): Find entries by asking in plain language in the web interface, narrow the result with follow-up questions and hand it to the list view.
+- [**MCP Server and Agent Skills**]({{site.baseurl}}/tutorials/mcp-server/): Connect Claude, ChatGPT, Cursor or VS Code with one sign-in, then let it explain the data model, answer questions across your records, draft text and create records after you confirm; from a coding agent, bulk work, NWB conversion and analysis scripts that read their parameters from BrainSTEM.
+
 ## When you need them
 
 - [**Resources & Taxonomies**]({{site.baseurl}}/tutorials/submit-resource-and-taxonomies/): Add a missing consumable, hardware device, species, strain or publication to the shared catalogs, with RRID and DOI lookups.
-- [**Working with AI**]({{site.baseurl}}/tutorials/working-with-ai/): The in-app assistant, the MCP server for Claude and Cursor, and the agent skills for coding agents.
 
 Looking for a specific screen or option rather than a walkthrough? See the [Web interface]({{site.baseurl}}/webinterface/) pages, or the [FAQ]({{site.baseurl}}/faq/) for common questions.

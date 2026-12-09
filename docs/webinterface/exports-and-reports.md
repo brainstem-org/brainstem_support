@@ -33,7 +33,7 @@ Exports are hidden from anonymous visitors on the public portal.
 
 The **Export** dropdown (download icon) in the header of a details page, and the **Export entry** icon on a change form, offer the formats below. Exports are available for projects, subjects, sessions, collections, cohorts, breedings, specimen sets, specimens, all module records (procedures, episodes, data acquisitions, behaviors, manipulations, specimen procedures, experimental interfaces and templates), equipment, consumable stocks, logs, personal attributes, resources, publications, journals and taxonomies.
 
-![Print / Save as PDF opens a print-ready page with Word and spreadsheet downloads at the top.]({{site.baseurl}}/assets/images/screenshots/exports-print-preview.png)
+![Print / Save as PDF opens a print-ready page with Word and spreadsheet downloads at the top.]({{site.baseurl}}/assets/images/screenshots/exports-print-preview.png){: width="1440" }
 {: .screenshot }
 *Print / Save as PDF opens a print-ready page with Word and spreadsheet downloads at the top.*
 
@@ -80,14 +80,16 @@ All selected entries go into one page or one document, each entry starting on a 
 
 On a project's details page choose **Export** → **Download project data**. Any user who can read the project can use it, from the private portal.
 
-<!-- screenshot: exports-project-export-menu | A project's Export menu with STAR Methods and Download project data -->
+![A project's Export menu: Print / Save as PDF, Download Word, STAR Methods (preview), STAR Methods (.docx), Spreadsheet and Download project data.]({{site.baseurl}}/assets/images/screenshots/exports-project-export-menu.png){: width="1318" }
+{: .screenshot }
+*A project's Export menu: Print / Save as PDF, Download Word, STAR Methods (preview), STAR Methods (.docx), Spreadsheet and Download project data.*
  The **Download project** page asks for:
 
 - **File format**: **JSON** or **XLS**.
 - **Contents**: **Whole project** or a single session. "Choose a session to export it with everything it touches: its subjects with their procedures and logs, and the setups, brain regions and other records they use. One session suits one NWB file. JSON only; the XLS workbook always covers the whole project."
 - **JSON options**: **Pretty-print JSON (human-readable)**, **Compress JSON output (gzip)** ("Recommended for large projects.") and **Prepare in the background and email me when it is ready**.
 
-![Download project: the file format (here JSON), the contents (Whole project), a description of every part of the export, the file formats and the JSON options.]({{site.baseurl}}/assets/images/screenshots/exports-download-project-data.png)
+![Download project: the file format (here JSON), the contents (Whole project), a description of every part of the export, the file formats and the JSON options.]({{site.baseurl}}/assets/images/screenshots/exports-download-project-data.png){: width="987" }
 {: .screenshot }
 *Download project: the file format (here JSON), the contents (Whole project), a description of every part of the export, the file formats and the JSON options.*
 
@@ -117,7 +119,7 @@ Besides the retention in the note above: only you can download your export, and 
 
 On a project, **Export** → **STAR Methods (preview)** opens a draft methods report in a new tab, and **STAR Methods (.docx)** downloads it as `{project name}_star_methods.docx`. The preview has **Download Word (.docx)** and **Print / Save clean PDF** buttons. Anyone who can read the project can generate it.
 
-![The STAR Methods preview of a project: the draft notice and the Key Resources Table, starting with the project's species and strains, with Download Word (.docx) and Print / Save clean PDF at the top.]({{site.baseurl}}/assets/images/screenshots/exports-star-methods-preview.png)
+![The STAR Methods preview of a project: the draft notice and the Key Resources Table, starting with the project's species and strains, with Download Word (.docx) and Print / Save clean PDF at the top.]({{site.baseurl}}/assets/images/screenshots/exports-star-methods-preview.png){: width="1440" }
 {: .screenshot }
 *The STAR Methods preview of a project: the draft notice and the Key Resources Table, starting with the project's species and strains, with Download Word (.docx) and Print / Save clean PDF at the top.*
 

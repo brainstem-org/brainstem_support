@@ -30,7 +30,7 @@ Your browser session is used for authentication; no token is needed. Two shortcu
 
 Public data is at `https://www.brainstem.org/api/public/...` and needs no sign-in; the **Private** and **Public** buttons in the header move between the two portals.
 
-![The browser view of /api/private/stem/session/ showing the GET button with its format dropdown, the response headers and the first session of the JSON response]({{site.baseurl}}/assets/images/screenshots/web-api-session-list.png)
+![The browser view of /api/private/stem/session/ showing the GET button with its format dropdown, the response headers and the first session of the JSON response]({{site.baseurl}}/assets/images/screenshots/web-api-session-list.png){: width="1100" }
 {: .screenshot }
 *The browser view of /api/private/stem/session/ showing the GET button with its format dropdown, the response headers and the first session of the JSON response*
 

@@ -83,9 +83,13 @@ Sign in with a backup token or email code, then set up the app again. See [Two-f
 
 One year from when it was created; using it does not extend it. Create a new token before it expires. See [API authentication]({{site.baseurl}}/api/#authentication).
 
+### Can I give a script access that cannot change anything?
+
+Yes. On the **API tokens** page, tick **Read only** when you create the token. Such a token reads everything you can read and is refused on every create, change and delete. See [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens).
+
 ### Can the AI assistant change my data?
 
-The in-app assistant only reads, and only what you may read. The MCP server and agent skills act with your token's permissions, so read [Working with AI]({{site.baseurl}}/tutorials/working-with-ai/) before connecting them.
+The in-app assistant only reads, and only what you may read. An AI application connected through the MCP server reads only unless you allow it to create and change records when you connect it, and it can never delete. A coding agent with the agent skills can do whatever its token allows. [MCP server]({{site.baseurl}}/api/mcp/#mcp-server-agent-skills-or-ai-assistant) compares the three; the [MCP Server and Agent Skills]({{site.baseurl}}/tutorials/mcp-server/) tutorial walks through connecting.
 
 ## Still stuck?
 

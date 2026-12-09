@@ -3,6 +3,7 @@ layout: default
 title: Manage Groups
 parent: Tutorials
 nav_order: 2
+nav_group: First steps
 ---
 
 # Managing Groups

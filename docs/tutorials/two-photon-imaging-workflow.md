@@ -3,6 +3,7 @@ layout: default
 title: 2P Imaging Workflow
 parent: Tutorials
 nav_order: 8
+nav_group: Record a complete experiment
 ---
 
 # Two-Photon Imaging Workflow: Visual Cortex Population Dynamics
@@ -206,7 +207,7 @@ Click **View coordinates** to check the injection site in the Allen CCF before s
 
 The row's details hold the **Applied volume** and the **Effective delivered titer** of this injection. Only stock with status Available or Reserved is offered; the row keeps a copy of the stock's details (catalog item, lot, dates), so the entry stays readable if the inventory changes later.
 
-![The Materials tab of a virus injection from the demo data: a viral-vector preparation (AAV-CAG-jGCaMP8f-WPRE from Addgene, a GCaMP indicator like the tutorial's GCaMP6f) from the inventory and the injection syringe.]({{site.baseurl}}/assets/images/screenshots/2p-virus-injection-materials.png)
+![The Materials tab of a virus injection from the demo data: a viral-vector preparation (AAV-CAG-jGCaMP8f-WPRE from Addgene, a GCaMP indicator like the tutorial's GCaMP6f) from the inventory and the injection syringe.]({{site.baseurl}}/assets/images/screenshots/2p-virus-injection-materials.png){: width="1009" }
 {: .screenshot }
 *The Materials tab of a virus injection from the demo data: a viral-vector preparation (AAV-CAG-jGCaMP8f-WPRE from Addgene, a GCaMP indicator like the tutorial's GCaMP6f) from the inventory and the injection syringe.*
 
@@ -257,7 +258,7 @@ Three weeks later, record the window. Saving a **Cranial window** procedure also
 {: .important }
 > The procedure's **Subject** is now fixed. Change the window's coordinates, target regions or equipment on the procedure; they cannot be edited on the interface.
 
-![The experimental interface a cranial window procedure created: subject, interface type, persistence, setup, equipment, atlas and target region.]({{site.baseurl}}/assets/images/screenshots/2p-cranial-window-interface.png)
+![The experimental interface a cranial window procedure created: subject, interface type, persistence, setup, equipment, atlas and target region.]({{site.baseurl}}/assets/images/screenshots/2p-cranial-window-interface.png){: width="1440" }
 {: .screenshot }
 *The experimental interface a cranial window procedure created: subject, interface type, persistence, setup, equipment, atlas and target region.*
 
@@ -407,9 +408,9 @@ Type-specific details: **Format** AVI, **Compression** H.264, **Frame rate** 60 
 
 Which interfaces a data acquisition can select is described in [Interfaces in sessions]({{site.baseurl}}/datamodel/modules/experimentalinterface/#interfaces-in-sessions).
 
-![The Data acquisition tab of a two-photon session: a Video Tracking entry and, second, a Two-Photon Microscopy entry recorded through the cranial window interface]({{site.baseurl}}/assets/images/screenshots/2p-data-acquisition-tab.png)
+![A Two-Photon Microscopy entry on the Data acquisition tab of a two-photon session: its setup and equipment, the cranial window interface it was recorded through, and the details of the acquisition]({{site.baseurl}}/assets/images/screenshots/2p-data-acquisition-tab.png){: width="1002" }
 {: .screenshot }
-*The Data acquisition tab of a two-photon session from the demo data (SAMPLE M03 Mirabel - Acquisition 01): a Video Tracking entry and, below it, the session's second data acquisition, a Two-Photon Microscopy entry recorded through the cranial window interface. Your gratings session lists the entries you added.*
+*A Two-Photon Microscopy entry on the Data acquisition tab of a two-photon session: its setup and equipment, the cranial window interface it was recorded through, and the details of the acquisition*
 
 5. On the **Epochs** tab add the epochs and drag the acquisitions from **Link to epochs** onto them:
 

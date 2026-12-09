@@ -1,6 +1,11 @@
 
 // Screenshots of the BrainSTEM interface (inserted by scripts/screenshots.py placeholders) and their captions.
 img.screenshot, .screenshot img {
+  // A picture taken at twice the screen's density carries its display width (`width`); it never grows past the
+  // column, and a click opens it at full size (head_custom.html).
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
   border: 1px solid #e2e0ea;
   border-radius: 6px;
   box-shadow: 0 1px 3px rgba(40, 20, 60, 0.12);
@@ -20,6 +25,35 @@ div.listingblock div.content,
 figure.highlight pre,
 figure.highlight :not(pre) > code {
   border: 0;
+}
+
+// A request to type into an AI application or the assistant (a code block followed by `{: .prompt }`): long
+// requests wrap instead of scrolling sideways, so the whole request can be read.
+.prompt pre.highlight, .prompt pre.highlight code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Subheadings in the side menu (`nav_group` in a page's front matter, see _includes/components/nav/links.html):
+// small capitals in line with the links below them.
+.site-nav .nav-group-heading > span {
+  display: block;
+  padding: 0.85rem $gutter-spacing-sm 0.2rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: $grey-dk-000;
+  text-transform: uppercase;
+
+  @include mq(md) {
+    padding-right: $gutter-spacing;
+    padding-left: $gutter-spacing;
+  }
+}
+
+.site-nav .nav-group-heading:first-child > span {
+  padding-top: 0.35rem;
 }
 
 // The credit under the navigation (nav_footer_custom.html): on small screens, where the navigation folds away, it

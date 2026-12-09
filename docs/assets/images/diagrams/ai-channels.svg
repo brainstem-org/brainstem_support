@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 560" width="1500" height="560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Three ways to work with BrainSTEM through AI. In BrainSTEM, the assistant drawer finds records from a question; the search runs on BrainSTEM and only reads. In an AI app such as Claude, ChatGPT, Cursor or VS Code, the MCP server gives the app the reference, your records, recent activity and exports after you sign in once, and creates and changes records after you confirm. In your editor or terminal, a coding agent with the agent skills and the Python client uses the REST API, or the MCP server: everything your account may do, in bulk, to files and NWB, deleting included. All three reach your records with your permissions.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6f6d82"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="560" fill="#fff"/>
+  <text x="40" y="40" font-size="18" font-weight="600" fill="#2c2a38">Three ways to work with BrainSTEM through AI</text>
+  <text x="40" y="64" font-size="15" fill="#4a4858" text-anchor="start">All three act with your permissions: they reach the records you can read in the web interface, and nothing else.</text>
+  <rect x="20" y="86" width="430" height="454" rx="8" fill="#6f6d82" fill-opacity="0.07" stroke="#6f6d82" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="34" y="110" font-size="16" font-weight="600" fill="#6f6d82">Where you ask</text>
+  <rect x="700" y="86" width="780" height="454" rx="8" fill="#8122a1" fill-opacity="0.07" stroke="#8122a1" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="714" y="110" font-size="16" font-weight="600" fill="#8122a1">On BrainSTEM</text>
+  <rect x="40" y="130" width="390" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="235" y="168.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">In BrainSTEM</text>
+  <text x="235" y="190.5" font-size="15" fill="#4a4858" text-anchor="middle">the assistant drawer</text>
+  <text x="235" y="212.5" font-size="15" fill="#4a4858" text-anchor="middle">on every private page</text>
+  <rect x="720" y="130" width="440" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="940" y="168.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">AI assistant</text>
+  <text x="940" y="190.5" font-size="15" fill="#4a4858" text-anchor="middle">finds records from a question</text>
+  <text x="940" y="212.5" font-size="15" fill="#4a4858" text-anchor="middle">the search runs on BrainSTEM · reads only</text>
+  <path d="M430 185 L720 185" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="543" y="161.0" width="64" height="20" fill="#fff"/>
+  <text x="575" y="173.0" font-size="14" fill="#4a4858" text-anchor="middle">no setup</text>
+  <path d="M1160 185 L1230 185" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="40" y="265" width="390" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="235" y="303.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">In an AI app</text>
+  <text x="235" y="325.5" font-size="15" fill="#4a4858" text-anchor="middle">Claude, ChatGPT, Cursor, VS Code</text>
+  <text x="235" y="347.5" font-size="15" fill="#4a4858" text-anchor="middle">or any app that connects to MCP</text>
+  <rect x="720" y="265" width="440" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="940" y="303.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">MCP server</text>
+  <text x="940" y="325.5" font-size="15" fill="#4a4858" text-anchor="middle">reference, records, recent activity, exports</text>
+  <text x="940" y="347.5" font-size="15" fill="#4a4858" text-anchor="middle">creates and changes after you confirm</text>
+  <path d="M430 320 L720 320" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="529" y="296.0" width="92" height="20" fill="#fff"/>
+  <text x="575" y="308.0" font-size="14" fill="#4a4858" text-anchor="middle">sign in once</text>
+  <path d="M1160 320 L1230 320" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="40" y="400" width="390" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="235" y="438.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">In your editor or terminal</text>
+  <text x="235" y="460.5" font-size="15" fill="#4a4858" text-anchor="middle">Claude Code, Codex and other</text>
+  <text x="235" y="482.5" font-size="15" fill="#4a4858" text-anchor="middle">coding agents, which run code</text>
+  <rect x="720" y="400" width="440" height="110" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="940" y="438.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">REST API</text>
+  <text x="940" y="460.5" font-size="15" fill="#4a4858" text-anchor="middle">everything your account may do,</text>
+  <text x="940" y="482.5" font-size="15" fill="#4a4858" text-anchor="middle">in bulk, to files and NWB · can delete</text>
+  <path d="M430 455 L720 455" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="473" y="431.0" width="204" height="20" fill="#fff"/>
+  <text x="575" y="443.0" font-size="14" fill="#4a4858" text-anchor="middle">agent skills + Python client</text>
+  <path d="M1160 455 L1230 455" fill="none" stroke="#6f6d82" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M430 425 L720 350" fill="none" stroke="#6f6d82" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="511.5" y="381" width="127" height="20" fill="#fff"/>
+  <text x="575" y="393" font-size="14" fill="#4a4858" text-anchor="middle">or the MCP server</text>
+  <rect x="1230" y="130" width="230" height="380" rx="7" fill="#f4f3f8" stroke="#c9c6d6" stroke-width="1.2"/>
+  <text x="1345" y="303.5" font-size="17" font-weight="600" fill="#2c2a38" text-anchor="middle">Your records</text>
+  <text x="1345" y="325.5" font-size="15" fill="#4a4858" text-anchor="middle">with your</text>
+  <text x="1345" y="347.5" font-size="15" fill="#4a4858" text-anchor="middle">permissions</text>
+</svg>

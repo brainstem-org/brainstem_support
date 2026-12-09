@@ -33,7 +33,7 @@ Two-factor authentication adds a second step to signing in: a code from an authe
 
 Backup tokens are only available in a session in which you confirmed a second factor; setting up a method in this session counts. Otherwise the **Backup Tokens** row says "Please complete 2FA login first to access backup tokens" and shows **Requires 2FA login**: sign out and sign in again with your code.
 
-![Two-factor authentication page: an authenticator app and the Backup Tokens row under Active Authentication Methods, and the Add another Authentication App and Activate Email Authentication buttons]({{site.baseurl}}/assets/images/screenshots/two-factor-active-methods.png)
+![Two-factor authentication page: an authenticator app and the Backup Tokens row under Active Authentication Methods, and the Add another Authentication App and Activate Email Authentication buttons]({{site.baseurl}}/assets/images/screenshots/two-factor-active-methods.png){: width="1100" }
 {: .screenshot }
 *Two-factor authentication page with one authenticator app. Backup tokens become available after you have signed in with a second factor.*
 

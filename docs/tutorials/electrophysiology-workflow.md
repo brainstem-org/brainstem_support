@@ -3,6 +3,7 @@ layout: default
 title: Ephys Workflow
 parent: Tutorials
 nav_order: 7
+nav_group: Record a complete experiment
 ---
 
 # Ephys Workflow: Theta Maze with Sleep Sessions
@@ -116,12 +117,15 @@ A procedure records the surgery with its coordinates, target regions and materia
 | **Status** * | Performed |
 | **Notes** | Chronic Neuropixels 2.0 implant in right dorsal hippocampus. |
 
-![A silicon probe implant's form: type, date, subject, episode, setup and equipment, atlas and target regions, licenses, protocol, performed by and status.]({{site.baseurl}}/assets/images/screenshots/ephys-procedure-form.png)
+![A silicon probe implant's form: type, date, subject, episode, setup and equipment, atlas and target regions, licenses, protocol, performed by and status.]({{site.baseurl}}/assets/images/screenshots/ephys-procedure-form.png){: width="1440" }
 {: .screenshot }
 *A silicon probe implant's form: type, date, subject, episode, setup and equipment, atlas and target regions, licenses, protocol, performed by and status.*
 
 3. Under **Details** set **Dura handling** *Punctured*, **Ground placement** and **Reference placement** *Over the cerebellum*, and **Fixation method** *Dental cement* and *Anchor screws*.
 4. Set **Coordinates** to **Stereotaxic Bregma-Based Absolute Coordinates** and enter the probe tip: **AP coordinate** -3.5 mm, **ML coordinate** 2.5 mm, **DV coordinate** 3.6 mm, and 0° for **AP angle**, **ML angle** and **Rotation**. Click **View coordinates** to check the track in the rat atlas (see [Atlases and coordinates]({{site.baseurl}}/webinterface/atlases-and-coordinates/)).
+
+{: .note }
+> Before the surgery, you can try these coordinates in the [Coordinate planner]({{site.baseurl}}/webinterface/coordinate-planner/) (**Tools** menu): it draws the track in the atlas, names the region the tip lands in and opens this form as a planned procedure with the values filled in.
 
 {: .note }
 > Choose an absolute Bregma-based system if you plan to export to NWB. The converter writes it as a localization point; surface systems with a depth are not written (see [Exporting to NWB]({{site.baseurl}}/tutorials/exporting-to-nwb/#limitations)).
@@ -138,11 +142,11 @@ A procedure records the surgery with its coordinates, target regions and materia
 
 The probe's sites, channels and spacing come from its design in the [probe catalog]({{site.baseurl}}/webinterface/probe-catalog/). Stock quantities are not counted down: set the stock's **Status** by hand when the last probe is used.
 
-6. Click **Create**. As the form's notice says, this creates a *Silicon probe* experimental interface, *TM_R001 \| Silicon probe implant*, listed on the procedure's **Experimental interfaces** tab and under **Sessions** → **Experimental interfaces**. The procedure appears on the **Procedures** tab of the subject's page:
+6. Click **Create**. As the form's notice says, this creates a *Silicon probe* experimental interface, *TM_R001 \| Silicon probe implant*, listed on the procedure's **Experimental interfaces** tab and under **Sessions** → **Experimental interfaces**. The tab shows the interface the procedure created:
 
-![The Procedures tab of a subject's page (here rat R06 Carol): each procedure with its details and its Edit, Duplicate, Template, Delete and API buttons]({{site.baseurl}}/assets/images/screenshots/ephys-subject-procedures.png)
+![The Experimental interfaces tab of an implant procedure's page (here rat R06 Carol's silicon probe implant): the notice that the procedure creates the interface, and the interface with its type, persistence, where it is used and its materials]({{site.baseurl}}/assets/images/screenshots/ephys-subject-procedures.png){: width="1440" }
 {: .screenshot }
-*The Procedures tab of a subject's page (here rat R06 Carol): each procedure with its details and its Edit, Duplicate, Template, Delete and API buttons*
+*The Experimental interfaces tab of an implant procedure's page (here rat R06 Carol's silicon probe implant): the notice that the procedure creates the interface, and the interface with its type, persistence, where it is used and its materials*
 
 {: .important }
 > Once the implant has created its interface, the procedure's **Subject** is fixed, and its **Type of procedure** cannot be changed while it has material rows. The interface's type, installation date, coordinates, target regions and equipment are set by the procedure: change them on the procedure, not on the interface, where they cannot be edited.
@@ -209,9 +213,9 @@ The form looks as in [Get started]({{site.baseurl}}/tutorials/get_started/#creat
 | **Number of samples** | 432000000 (4 hours) | |
 | **Frame rate** | | 30 Hz |
 
-![The Data acquisition tab of a saved session (here rat R02's Reversal 01): a Video Tracking entry and, below it, the session's second data acquisition, an Extracellular Electrophysiology entry with its setup, equipment and experimental interface]({{site.baseurl}}/assets/images/screenshots/ephys-session-data-acquisition.png)
+![An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, and the details of the recording]({{site.baseurl}}/assets/images/screenshots/ephys-session-data-acquisition.png){: width="1002" }
 {: .screenshot }
-*The Data acquisition tab of a saved session (here rat R02's Reversal 01): a Video Tracking entry and, below it, the session's second data acquisition, an Extracellular Electrophysiology entry with its setup, equipment and experimental interface*
+*An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, and the details of the recording*
 
 5. On the **Epochs** tab click **Add Epoch** and add *Habituation* (**Start** 00:00:00, **End** 00:30:00) and *Baseline_sleep* (00:30:00 to 04:00:00), relative to the session onset.
 6. Drag both data acquisitions from **Link to epochs** onto *Baseline_sleep* (see [Epochs]({{site.baseurl}}/datamodel/stem/epoch/)). A data acquisition belongs to one epoch only, so link each recording to the epoch that covers it.
@@ -221,9 +225,9 @@ The form looks as in [Get started]({{site.baseurl}}/tutorials/get_started/#creat
 1. Add a session as in Step 7 with **Session name (must be unique)** *TM_R001_Day1_ThetaMaze_Training1*, **Date and time onset** 2024-08-22 14:00:00, **Data storage** *Lab Server* and **Session name in data storage** *tm_r001_day1_training1*.
 2. On the **Behaviors** tab click **Add Behavior** and select **Subjects** *TM_R001*, **Setup** *Theta Maze Rig* and **Behavioral assay** *Theta Maze Alternation Task*. The assay is offered only for a setup of the same setup type.
 
-![The Behaviors tab of a saved session (here rat R02's Reversal 01): each behavior names its subjects, behavioral assay and setup]({{site.baseurl}}/assets/images/screenshots/ephys-behavior-tab.png)
+![Adding a behavior on a session's Behaviors tab (here rat R02's Reversal 01): the subjects, the setup and the behavioral assay, with the notice that the assay must belong to the setup's type]({{site.baseurl}}/assets/images/screenshots/ephys-behavior-tab.png){: width="1009" }
 {: .screenshot }
-*The Behaviors tab of a saved session (here rat R02's Reversal 01): each behavior names its subjects, behavioral assay and setup*
+*Adding a behavior on a session's Behaviors tab (here rat R02's Reversal 01): the subjects, the setup and the behavioral assay, with the notice that the assay must belong to the setup's type*
 
 3. On the **Data acquisition** tab add:
 
@@ -242,7 +246,7 @@ The form looks as in [Get started]({{site.baseurl}}/tutorials/get_started/#creat
 
 4. On the **Epochs** tab add *Pre_task_rest* (00:00:00 to 00:10:00), *Task* (00:10:00 to 01:50:00) and *Post_task_rest* (01:50:00 to 02:00:00). Drag the behavior and both acquisitions onto *Task*. The **Timeline** shows the result:
 
-![The Epochs tab of a saved session (here rat R02's Reversal 01): the timeline of its three epochs with their behavior, data acquisitions and manipulation, and the epochs table below]({{site.baseurl}}/assets/images/screenshots/ephys-epochs-tab.png)
+![The Epochs tab of a saved session (here rat R02's Reversal 01): the timeline of its three epochs with their behavior, data acquisitions and manipulation, and the epochs table below]({{site.baseurl}}/assets/images/screenshots/ephys-epochs-tab.png){: width="1440" }
 {: .screenshot }
 *The Epochs tab of a saved session (here rat R02's Reversal 01): the timeline of its three epochs with their behavior, data acquisitions and manipulation, and the epochs table below*
 

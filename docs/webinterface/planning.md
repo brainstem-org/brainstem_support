@@ -44,6 +44,8 @@ Epochs, behaviors, data acquisitions and manipulations have no status of their o
 
 Set **Status** to **Planned** when you create the record, or duplicate an existing subject, session, specimen set or episode with **Copy as a plan**: "Everything copied is marked planned, as preparation for work that has not happened yet." See [Duplication]({{"webinterface/forms/#duplication"|absolute_url}}).
 
+For a surgery, the [Coordinate planner]({{"webinterface/coordinate-planner/"|absolute_url}}) lets you try the coordinates in an atlas first; its **Create planned procedure** button opens the procedure form with **Status** *Planned* and the coordinates filled in.
+
 ## Transitions
 
 [![The planned, performed and cancelled states with the buttons and guards of each transition, and where planned entries appear.]({{site.baseurl}}/assets/images/diagrams/planning-states.svg)]({{site.baseurl}}/assets/images/diagrams/planning-states.svg)
@@ -90,6 +92,7 @@ Plans are checked so that nothing performed depends on something that has not ha
 
 ## Related
 
+- [Coordinate planner]({{"webinterface/coordinate-planner/"|absolute_url}}): trying a surgery's coordinates in an atlas and creating the planned procedure from them
 - [Submission forms]({{"webinterface/forms/#planning-status"|absolute_url}}): the **Status** field and **Copy as a plan** on the duplicate page
 - [Single entry view]({{"webinterface/single-entry-view/"|absolute_url}}): the **Planned** pill in the header
 - [List view]({{"webinterface/list-view/#bulk-actions"|absolute_url}}): the **Status** filter and the bulk transitions

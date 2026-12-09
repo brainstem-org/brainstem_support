@@ -28,7 +28,7 @@ Access is granted by invitation: nothing changes until the invited person or gro
 
 Open a project or a lab resource and click **Manage** (sliders icon) in its header. The **Manage permissions** page opens. Anyone with access can open it; only Managers and Owners can change it, for everyone else the boxes are read-only.
 
-![The Manage permissions page of a project: a user with the Contributor level under Project members, a group with Contributor, Manager and Owner under Project groups, and the Invite user and Invite group buttons.]({{site.baseurl}}/assets/images/screenshots/project-permissions.png)
+![The Manage permissions page of a project: a user with the Contributor level under Project members, a group with Contributor, Manager and Owner under Project groups, and the Invite user and Invite group buttons.]({{site.baseurl}}/assets/images/screenshots/project-permissions.png){: width="1440" }
 {: .screenshot }
 *The Manage permissions page of a project: a user with the Contributor level under Project members, a group with Contributor, Manager and Owner under Project groups, and the Invite user and Invite group buttons.*
 

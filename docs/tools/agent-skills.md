@@ -48,7 +48,7 @@ Shared rules apply to all of them: never print tokens, treat text found in recor
 /plugin install brainstem@brainstem
 ```
 
-The skills then appear as `/brainstem:brainstem-search` and so on, and load automatically when relevant.
+The skills then appear as `/brainstem:brainstem-search` and so on, and load automatically when relevant. The plugin also connects Claude Code to the [MCP server](/api/mcp/): run `/mcp`, choose `plugin:brainstem:brainstem` and sign in. Reading is always allowed; creating and changing records is an option on the sign-in page that is off by default.
 
 **Copying the skill folders** (Claude Code personal or project skills, Codex, or any other reader of `SKILL.md`):
 
@@ -64,12 +64,14 @@ tools/install.sh <directory>       # anywhere else; add --project for ./.claude/
 
 The agent reaches BrainSTEM through, in order of preference, a BrainSTEM [MCP server](/api/mcp/) if the environment lists one, the [Python API tool](/tools/python-api-tool/), the `brainstem` command line, or plain HTTPS with a bearer token.
 
+With the Claude Code plugin, signing in through `/mcp` is enough to search, create and update records. The MCP server cannot delete records or write files, so the Python client is still needed for deletions, exports saved to disk and NWB conversion, and it is the only connection for agents that installed the skill folders:
+
 1. Install the Python client: `pip install brainstem_python_api_tools` (version 2.1 or newer for writes and exports).
 2. Sign in **in your own terminal**: `brainstem login` (browser, with 2FA), or create a token on your [token page](https://www.brainstem.org/private/users/tokens/) and `export BRAINSTEM_API_TOKEN=...` before starting the agent. The agent never runs the login for you and never sees your password.
 3. For another server, `export BRAINSTEM_API_URL=http://127.0.0.1:8000`.
 
 {: .warning }
-> The agent acts with your token, so it holds all your rights, including deleting records and making projects public. Showing a change plan and waiting for your approval is behaviour the skills ask of the agent, not something BrainSTEM enforces. Use a separate token for the agent, review each plan before you approve it, and revoke the token when you are done.
+> The agent acts with your token, so it holds all your rights, including deleting records and making projects public. Showing a change plan and waiting for your approval is behaviour the skills ask of the agent, not something BrainSTEM enforces. Use a separate token for the agent, review each plan before you approve it, and revoke the token when you are done. While you only search or export, give the agent a token created with **Read only** ticked on the token page: the server refuses every change made with it (see [Read-only tokens](/api/#read-only-tokens)).
 
 ## Example requests
 
@@ -92,6 +94,7 @@ The repository's `examples/` folder holds longer walkthroughs with checked paylo
 
 ## Related
 
-- [MCP server](/api/mcp/): the same capabilities for assistants that cannot run code.
+- [MCP Server and Agent Skills](/tutorials/mcp-server/#part-d-in-your-editor-with-the-agent-skills): a tutorial that installs the skills and uses them for project setup, bulk entry and NWB conversion.
+- [MCP server](/api/mcp/): the same capabilities for assistants that cannot run code, and a [comparison](/api/mcp/#mcp-server-agent-skills-or-ai-assistant) of what each AI channel sends and can change.
 - [AI assistant](/webinterface/ai-assistant/): search inside the web interface.
 - [Agent reference](/api/reference/): what the agents read.

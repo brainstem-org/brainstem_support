@@ -8,7 +8,8 @@ Each slug is a file under docs/assets/images/screenshots/.
   {%- for item in dm_slides -%}
   {%- assign parts = item | split: "|" -%}
   <figure class="slides__slide"{% if forloop.first %}{% else %} hidden{% endif %}>
-    <img class="screenshot" src="{{ '/assets/images/screenshots/' | append: parts[0] | append: '.png' | relative_url }}" alt="{{ parts[1] | strip }}" loading="lazy">
+    {%- assign dm_width = site.data.screenshots[parts[0]] -%}
+    <img class="screenshot" src="{{ '/assets/images/screenshots/' | append: parts[0] | append: '.png' | relative_url }}" alt="{{ parts[1] | strip }}"{% if dm_width %} width="{{ dm_width }}"{% endif %} loading="lazy">
     <figcaption>{{ forloop.index }}/{{ forloop.length }} &middot; {{ parts[1] | strip }}</figcaption>
   </figure>
   {%- endfor -%}

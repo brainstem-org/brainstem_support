@@ -2,7 +2,8 @@
 layout: default
 title: Resources & Taxonomies
 parent: Tutorials
-nav_order: 12
+nav_order: 14
+nav_group: When you need them
 ---
 
 # Resources & Taxonomies

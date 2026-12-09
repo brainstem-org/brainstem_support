@@ -19,7 +19,7 @@ nav_order: 1
 
 The AI assistant finds records for you. Ask a question in plain language, for example "Long Evans subjects with virus injections in CA1", and it shows the matching records as cards; when more records match than it shows, it can link to the full list. The search runs on BrainSTEM's server with your permissions, so you see only records you can already read. Region and product names do not have to be written exactly as stored. The assistant only reads: it never creates, changes or deletes records. What it sends to the language model provider is listed under [Privacy](#privacy).
 
-For AI use outside the web interface, see the [MCP server]({{"api/mcp/"|absolute_url}}) and the [agent skills]({{"tools/agent-skills/"|absolute_url}}); [Working with AI]({{"tutorials/working-with-ai/#what-each-channel-sees-and-can-change"|absolute_url}}) compares what each of them sends and can change.
+The [AI Assistant tutorial]({{"tutorials/ai-assistant/"|absolute_url}}) walks through a first search step by step. For AI use outside the web interface, see the [MCP server]({{"api/mcp/"|absolute_url}}) and the [agent skills]({{"tools/agent-skills/"|absolute_url}}); [MCP server]({{"api/mcp/#mcp-server-agent-skills-or-ai-assistant"|absolute_url}}) compares what each of them sends and can change.
 
 ## Opening the assistant
 
@@ -29,7 +29,7 @@ Click the sparkle button in the corner of any private page (**Open BrainSTEM ass
 
 Type a question in plain language in **What are you looking for?** and press Enter. The assistant turns it into a search, runs it on the server and returns up to 20 result cards. The first six are shown; **Show all** reveals the rest. When the limit of 20 is reached, the assistant can recount the total and link to the normal list view filtered to the matches, so you can work with the full set there.
 
-![The assistant's question box with a question typed: suggested searches (Try) above, the Page context chip in the box, and Clear result, AI summary and Search below.]({{site.baseurl}}/assets/images/screenshots/ai-assistant-drawer-results.png)
+![The assistant's question box with a question typed: suggested searches (Try) above, the Page context chip in the box, and Clear result, AI summary and Search below.]({{site.baseurl}}/assets/images/screenshots/ai-assistant-drawer-results.png){: width="444" }
 {: .screenshot }
 *The assistant's question box with a question typed: suggested searches (Try) above, the Page context chip in the box, and Clear result, AI summary and Search below.*
 
@@ -84,7 +84,7 @@ The **How to** tab is off unless the site enables it. When it is shown, you can 
 
 **Profile & Settings** → **AI assistant settings** opens the settings page. "The assistant runs on BrainSTEM's shared key, free up to a monthly allowance. Add your own API key to keep searching beyond it or to choose your own model."
 
-![AI assistant settings: this month's free allowance and the option to use your own key.]({{site.baseurl}}/assets/images/screenshots/ai-assistant-settings.png)
+![AI assistant settings: this month's free allowance and the option to use your own key.]({{site.baseurl}}/assets/images/screenshots/ai-assistant-settings.png){: width="1440" }
 {: .screenshot }
 *AI assistant settings: this month's free allowance and the option to use your own key.*
 
@@ -129,8 +129,8 @@ What reaches the language model provider (BrainSTEM's shared provider, or your o
 
 ## Related
 
-- [Working with AI]({{"tutorials/working-with-ai/"|absolute_url}}): a walk-through of the assistant, the MCP server and the agent skills
-- [MCP server]({{"api/mcp/"|absolute_url}}) and [Agent skills]({{"tools/agent-skills/"|absolute_url}}): AI access to your records outside the browser
+- [AI Assistant tutorial]({{"tutorials/ai-assistant/"|absolute_url}}): a walk-through of searching with the assistant
+- [MCP server]({{"api/mcp/"|absolute_url}}) and [Agent skills]({{"tools/agent-skills/"|absolute_url}}): AI access to your records outside the browser, with the tutorial [MCP Server and Agent Skills]({{"tutorials/mcp-server/"|absolute_url}})
 - [List view]({{"webinterface/list-view/#filters"|absolute_url}}): the filters the assistant hands over when a result set is large
 - [User profile]({{"webinterface/user-profile/#ai-assistant-settings"|absolute_url}}): where the **AI assistant settings** page is reached from
 - [Anatomical regions]({{"datamodel/taxonomies/anatomicalregion/"|absolute_url}}): the region names and acronyms the assistant understands

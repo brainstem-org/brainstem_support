@@ -901,6 +901,46 @@ def setup_type_categories():
     s.write("setup-type-categories.svg")
 
 
+# ---------------------------------------------------------------- 19 the three AI channels
+def ai_channels():
+    """Where you ask, what answers on BrainSTEM, and what each of the three AI channels can do."""
+    s = SVG(1500, 560, "Three ways to work with BrainSTEM through AI. In BrainSTEM, the assistant drawer finds records "
+                       "from a question; the search runs on BrainSTEM and only reads. In an AI app such as Claude, "
+                       "ChatGPT, Cursor or VS Code, the MCP server gives the app the reference, your records, recent "
+                       "activity and exports after you sign in once, and creates and changes records after you confirm. "
+                       "In your editor or terminal, a coding agent with the agent skills and the Python client uses the "
+                       "REST API, or the MCP server: everything your account may do, in bulk, to files and NWB, "
+                       "deleting included. All three reach your records with your permissions.")
+    s.heading("Three ways to work with BrainSTEM through AI")
+    s.label(40, 64, "All three act with your permissions: they reach the records you can read in the web interface, "
+                    "and nothing else.", anchor="start", size=15)
+    s.band(20, 86, 430, 454, EDGE, "Where you ask")
+    s.band(700, 86, 780, 454, STEM, "On BrainSTEM")
+    h = 110
+    rows = (
+        (130, ["In BrainSTEM", "the assistant drawer", "on every private page"],
+         ["AI assistant", "finds records from a question", "the search runs on BrainSTEM · reads only"], "no setup"),
+        (265, ["In an AI app", "Claude, ChatGPT, Cursor, VS Code", "or any app that connects to MCP"],
+         ["MCP server", "reference, records, recent activity, exports", "creates and changes after you confirm"],
+         "sign in once"),
+        (400, ["In your editor or terminal", "Claude Code, Codex and other", "coding agents, which run code"],
+         ["REST API", "everything your account may do,", "in bulk, to files and NWB · can delete"],
+         "agent skills + Python client"),
+    )
+    for y, where, what, how in rows:
+        cy = y + h / 2
+        s.plain(40, y, 390, h, where)
+        s.plain(720, y, 440, h, what)
+        s.arrow([(430, cy), (720, cy)])
+        s.label(575, cy - 12, how, size=14, bg=True)
+        s.arrow([(1160, cy), (1230, cy)])
+    # A coding agent with the MCP server connected uses it first.
+    s.arrow([(430, 425), (720, 350)], dashed=True)
+    s.label(575, 393, "or the MCP server", size=14, bg=True)
+    s.plain(1230, 130, 230, 380, ["Your records", "with your", "permissions"])
+    s.write("ai-channels.svg")
+
+
 FIGURES = {
     "material-chain": material_chain, "procedure-interface-session": procedure_interface_session,
     "specimen-lineage": specimen_lineage, "templates": templates, "procedure-stages": procedure_stages,
@@ -908,6 +948,7 @@ FIGURES = {
     "what-brainstem-records": what_records, "where-to-record": where_to_record, "planning-states": planning_states,
     "public-sharing-scope": public_sharing_scope,
     "export-nwb-pipeline": export_nwb_pipeline, "setup-type-categories": setup_type_categories,
+    "ai-channels": ai_channels,
 }
 FIGURES.update({f"behavior-tracks-{page}": (lambda page=page: behavior_tracks(page)) for page in BEHAVIOR_TRACK_PAGES})
 FIGURES.update({f"setup-hub-{page}": (lambda page=page: setup_hub(page)) for page in SETUP_HUB_PAGES})

@@ -19,8 +19,11 @@ Environment:
     BRAINSTEM_SCREENSHOT_ASSISTANT     1 on a server whose AI assistant answers: ai-assistant-drawer-results shows results
 
 Most pictures only look; a few write as the demo user: deleted-entries-recover-page deletes a session kept for it,
-user-profile-sessions ends the demo user's other sessions, and user-profile-token-created creates an API token and
-revokes it once the picture is taken.
+user-profile-sessions ends the demo user's other sessions, user-profile-token-created creates a read-only API
+token and revokes it once the picture is taken (the picture shows a stand-in, not the token),
+user-profile-api-token-management creates a read-only token and connects an
+example app through the sign-in page and removes both after the picture, and mcp-connect-consent registers an
+example app that is never allowed.
 
     python scripts/screenshots.py                 # every screenshot and walkthrough
     python scripts/screenshots.py forms-materials-editor dashboard-manage-widgets
@@ -40,10 +43,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT = REPO_ROOT / "docs" / "assets" / "images" / "screenshots"
 BASE = os.environ.get("BRAINSTEM_URL", "http://localhost:8000").rstrip("/")
-USER = os.environ.get("BRAINSTEM_SCREENSHOT_USER", "docs-screens@brainstem.org")
+USER = os.environ.get("BRAINSTEM_SCREENSHOT_USER", "demo-user@brainstem.org")
 PASSWORD = os.environ.get("BRAINSTEM_SCREENSHOT_PASSWORD", "")
 CHECKOUT = os.environ.get("BRAINSTEM_CHECKOUT", "")
 VIEWPORT = {"width": 1440, "height": 900}
+# Image pixels per CSS pixel. At 2 a picture is sharp on high-density screens and when a reader opens it at full
+# size; its display width (the CSS width) is written into the pages that show it, see `record_width`.
+SCALE = max(1, int(os.environ.get("BRAINSTEM_SCREENSHOT_SCALE", "2")))
+WIDTHS = REPO_ROOT / "docs" / "_data" / "screenshots.yml"  # slug: display width in CSS pixels
 HIDE_CSS = "#djDebug,#djDebugToolbarHandle{display:none!important}"  # the debug toolbar of a development server
 # A desktop Chrome rather than "HeadlessChrome", which the active-sessions page would show as the device.
 USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -126,6 +133,16 @@ def open_row_menu(page):
         button.evaluate("b => b.click()")
 
 
+def drop_foreign_rows(page):
+    """Leave out of a picture the rows of an activity list or a change history that name another account than the
+    demo user's (someone else's work on the demo records). What remains is unchanged."""
+    page.evaluate("""allowed => { const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g;
+        document.querySelectorAll('.dashboard-activity-row, #change-history tbody tr').forEach(row => {
+            const found = (row.textContent.match(email) || []).map(e => e.toLowerCase());
+            if (found.some(e => !allowed.includes(e))) (row.closest('li') || row).remove(); }); }""",
+                  sorted({USER.lower()} | ALLOWED_EMAILS))
+
+
 def check_no_foreign_email(page):
     """Refuse a picture that shows anyone's email address but the demo user's: the demo dataset must be owned and
     performed by the demo user (manage.py generate_demo_project --user-email <demo user>), never a real account."""
@@ -143,14 +160,25 @@ def check_no_foreign_email(page):
 
 
 def first_row_link(page, list_path: str, query: str) -> str:
-    """The change-page path of the first entry a list search finds."""
+    """The change-page path of the entry a list search finds. The search also matches descriptions and related
+    records, so its first row can be another entry: the row whose own name holds every word of the query is taken,
+    else the first row that holds them anywhere, else the first row. The name is the row's header cell: the first
+    links of a row are its action icons."""
     page.goto(f"{BASE}{list_path}?q={query}", wait_until="networkidle")
-    links = page.locator("table tbody tr a").evaluate_all(
-        "els => els.map(e => e.getAttribute('href')).filter(h => h && h.includes('/change/'))"
+    rows = page.locator("table tbody tr").evaluate_all(
+        """rows => rows.map(row => { const link = [...row.querySelectorAll('a')].find(a => (a.getAttribute('href') || '').includes('/change/'));
+            const named = row.querySelector('th') || [...row.querySelectorAll('a')].find(a => a.innerText.trim());
+            return link ? [link.getAttribute('href'), named ? named.innerText : '', row.innerText] : null; }).filter(Boolean)"""
     )
-    if not links:
+    if not rows:
         raise LookupError(f"no entry for {query!r} under {list_path}")
-    return links[0].split("?")[0]  # drop the list's _changelist_filters, or appended queries break
+    words = [w.lower() for w in re.split(r"[^0-9A-Za-z]+", query.replace("+", " ")) if w]
+    def holds(text):
+        have = set(re.split(r"[^0-9a-z]+", text.lower()))
+        return all(word in have for word in words)
+    link = next((href for href, name, _row in rows if holds(name)),
+                next((href for href, _name, row in rows if holds(row)), rows[0][0]))
+    return link.split("?")[0]  # drop the list's _changelist_filters, or appended queries break
 
 
 # One target per documentation placeholder. `go` is a path or a callable(page) -> path; `steps` run after the
@@ -274,23 +302,39 @@ def confirm_identity(page):
         page.wait_for_load_state("networkidle")
 
 
-DOCS_TOKEN = "Docs example token"  # created for user-profile-token-created and revoked right after the picture
+def hide_assistant(page):
+    """Take the assistant's corner button out of a picture of an account page. These pages allow no injected
+    stylesheet (their content security policy), so the element's own style is set."""
+    page.evaluate("""() => document.querySelectorAll('.brainstem-assistant__launcher, #djDebug, #djDebugToolbarHandle')
+        .forEach(element => element.style.setProperty('display', 'none', 'important'))""")
 
 
-def revoke_docs_token(page) -> bool:
-    """Revoke the token user-profile-token-created made (its value is in the picture); True if there was one."""
-    page.goto(BASE + "/private/users/tokens/", wait_until="networkidle")
+# The demo user's example token: read-only, created for the picture of the new token and for the token list, and
+# revoked right after each picture.
+DOCS_READ_TOKEN = "Analysis scripts"
+# What the picture of a new token shows in place of the token itself: the header every such token starts with,
+# then dots. No picture holds a token, not even a revoked one.
+TOKEN_STAND_IN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9." + "\u2022" * 44
+DOCS_APP = "Example AI app"  # connected through the sign-in page for the pictures, disconnected after
+# Where the example app would be sent back to; the sign-in page names this host. A reserved example domain, so
+# the picture shows no local address. The redirect is never followed.
+DOCS_APP_CALLBACK = "https://ai-app.example/callback"
+TOKENS_PAGE = "/private/users/tokens/"
+MCP_ADDRESS = "https://www.brainstem.org/mcp"  # shown instead of the address of the server the picture is taken from
+
+
+def revoke_connection(page, name: str) -> bool:
+    """Delete the personal token, or disconnect the app, whose row on the token page names `name`; True if there
+    was one."""
+    page.goto(BASE + TOKENS_PAGE, wait_until="networkidle")
     found = page.evaluate("""name => {
-        const form = [...document.querySelectorAll("form[action^='delete/']")].find(f => {
-            for (let n = f.parentElement, i = 0; n && i < 8; n = n.parentElement, i++) {
-                if (n.querySelectorAll("form[action^='delete/']").length > 1) return false;
-                if (n.textContent.includes(name)) return true;
-            }
-            return false;
+        const form = [...document.querySelectorAll("form[action*='/tokens/delete/']")].find(f => {
+            const row = f.closest('tr');
+            return row && row.textContent.includes(name);
         });
         if (form) { form.setAttribute('data-docs-revoke', ''); return true; }
         return false;
-    }""", DOCS_TOKEN)
+    }""", name)
     if found:
         # Submit the form itself: its button asks for confirmation through a page script.
         with page.expect_navigation():
@@ -299,22 +343,134 @@ def revoke_docs_token(page) -> bool:
     return found
 
 
-def create_docs_token(page):
-    """Create a personal access token, confirming the identity when the page asks, so the page that shows the new
-    token once is open."""
+def revoke_docs_token(page) -> bool:
+    """Revoke the token user-profile-token-created made; True if there was one."""
+    return revoke_connection(page, DOCS_READ_TOKEN)
+
+
+def create_token(page, name: str, read_only: bool = False):
+    """Create a personal access token on its form, confirming the identity when the page asks, so the page that
+    shows the new token once is open."""
     for _ in range(3):
-        page.fill("#token_name", DOCS_TOKEN)
+        page.goto(BASE + TOKENS_PAGE + "create/", wait_until="networkidle")
+        if page.locator("#id_current_password, input[name=otp_token]").count():
+            confirm_identity(page)
+        if not page.locator("#id_name").count():
+            continue
+        page.fill("#id_name", name)
+        if read_only:
+            # The native checkbox is hidden and drawn on its label, so tick it through the label.
+            if not page.locator("#id_read_only").is_checked():
+                page.locator("label[for=id_read_only]").first.click()
         with page.expect_navigation():
-            page.locator("form[action='create/'] [type=submit]").first.click()
+            page.locator("form.token-form [type=submit]").first.click()
         page.wait_for_load_state("networkidle")
-        if page.locator("#access_token").count():
+        if page.locator("#access-token").count():
             return
         if page.locator("#id_current_password, input[name=otp_token]").count():
             confirm_identity(page)
-        elif not revoke_docs_token(page):  # left active by an earlier run that failed before revoking it
+            if page.locator("#access-token").count():
+                return
+        elif not revoke_connection(page, name):  # left active by an earlier run that failed before revoking it
             break
-        page.goto(BASE + "/private/users/tokens/", wait_until="networkidle")
     raise RuntimeError(f"no token was created (ended on {page.url})")
+
+
+def create_docs_token(page):
+    """The page that shows a new token once, for the demo user's read-only example token, with a stand-in where the
+    token is."""
+    create_token(page, DOCS_READ_TOKEN, read_only=True)
+    page.evaluate("standIn => { const field = document.querySelector('#access-token'); if (field) field.value = standIn; }",
+                  TOKEN_STAND_IN)
+    hide_assistant(page)
+
+
+def open_app_consent(page) -> dict:
+    """Register an example app with the sign-in (OAuth) server and open the page that asks what to allow it:
+    "Connect an app to BrainSTEM". Returns what the token exchange needs."""
+    import base64, hashlib, secrets
+    from urllib.parse import urlencode
+    registered = page.request.post(BASE + "/oauth/register", data={
+        "client_name": DOCS_APP, "redirect_uris": [DOCS_APP_CALLBACK], "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"],
+    })
+    if not registered.ok:
+        raise RuntimeError(f"the example app could not be registered ({registered.status})")
+    client_id = registered.json()["client_id"]
+    verifier = secrets.token_urlsafe(48)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+    query = urlencode({"response_type": "code", "client_id": client_id, "redirect_uri": DOCS_APP_CALLBACK,
+                       "code_challenge": challenge, "code_challenge_method": "S256", "scope": "read write",
+                       "state": "docs"})
+    for _ in range(2):
+        page.goto(f"{BASE}/oauth/authorize?{query}", wait_until="networkidle")
+        if page.locator("#id_current_password, input[name=otp_token]").count():
+            confirm_identity(page)
+        if page.locator("form[action='/oauth/authorize']").count():
+            hide_assistant(page)
+            return {"client_id": client_id, "verifier": verifier}
+    raise RuntimeError(f"the sign-in page did not open (ended on {page.url})")
+
+
+def connect_docs_app(page, write: bool = False):
+    """Connect the example app as a person would: allow it on the sign-in page (reading only unless `write`), then
+    exchange the code it is sent back with, so it is listed as a connected app. The page's own form is sent without
+    following its answer, a redirect to the app's address, where nothing listens."""
+    from urllib.parse import parse_qs, urlsplit
+    app = open_app_consent(page)
+    fields = page.evaluate("""() => Object.fromEntries(
+        [...new FormData(document.querySelector("form[action='/oauth/authorize']")).entries()])""")
+    fields["action"] = "approve"
+    if write:
+        fields["allow_write"] = "on"
+    allowed = page.request.post(BASE + "/oauth/authorize", form=fields, max_redirects=0,
+                                headers={"Referer": page.url})
+    location = allowed.headers.get("location", "")
+    code = parse_qs(urlsplit(location).query).get("code", [""])[0]
+    if not code:
+        raise RuntimeError(f"the sign-in page did not allow the example app ({allowed.status})")
+    token = page.request.post(BASE + "/oauth/token", form={
+        "grant_type": "authorization_code", "code": code, "redirect_uri": DOCS_APP_CALLBACK,
+        "client_id": app["client_id"], "code_verifier": app["verifier"],
+    })
+    if not token.ok:
+        raise RuntimeError(f"the example app's code was refused ({token.status})")
+
+
+def token_page_with_connections(page):
+    """The token page with one read-only personal token and one connected app, and production's MCP address."""
+    create_token(page, DOCS_READ_TOKEN, read_only=True)
+    connect_docs_app(page)
+    page.goto(BASE + TOKENS_PAGE, wait_until="networkidle")
+    hide_assistant(page)
+    show_mcp_address(page)
+
+
+def revoke_docs_connections(page):
+    revoke_connection(page, DOCS_READ_TOKEN)
+    revoke_connection(page, DOCS_APP)
+
+
+def show_mcp_address(page):
+    """The Connect with MCP panel names the server the picture is taken from; show production's address."""
+    page.evaluate(r"""address => {
+        const field = document.querySelector('#mcp-address');
+        if (field) field.value = address;
+        document.querySelectorAll('.token-mcp pre code').forEach(code => {
+            code.textContent = code.textContent.replace(/https?:\/\/[^\s/]+\/mcp/, address);
+        });
+    }""", MCP_ADDRESS)
+
+
+def place_plan(page):
+    """In the coordinate planner: a silicon probe aimed at the dorsal hippocampus of the mouse, entered as a
+    person would, once the atlas is shown."""
+    page.locator("[data-planner-place]:not([disabled])").first.wait_for(timeout=90000)
+    for key, value in (("apCoordinate", "-2"), ("mlCoordinate", "1.5"), ("dvCoordinate", "1.5")):
+        page.fill(f"#planner-value-{key}", value)
+    page.locator("[data-planner-device]").select_option("SiliconProbeImplant")
+    page.locator("[data-planner-result]:not([hidden])").first.wait_for(timeout=60000)
+    page.wait_for_timeout(2500)
 
 
 GET_STARTED_PROJECT = "Hippocampal place cells 2026"  # the project get-started-project-form fills in
@@ -377,7 +533,7 @@ def show_brain_regions(page):
 
 # The 3D view at a lower brain opacity, so the implant's track shows through the brain.
 BRAIN_OPACITY_JS = ("const r = document.querySelector('[data-coordinate-brain-opacity]');"
-                    " if (r) { r.value = 25; r.dispatchEvent(new Event('input', {bubbles: true})); }")
+                    " if (r) { r.value = 60; r.dispatchEvent(new Event('input', {bubbles: true})); }")
 # The CKEditor description box as tall as its text, not its 300-pixel default.
 SHORT_EDITOR_CSS = (".ck.ck-editor__main > .ck-editor__editable, .ck-editor__editable_inline"
                     "{min-height: 0 !important; height: auto !important}")
@@ -400,7 +556,9 @@ TARGETS: list[dict] = [
     # Every step of the checklist, the completed ones included (they sit in a collapsed <details>).
     {"slug": "dashboard-getting-started", "go": "/private/", "clip": ".dashboard-item:has-text('Getting started')",
      "steps": [("js", "document.querySelectorAll('details.dashboard-onboarding-completed').forEach(d => d.open = true)"), ("wait", 500)]},
-    {"slug": "dashboard-recent-activity", "go": "/private/", "steps": [("call", lambda p: p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).first.click() if p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).count() else p.locator(".header__action__button").nth(6).click()), ("wait", 1500)]},
+    {"slug": "dashboard-recent-activity", "go": "/private/", "steps": [("call", lambda p: p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).first.click() if p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).count() else p.locator(".header__action__button").nth(6).click()), ("wait", 1500),
+     # The demo user's own activity: other accounts also work on the demo records of a development server.
+     ("click", "My Changes"), ("wait", 1500)]},
     # List view
     {"slug": "list-view-procedures", "go": "/private/modules/procedure/", "viewport": {"width": 1440, "height": 680}},
     {"slug": "list-view-sessions", "go": "/private/stem/session/", "viewport": {"width": 1440, "height": 680}},
@@ -443,7 +601,7 @@ TARGETS: list[dict] = [
         ("wait", 600)]},
     # The server's own messages: the browser's required-field check is switched off, so the form is submitted empty.
     # The guided duplicate page of a subject (Duplicate in the header of its details page), with two kinds ticked.
-    {"slug": "forms-duplication-page", "go": entry("/private/stem/subject/", "SAMPLE+Mouse+M09", "duplicate/"),
+    {"slug": "forms-duplication-page", "go": entry("/private/stem/subject/", "M09+Antonio", "duplicate/"),
      "steps": [("js", "[...document.querySelectorAll('input[type=checkbox]')].filter(c => /^\\s*(Procedures|Subject logs)/.test("
                       "(c.closest('label') || c.parentElement).textContent)).forEach(c => { if (!c.checked) c.click(); })"), ("wait", 400)]},
     # Single entry view: the details page of an entry
@@ -466,7 +624,7 @@ TARGETS: list[dict] = [
     {"slug": "ephys-session-data-acquisition", "go": entry("/private/stem/session/", "R02+Steve+Reversal+01", ""),
      "viewport": {"width": 1440, "height": 1100}, "around": acquisition_entry("Extracellular Electrophysiology"),
      "steps": [("click", "Data acquisition ("), ("wait", 800),
-               ("call", scroll_to_top(acquisition_entry("Extracellular Electrophysiology")[0])), ("wait", 400)]},
+               ("call", scroll_to_top(acquisition_entry("Extracellular Electrophysiology")[0], offset=190)), ("wait", 400)]},
     {"slug": "2p-data-acquisition-tab", "go": entry("/private/stem/session/", "M03+Mirabel+Acquisition+01", ""),
      "viewport": {"width": 1440, "height": 1100}, "around": acquisition_entry("Two-Photon Microscopy"),
      "steps": [("click", "Data acquisition ("), ("wait", 800),
@@ -520,12 +678,26 @@ TARGETS: list[dict] = [
      "pad": 24, "steps": [("open_select2", "#id_target_regions", "CA1"), ("wait", 1000)]},
     # Account
     {"slug": "user-profile-page", "go": "/private/users/user/63/"},
-    {"slug": "user-profile-api-token-management", "go": "/private/users/tokens/"},
-    # A token just created, shown once. It is a real token of the demo user, so it is revoked as soon as the picture
-    # is taken, also when the capture fails (`cleanup`); creating it may ask for the password and two-factor code
-    # again (BRAINSTEM_CHECKOUT).
-    {"slug": "user-profile-token-created", "go": "/private/users/tokens/", "viewport": {"width": 1440, "height": 1100},
-     "around": [".login-signup__form__header", "#access_token", "#copy_btn", "a.link-element--arrow-back"], "pad": 24,
+    # The token page with a read-only personal token and a connected app. Both are made for the picture as the demo
+    # user (the app through the sign-in page) and removed once it is taken, also when the capture fails.
+    {"slug": "user-profile-api-token-management", "go": TOKENS_PAGE, "full": True,
+     "steps": [("call", token_page_with_connections)], "cleanup": [("call", revoke_docs_connections)]},
+    # The coordinate planner as a full page with a plan placed (the planner saves nothing).
+    {"slug": "coordinate-planner", "go": "/private/coordinate-planner/", "viewport": {"width": 1440, "height": 900},
+     "steps": [("call", place_plan)]},
+    # The Connect with MCP panel of the token page: the server address an AI application is given.
+    # A narrow window, so the panel is about as wide as the column it is shown in and its text stays readable.
+    {"slug": "mcp-connect-with-mcp", "go": TOKENS_PAGE, "clip": ".token-mcp", "viewport": {"width": 900, "height": 900},
+     "steps": [("call", show_mcp_address), ("call", hide_assistant)]},
+    # The page that asks what to allow an app that connects by signing in. The example app is registered for the
+    # picture and never allowed, so nothing is connected (the server drops unused registrations after a month).
+    {"slug": "mcp-connect-consent", "go": TOKENS_PAGE, "viewport": {"width": 1100, "height": 900},
+     "steps": [("call", open_app_consent)], "clip": ".oauth-card"},
+    # A token just created, shown once: the demo user's read-only example token, with a stand-in where the token is.
+    # The token is revoked as soon as the picture is taken, also when the capture fails (`cleanup`); creating it may
+    # ask for the password and two-factor code again (BRAINSTEM_CHECKOUT).
+    {"slug": "user-profile-token-created", "go": TOKENS_PAGE, "viewport": {"width": 1440, "height": 1100},
+     "clip": ".token-panel",
      "steps": [("call", create_docs_token), ("wait", 500)], "cleanup": [("call", revoke_docs_token)]},
     # Earlier runs' sessions ended, then one more sign-in from another browser: a second row with its Log out button.
     {"slug": "user-profile-sessions", "go": "/private/users/sessions/", "viewport": {"width": 1440, "height": 700},
@@ -547,8 +719,12 @@ TARGETS: list[dict] = [
     {"slug": "ai-assistant-drawer-results", "go": "/private/stem/subject/",
      "around": [".brainstem-assistant__examples", ".brainstem-assistant__submit"], "pad": 24, "steps": ASSISTANT_QUESTION,
      "after": [("click_sel", ".brainstem-assistant__close")]},
-    {"slug": "project-public-access-dialog", "go": entry("/private/stem/project/", "Neural+dynamics"),
-     "steps": [("js", "document.querySelector('#id_is_public_1').click()"), ("wait", 1200)], "after": [("press", "body", "Escape")]},
+    # The demo project is public already: the form is first set to Private, confirming that dialog (nothing is saved:
+    # the target refuses writes), so that choosing Public asks "Make this project public?".
+    {"slug": "project-public-access-dialog", "go": entry("/private/stem/project/", "Neural+dynamics"), "no_save": True,
+     "steps": [("js", "document.querySelector('#id_is_public_0').click()"), ("wait", 800),
+               ("click", "Make private"), ("wait", 800),
+               ("js", "document.querySelector('#id_is_public_1').click()"), ("wait", 1200)], "after": [("press", "body", "Escape")]},
     # The whole page, down to Save and Return to project under the tables.
     {"slug": "project-permissions", "go": entry("/private/stem/project/", "Neural+dynamics", "manage/"), "full": True},
     # Deleted entries
@@ -566,7 +742,7 @@ TARGETS: list[dict] = [
      "around": [field("type"), field("status"), field("subject"), field("source_specimen_set"), field("baseline_conditions"),
                 field("quality"), field("item_count")]},
     {"slug": "specimen-session-form", "go": entry("/private/stem/session/", "Coronal+sections+-+Confocal"), "viewport": {"width": 1440, "height": 620}},
-    {"slug": "experimentalinterface-add-form", "go": entry("/private/modules/experimentalinterface/", "Silicon")},
+    {"slug": "experimentalinterface-add-form", "go": entry("/private/modules/experimentalinterface/", "R06+Carol+Silicon")},
     # A fixation, the step the tutorial illustrates here.
     {"slug": "specimen-procedure-materials", "go": entry("/private/modules/specimenprocedure/", "immersion"), "clip": "section.inline-group.selected",
      "steps": [("click", "Materials ("), ("wait", 800)]},
@@ -575,7 +751,7 @@ TARGETS: list[dict] = [
     # Both forms in full, the description box as tall as its one line of text.
     {"slug": "data-storage-form", "go": entry("/private/personal_attributes/datastorage/", "Primary+Working"), "full": True, "css": SHORT_EDITOR_CSS},
     {"slug": "setup-form", "go": entry("/private/personal_attributes/setup/", "Rat+Electrophysiology+Rig"), "full": True, "css": SHORT_EDITOR_CSS},
-    {"slug": "equipment-form", "go": entry("/private/modules/equipment/", "SmartBox")},
+    {"slug": "equipment-form", "go": entry("/private/modules/equipment/", "Open+Ephys+Acquisition+Board")},
     # A silicon probe in stock, the tutorial's example.
     {"slug": "consumable-stock-form", "go": entry("/private/modules/consumablestock/", "Silicon")},
     {"slug": "behavioral-assay-form", "go": entry("/private/personal_attributes/behavioralassay/", "Novel+Object"), "viewport": {"width": 1440, "height": 640}},
@@ -587,7 +763,7 @@ TARGETS: list[dict] = [
     # lists pick the demo project and its animals, which stand in for the tutorial's).
     # Getting started: the add forms the steps describe, filled in as the step says (not saved).
     {"slug": "get-started-project-form", "go": "/private/stem/project/add/", "around": FORM_CARD, "pad": 24,
-     "steps": [("wait", 600), ("fill", "#id_name", "Hippocampal place cells 2026"), ("select2", "#id_authgroups", "SAMPLE"), ("wait", 500)]},
+     "steps": [("wait", 600), ("fill", "#id_name", "Hippocampal place cells 2026"), ("select2", "#id_authgroups", "Spatial Memory"), ("wait", 500)]},
     # The project the guide's first step creates is not in the demo dataset: the demo project is picked (so the
     # subjects list loads) and shown under that project's name (stand_in_project).
     {"slug": "get-started-subject-form", "go": "/private/stem/subject/add/", "around": FORM_CARD, "pad": 24,
@@ -1272,7 +1448,7 @@ SHOT_LINKS = {
     "A STAR Methods draft with the RRIDs for your paper": ("/webinterface/exports-and-reports/", "More about exports and reports"),
     "Every record through the REST API, from Python or MATLAB": ("/api/", "Explore the API"),
     "The AI assistant searches your records in plain language": ("/webinterface/ai-assistant/", "About the AI assistant"),
-    "It answers with the matching records, within your permissions": ("/tutorials/working-with-ai/", "Working with AI"),
+    "It answers with the matching records, within your permissions": ("/tutorials/ai-assistant/", "Try the AI assistant"),
     "Enter rows one field at a time, or paste them from a spreadsheet": ("/webinterface/import-tool/", "Learn about the import tool"),
     "Each row is checked before anything is imported": ("/webinterface/import-tool/", "Learn about the import tool"),
     "Or upload a CSV, with a template for every record type": ("/webinterface/import-tool/", "CSV import"),
@@ -1944,6 +2120,38 @@ def compress(file: Path):
     image.quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(file, optimize=True)
 
 
+def record_width(slug: str):
+    """Write the picture's display width (its pixel width divided by SCALE) where the pages read it: the
+    `{: width="..." }` of every Markdown embed of the picture, and docs/_data/screenshots.yml for the slide strips.
+    Without it a picture taken at SCALE 2 would be shown twice as large as the interface it shows."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    file = OUT / f"{slug}.png"
+    if not file.exists():
+        return
+    width = round(Image.open(file).size[0] / SCALE)
+    widths = {}
+    if WIDTHS.exists():
+        for line in WIDTHS.read_text().splitlines():
+            if ":" in line and not line.startswith("#"):
+                name, value = line.split(":", 1)
+                widths[name.strip()] = int(value)
+    widths[slug] = width
+    WIDTHS.parent.mkdir(parents=True, exist_ok=True)
+    WIDTHS.write_text("# Display width in CSS pixels of each screenshot taken above scale 1; written by "
+                      "scripts/screenshots.py.\n" + "".join(f"{name}: {widths[name]}\n" for name in sorted(widths)))
+    embed = re.compile(r"(!\[[^\]]*\]\([^)]*/screenshots/" + re.escape(slug) + r"\.png\))(\{:[^}]*\})?")
+    for page in (REPO_ROOT / "docs").rglob("*.md"):
+        if "_site" in page.parts:
+            continue
+        text = page.read_text()
+        changed = embed.sub(lambda match: f'{match.group(1)}{{: width="{width}" }}', text)
+        if changed != text:
+            page.write_text(changed)
+
+
 def run(slugs: list[str]):
     from playwright.sync_api import sync_playwright
 
@@ -1952,7 +2160,7 @@ def run(slugs: list[str]):
     done, failed = [], []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        context = browser.new_context(viewport=VIEWPORT, device_scale_factor=1, user_agent=USER_AGENT, locale=LOCALE)
+        context = browser.new_context(viewport=VIEWPORT, device_scale_factor=SCALE, user_agent=USER_AGENT, locale=LOCALE)
         context.add_init_script(NUMBER_FIELDS_JS)
         # The debug toolbar hidden from the first paint, also on pages a step opens (a submitted form, a reload).
         context.add_init_script("document.addEventListener('DOMContentLoaded', () => { if (!document.head) return;"
@@ -1987,6 +2195,7 @@ def run(slugs: list[str]):
                 for step in target.get("steps", []):
                     do_step(page, step)
                 page.wait_for_load_state("networkidle")
+                drop_foreign_rows(page)
                 check_no_foreign_email(page)
                 file = OUT / f"{slug}.png"
                 if target.get("around"):
@@ -2038,9 +2247,11 @@ def run(slugs: list[str]):
     import shutil
     for slug in list(done):
         compress(OUT / f"{slug}.png")
+        record_width(slug)
     for alias, base in ALIASES.items():
         if (not slugs or alias in slugs) and (OUT / f"{base}.png").exists():
             shutil.copyfile(OUT / f"{base}.png", OUT / f"{alias}.png")
+            record_width(alias)
             done.append(alias)
     print(f"{len(done)} screenshots written to {OUT}; {len(failed)} failed")
     return 1 if failed else 0

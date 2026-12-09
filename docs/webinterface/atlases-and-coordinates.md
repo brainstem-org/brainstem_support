@@ -37,7 +37,7 @@ Surface systems take **AP coordinate** (positive is anterior), **ML coordinate**
 
 The **Atlas** field chooses the reference atlas for the target regions: "The active anatomical atlas. You can set your preferred atlas in your profile". The list holds the active atlases with imported regions, grouped by species, and is preloaded with the **Atlas preference** from your [profile]({{"webinterface/user-profile/#atlas-preference"|absolute_url}}). When the subject's species has exactly one compatible atlas, it is selected automatically. The atlas must match the subject's species ("The atlas must match the subject species."), and a subject's species cannot be changed while its procedures reference an atlas of another species.
 
-![Choosing target regions: typing CA1 lists CA1 : Cornu ammonis 1; CA1 and CA3 are already selected.]({{site.baseurl}}/assets/images/screenshots/atlases-region-picker.png)
+![Choosing target regions: typing CA1 lists CA1 : Cornu ammonis 1; CA1 and CA3 are already selected.]({{site.baseurl}}/assets/images/screenshots/atlases-region-picker.png){: width="1018" }
 {: .screenshot }
 *Choosing target regions: typing CA1 lists CA1 : Cornu ammonis 1; CA1 and CA3 are already selected.*
 
@@ -98,8 +98,11 @@ The **Coordinate viewer** ("View coordinates and implantation track in anatomica
 
 The device is drawn from the procedure: a silicon probe with the shank count, pitch and thickness of the probe design recorded in the Materials tab ("No silicon-probe material is saved; a schematic single shank is shown." otherwise), an optic fiber, an injection volume, a single wire or reference electrode, a burr hole or ECoG array on the surface, or a generic implantation trajectory. Atlas attribution and licence are shown in the dialog.
 
+To try coordinates before a surgery, without a procedure to save them on, use the [Coordinate planner]({{"webinterface/coordinate-planner/"|absolute_url}}): it draws a typed or clicked position in the same viewer and hands the result to a planned procedure.
+
 ## Related
 
+- [Coordinate planner]({{"webinterface/coordinate-planner/"|absolute_url}}): trying coordinates in an atlas before surgery
 - [Coordinate systems]({{"datamodel/schemas/coordinates/"|absolute_url}}): every system with its fields, units and sign conventions
 - [Anatomical references (atlases)]({{"datamodel/taxonomies/anatomicalreference/"|absolute_url}}) and [Anatomical regions]({{"datamodel/taxonomies/anatomicalregion/"|absolute_url}}): the atlases and their region trees
 - [Procedures]({{"datamodel/modules/procedure/"|absolute_url}}) and [Experimental interfaces]({{"datamodel/modules/experimentalinterface/"|absolute_url}}): the entries that carry coordinates and target regions

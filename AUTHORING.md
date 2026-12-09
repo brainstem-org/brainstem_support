@@ -116,7 +116,14 @@ that matches its task, or a new group when none fits; the group page lists its c
 
 Audience: a user following along. A tutorial has a goal stated in the first paragraph, prerequisites, numbered
 steps with the exact labels to click and values to enter, callouts for consequences, and "Next steps" linking to
-the data-model and feature pages. A tutorial never duplicates a field reference; it links to it.
+the data-model and feature pages. A tutorial never duplicates a field reference; it links to it. A request the reader
+types into an AI application or the assistant is a `text` code block followed by `{: .prompt }`, so a long request
+wraps and can be copied.
+
+Every tutorial names its group in the front matter (`nav_group: Set up your lab`). The side menu prints the group
+as a subheading above the first tutorial of each run of neighbours that share it
+(`docs/_includes/components/nav/links.html`, a copy of the theme's file with that one addition), so keep the
+`nav_order` of a group's tutorials together and use the group names of the learning path on `docs/tutorials.md`.
 
 ### Tool pages (`docs/tools/*.md`, hand-written)
 
@@ -137,7 +144,11 @@ A page asks for a screenshot with an HTML comment on its own line, `<!-- screens
 `docs/assets/images/screenshots/<slug>.png` from a BrainSTEM instance that holds the demo dataset
 (`manage.py generate_demo_project --user-email <demo user>`), logged in as that user. The pages then embed the
 image as `![caption]({{site.baseurl}}/assets/images/screenshots/<slug>.png)` followed by `{: .screenshot }` and
-the caption in italics. Rerun the script after a release so every picture shows the current interface; add a
+the caption in italics. Pictures are taken at twice the screen's density (`BRAINSTEM_SCREENSHOT_SCALE`, default 2), so
+they are sharp on high-density screens and when a reader clicks one to open it at full size. The script writes each
+picture's display width into its embeds (`![caption](...){: width="403" }`) and into `docs/_data/screenshots.yml`
+for the slide strips; do not type these widths by hand. A picture of one panel is taken in a window about as wide as
+the page's column (a `viewport` on its target), so its text is not shrunk. Rerun the script after a release so every picture shows the current interface; add a
 target to `TARGETS` (or an alias in `ALIASES`) for every new slug. It needs Playwright, the server URL and the
 demo credentials in the environment (`BRAINSTEM_URL`, `BRAINSTEM_SCREENSHOT_USER`, `BRAINSTEM_SCREENSHOT_PASSWORD`,
 and `BRAINSTEM_CHECKOUT` when the demo user has two-factor authentication).
@@ -197,7 +208,8 @@ Drawings are generated, never edited by hand:
   session kinds, the data-model overview, the landing-page picture, the behavior and setup tracks, the setup
   hub (where setups and equipment are used) and the parts of a session (behavior, data acquisition, manipulation and
   epochs); the last three are drawn once per page that shows them, with that page's model solid), and the reader aids: where to record what, the planning states, the public-sharing scope, the
-  setup type categories and the export-to-NWB pipeline. Edit the figure's function and rerun it,
+  setup type categories, the export-to-NWB pipeline and the three AI channels (assistant, MCP server, agent
+  skills). Edit the figure's function and rerun it,
   for example `python scripts/render_diagrams.py session-kinds`.
 - `scripts/render_example_figure.py` draws the worked example on the data model page (`data-model-example.svg`,
   one ephys session in a rat as table cards).
