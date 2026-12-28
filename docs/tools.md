@@ -44,7 +44,7 @@ All tools follow the same conventions, so what you learn in one carries over:
 - **Paging**: 100 records per page by default and at most 500; `load_all` follows every page.
 - **Lists replace**: sending a list field replaces the whole list (see the warning below).
 - **Updates**: Python `save` with an `id` sends `PATCH`, so only the fields you send change. MATLAB `save` sends `PUT` by default, which expects the complete record; pass `'method', 'patch'` to send only the fields you change.
-- **Versions**: the current clients (Python 2.1, MATLAB 2.1) address every resource of the current data model, including specimens, interfaces and materials, and add exports and anonymous public reads. Older clients still read the classic models but answer "Unknown model" for the new ones.
+- **Versions**: the current clients (Python 2.1 or newer, MATLAB 2.1) address every resource of the current data model, including specimens, interfaces and materials, and add exports and anonymous public reads. Python 2.3 adds batch import, `set_visibility` and the `extrafield` model. Older clients still read the classic models but answer "Unknown model" for the new ones.
 
 {: .warning }
 > A list loaded with `include` holds only the linked records you can read. Saving that list back removes the links to records you cannot see. Load the record without `include` before you change one of its lists.

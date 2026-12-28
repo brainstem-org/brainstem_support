@@ -27,14 +27,7 @@ Version 2.1 addresses every resource of the current data model, including specim
 pip install brainstem_python_api_tools
 ```
 
-{: .note }
-> At the time of writing PyPI serves version 2.1.1. Versions 2.2 and 2.3, with [batch import](#batch-import) and [`set_visibility`](#making-a-record-public), are on the main branch of the repository and not yet published. Until they are, install them from the repository:
->
-> ```bash
-> pip install git+https://github.com/brainstem-org/brainstem_python_api_tools.git
-> ```
-
-Python 3.10 or newer from version 2.2 on (2.1.1 is the last release for Python 3.8 and 3.9). The package depends on `requests` and, from version 2.3 on, on `filelock`, which keeps two processes from writing the same batch import state file.
+Python 3.10 or newer from version 2.3 on (2.1.1 is the last release for Python 3.8 and 3.9). The package depends on `requests` and, from version 2.3 on, on `filelock`, which keeps two processes from writing the same batch import state file.
 
 ## Authentication
 

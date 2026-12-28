@@ -95,15 +95,16 @@ Specimen (ex vivo) sessions are supported; the subject is reached through the sp
 | `virus`, `pharmacology`, `stimulus_notes` | virus injections with construct, batch and titer; anesthesia, analgesics, drug and fluid administrations and pharmacological manipulations; other manipulations |
 | `data_collection` | one line per data acquisition: type, file name, format, sampling rate, channels, interfaces, equipment |
 | `slices` | specimen sets, specimens and specimen procedures |
-| `Subject` | subject id, species (binomial or NCBI Taxonomy IRI), strain, sex, date of birth, age, genotype, latest weight before the session, description |
+| `Subject` | subject id, species (binomial or NCBI Taxonomy IRI), strain, sex, date of birth, age, genotype, latest weight before the session, description, with the subject's free-form fields and extra field values |
 | `Device`, `ElectrodeGroup`, `OptogeneticStimulusSite` | equipment and experimental interfaces, hardware devices and probe designs; one electrode group per probe with the region acronyms as location; an optic fiber with one recorded wavelength |
+| `notes` | the session's free-form fields and [extra field](/webinterface/extra-fields/) values, under "Session custom fields", as `Label (key): value unit` |
 | epochs table | session epochs with their linked records |
 
 Not yet written: electrode rows, `ElectricalSeries`, `OptogeneticSeries`, imaging planes, intracellular recordings, position or video data, trials. The repository's `docs/modalities.md` lists the coverage per modality.
 
 ## Extension output
 
-`--extension brainstem` adds a `/general/brainstem` group written with [ndx-brainstem](/tools/ndx-brainstem/): one table per record kind (projects, subjects, sessions, specimen sets, procedures, interfaces, materials, acquisitions, manipulations, behaviors, epochs, logs and their entries, catalog entries, people, atlases, regions, publications, suppliers, and more), with every field as stored and links between tables. Each typed row names its schema as `<Family>/<Type>@<version>` and a schema table lists the permanent URL of every cited schema version (see [Public schemas](/api/public-schemas/)); `--embed-schemas` stores the schema documents themselves in the file.
+`--extension brainstem` adds a `/general/brainstem` group written with [ndx-brainstem](/tools/ndx-brainstem/): one table per record kind (projects, subjects, sessions, specimen sets, procedures, interfaces, materials, acquisitions, manipulations, behaviors, epochs, logs and their entries, catalog entries, people, atlases, regions, publications, suppliers, and more), with every field as stored and links between tables. From version 0.2 on, the extra fields are two tables of their own: `extra_fields` with the definitions and `extra_field_values` with one row per value, linked to its definition and its record. Each typed row names its schema as `<Family>/<Type>@<version>` and a schema table lists the permanent URL of every cited schema version (see [Public schemas](/api/public-schemas/)); `--embed-schemas` stores the schema documents themselves in the file.
 
 Coordinates recorded in the bregma- and lambda-based absolute systems and in Allen CCFv3 are also written as `ndx-anatomical-localization` tables. `--herd` writes the ontology terms (NCBI Taxonomy, RRIDs, atlas regions) as a sidecar.
 
@@ -137,7 +138,8 @@ print(result.exit_code, result.manifest.summary)
 ## Limitations
 
 - Metadata only; no time series, electrode positions, imaging planes or trials. Raw-data conversion is planned.
-- Version 0.1.1 reads export format 2.x; format 2.1 is required for regions, publications, suppliers, user names and log entries. The current BrainSTEM release writes [format 3.0](/api/export/#changes-between-versions), which 0.1.1 refuses with "export format 3.0 is not supported; this release reads format 2.x". Until a release of the converter reads format 3.0, only exports saved before the change convert.
+- Version 0.2 reads export formats 2.x and 3.0; format 2.1 or newer is required for regions, publications, suppliers, user names and log entries. Version 0.1.1 refuses the [format 3.0](/api/export/#changes-between-versions) files BrainSTEM now writes ("export format 3.0 is not supported"): upgrade with `pip install -U brainstem-nwb`.
+- [Extra fields](/webinterface/extra-fields/) of records other than sessions, subjects and projects are not written into the core NWB file; they are in the manifest and, with `--extension brainstem`, in the extension tables. Extra fields of the categories Ordering and Storage are kept out of the NWB file altogether.
 - Experimenter, lab and institution must be given in the configuration.
 - Brain-surface coordinate systems and approach angles are not written as localization points.
 
