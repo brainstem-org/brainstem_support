@@ -34,7 +34,17 @@ Unsaved changes on one tab are kept while you switch to another tab.
 
 ## Selecting related entries
 
-Dropdowns for related entries are searchable: click the field and type to filter the options. Beside most of these fields you find three icons:
+Dropdowns for related entries are searchable: click the field and type to filter the options. The search matches by words:
+
+- An option is kept when it contains every word you type, in any order: `cap multishank` finds "multishank probe with cap". Case and accents are ignored.
+- Text in double quotes stays together as one phrase: `"probe with cap"`.
+- A label with its value counts as one word: `shanks: 4` finds the four-shank probes, not every probe with a 4 in its name.
+- A word that starts with a digit matches where a number starts, so `4` finds "4" and "40" but not "384". Leading zeros are skipped: `42` finds "Rat0042". When nothing matches that way, the digits match anywhere, so the last digits of a catalogue number still find it.
+- In a dropdown with group headings, the heading counts as part of each of its options, so a group name narrows the list to that group.
+
+Region fields and the lists of the coordinate planner, which ask the server as you type, match every word and quoted phrases in the same way.
+
+Beside most of these fields you find three icons:
 
 - Pencil **Change selected {entry type}** opens the selected entry for editing in a popup.
 - Plus **Add another {entry type}** opens an empty form for a new entry in a popup. The popup inherits the filters of the parent form, for example the selected species.
@@ -74,6 +84,15 @@ Date fields have a **Today** link and date-time fields a **Now** link that fill 
 Procedures, data acquisitions, manipulations, equipment, consumables, logs and several other kinds of entry have a **Type** field. Choosing a type adds a **Details · {type}** section built from the type's schema: value and unit pairs, choices, lists, tables and time pickers. Hover over a field label or its help icon for the description of the field. The form also hides general fields that do not apply to the chosen type, for example coordinates are only shown on procedure types that place something in the brain.
 
 Empty optional detail fields are dropped when you save. Changing the type on a new entry rebuilds the details section for the new type. Some types are fixed once the entry exists: the field is then disabled and its label ends in "(cannot be altered)", for example **Type of procedure (cannot be altered)**. This applies to a procedure, specimen procedure or experimental interface that has materials ("Type cannot be changed while materials are associated with this record."), to the session type and to the target type of an experimental interface.
+
+## Extra fields
+
+Projects, sessions, subjects, specimen sets, specimens, behaviors, data acquisitions, procedures, specimen procedures, experimental interfaces, consumable stocks and equipment have an **Extra fields** section for what the built-in and type-specific fields do not cover. It has two parts:
+
+- **Project fields** (**Inventory fields** on a consumable stock, **Setup fields** on equipment) has one input per extra field that the entry's projects use for this kind of entry and this type. Each is checked as a number, an integer, text, yes/no, a choice or a date, and a BrainSTEM standard field is marked with the standard icon. **Add standard field** and **Define a project field** add one without leaving the form.
+- **Free-form fields** takes any other value as a key and a value, added with **Add free-form field**. The button on a row makes the key an extra field and moves the value over.
+
+On an add form of an entry that hangs from a session, subject or specimen set, the inputs appear once that parent and the type are chosen. Setting up extra fields, standard fields and the rules for entries in two projects are described on [Extra fields]({{"webinterface/extra-fields/"|absolute_url}}).
 
 ## Materials editor
 
@@ -145,7 +164,7 @@ Templates copy the type, details, coordinates, equipment, target regions, licens
 
 **Duplicate** on a details page or in a row menu creates a copy.
 
-- Subjects, sessions, specimen sets and procedure episodes open a guided duplicate page. The name defaults to "{name} (Copy)". Choose which related records to copy, for example **Procedures (N)**, **Subject logs (N)** or **Data acquisitions (N)**, **Epochs (N)**. **Copy as a plan** marks everything copied as planned, "as preparation for work that has not happened yet." Click **Check copy** for a dry run that reports what would differ, then **Duplicate**.
+- Subjects, sessions, specimen sets and procedure episodes open a guided duplicate page. The name defaults to "{name} (Copy)". Choose which related records to copy, for example **Procedures (N)**, **Subject logs (N)** or **Data acquisitions (N)**, **Epochs (N)**. **Copy as a plan** marks everything copied as planned, "as preparation for work that has not happened yet." Click **Check copy** for a dry run that reports what would differ, then **Duplicate**. The copy starts without what the original holds under Extra fields (values and free-form fields), since most of it is a result or status of the original; tick **Extra fields** to copy it. A copy made as a plan never takes them.
 - Other kinds of entry open a prefilled add form titled **Duplicate {entry type}**. Stages and materials are copied when the type stays the same; log entries are not copied ("The copy starts as an empty log."). The form warns about links you cannot add yourself.
 
 The copy belongs to you. Physical identity (experimental interfaces, tissue) is never copied, and stock you cannot use is downgraded to a catalog or manual material.
@@ -189,5 +208,6 @@ Password fields show a live checklist of the password rules while you type.
 - [Templates]({{"datamodel/modules/templates/"|absolute_url}}): what a template stores, which entries can be made from one and who can use it
 - [Atlases and coordinates]({{"webinterface/atlases-and-coordinates/"|absolute_url}}): the **Atlas** field, the region picker and the coordinate viewer
 - [Planning]({{"webinterface/planning/"|absolute_url}}): the **Status** field and the transitions of planned entries
+- [Extra fields]({{"webinterface/extra-fields/"|absolute_url}}): standard fields, project-defined fields and free-form fields
 - [Single entry view]({{"webinterface/single-entry-view/"|absolute_url}}): the read-only page a saved form opens
 - [Permissions]({{"datamodel/permissions/"|absolute_url}}): who may add and change entries in a project

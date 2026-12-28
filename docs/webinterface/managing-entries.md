@@ -10,10 +10,11 @@ has_toc: false
 # Managing entries
 {: .no_toc}
 
-The lifecycle of an entry beyond editing it: planned, performed and cancelled records, and what happens when an entry is deleted.
+The lifecycle of an entry beyond editing it: planned, performed and cancelled records, what happens when an entry is deleted, and the extra fields a lab sets up for its own entries.
 
 - [__Planning__]({{"webinterface/planning/"|absolute_url}}): Planned, performed and cancelled records, how they look, the transition buttons and the rules that keep plans and performed work apart
 - [__Deleted entries__]({{"webinterface/deleted-entries/"|absolute_url}}): What is deleted with an entry, the **Recover** list, the recover page and the revision history
+- [__Extra fields__]({{"webinterface/extra-fields/"|absolute_url}}): Standard fields, project-defined fields and free-form fields: setting them up, filling them in, and using them as columns and filters
 
 ## Related
 

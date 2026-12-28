@@ -45,6 +45,7 @@ Performed whole-set specimen procedures update the preparation conditions of the
 | `Licenses` | [Licenses]({{"datamodel/personal_attributes/license/"|absolute_url}}) authorizing the work, if applicable. |
 | `Notes` | Notes about the procedure (string; maximum length: 500 characters). |
 | `Type specific fields` | Fields that depend on the selected type, such as section thickness, orientation or retrieval method. See the [Specimen procedure types schema]({{"datamodel/schemas/specimenprocedure/"|absolute_url}}). |
+| `Extra fields` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the specimen set's projects define for specimen procedures, for every type or for some (**Project fields**), such as the standard fields Labeling result, Background level or Number of sections lost, and any other key and value (**Free-form fields**). A key the type already has as a field is refused. |
 | `Materials` | Ordered list of the [material usages]({{"datamodel/modules/materialusage/"|absolute_url}}) applied in the event (fixative, buffers, antibodies, mounting medium, slides, ...). Edited inside the procedure. *See below.* |
 | `Stages` | Ordered list of the [procedure stages]({{"datamodel/modules/procedurestage/"|absolute_url}}) of the event. Edited inside the procedure. *See below.* |
 

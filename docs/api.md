@@ -116,6 +116,7 @@ A **Read only** token "Reads everything you can read. Changes nothing." Use one 
 
 - **What works:** every `GET` request on the private and public portals: lists, single records, the recent-activity feed, token information and direct exports (`GET .../export/`).
 - **What is refused:** every `POST`, `PUT`, `PATCH` and `DELETE`, whatever your role in the project. The answer is `403` with `"detail": "This token may only read: ..."`, and it comes before the request is looked at, so nothing is validated or changed. This includes requesting a background export job, which is a `POST`; use the direct export instead.
+- **The one exception:** checking the rows of a [batch import](/api/batch-import/) (`POST /api/private/import/validate/`), which writes nothing. Running the import needs **Read and write**.
 - **Where it applies:** in the REST API, in the Python and MATLAB tools and the `brainstem` command line when they use the token (`BRAINSTEM_API_TOKEN`), and on the [MCP server](/api/mcp/#connecting), which then offers no writing tools.
 
 ### Option 2: Device authorization flow
@@ -216,7 +217,7 @@ Every resource has its own page with its fields, write rules, permissions and ex
 
 ### Core records
 {: .no_toc}
-- **[STEM](/api/stem/)**: projects, subjects, sessions, specimen sets and specimens, cohorts, collections, breedings and epochs.
+- **[STEM](/api/stem/)**: projects, subjects, sessions, specimen sets and specimens, cohorts, collections, breedings, epochs and the [extra fields](#extra-fields) a project defines.
 - **[Modules](/api/modules/)**: procedures, procedure episodes and logs, specimen procedures and logs, experimental interfaces, material usages, data acquisition, manipulations, behaviors, equipment, consumable stock, and the templates for each of them.
 - **[Personal attributes](/api/personal_attributes/)**: setups, inventories, behavioral assays, data storage, licenses and protocols.
 
@@ -241,6 +242,7 @@ Every resource has its own page with its fields, write rules, permissions and ex
 {: .no_toc}
 - **[Schemas](/api/schemas/)**: the type-specific JSON payloads (`type` + `details`, coordinate systems) and their versions.
 - **[Relationships](/api/relationships/)**: how resources connect, as the queries that follow each link.
+- **[Batch import](/api/batch-import/)**: many records from the rows of a table, with validation before anything is written.
 - **[Exports](/api/export/)**: a project or a session as one versioned JSON document.
 - **[Public schemas](/api/public-schemas/)**: the permanent URLs of every schema version.
 - **[Agent reference](/api/reference/)**: the server's own machine-readable description of its API.
@@ -287,6 +289,8 @@ A detail, create or update response uses the singular key: `{"session": {...}}`.
 
 Relations are returned as ids. Dates are ISO 8601 strings. Type-specific details are JSON objects validated against the [schema](/api/schemas/) of the selected type.
 
+Records carry `created_at` and `updated_at`, set by the server; the field table of each resource page lists them. `user` is the id of the account that created a record. It is read-only and returned on the private portal only: public responses leave it out and cannot be filtered or sorted on it.
+
 ## Query parameters
 
 With curl, pass `-g` (`--globoff`), because curl otherwise reads `{}` and `[]` in a URL as its own globbing syntax, and quote the URL so the shell leaves `&`, `[]` and `{}` alone. The Python and MATLAB tools build these parameters for you.
@@ -320,7 +324,7 @@ A filter can follow a relation into the related record only when that relation i
 | `session/?filter{subjects.species}=<species-id>` | yes, `subjects` is nestable |
 | `procedure/?filter{equipment.name}=Rig` | no, `equipment` is not nestable; look the equipment up first and filter with `filter{equipment.in}=<ids>` |
 
-Tags are filtered by name: `filter{tags.name}=control` (also `.in` and `.icontains`); records return tags as names. Type-specific `details` cannot be filtered on the server.
+Tags are filtered by name: `filter{tags.name}=control` (also `.in` and `.icontains`); records return tags as names. Type-specific `details` cannot be filtered on the server: fetch the candidate records and compare the values yourself, respecting units. Extra fields are the exception; see [Extra fields](#extra-fields).
 
 ### Sorting
 {: .no_toc}
@@ -339,7 +343,17 @@ Tags are filtered by name: `filter{tags.name}=control` (also `.in` and `.icontai
 /?include[]=dataacquisition.*&include[]=subjects.*
 ```
 
-Included records are returned next to the main list, under their own plural key ("sideloaded"), not nested inside each record. Only nestable relations can be included; on any other relation `include[]` is ignored and you get ids only. Only records you can read are included, and the relation's id list in that response then shows only those (see the warning under [Writing records](#writing-records)). `exclude[]=<field>` drops a field from the response.
+Included records are returned next to the main list, under their own plural key ("sideloaded"), not nested inside each record. Only nestable relations can be included; on any other relation `include[]` is ignored and you get ids only. Only records you can read are included, and the relation's id list in that response then shows only those (see the warning under [Writing records](#writing-records)).
+
+`exclude[]=<field>` drops a field from the response. To sideload only some fields of the related records, name them and exclude the rest:
+
+```
+/?include[]=projects.id&include[]=projects.name&exclude[]=projects.*
+```
+
+This returns the id and name of each project, where `include[]=projects.*` returns every field of every project. Prefer it for lists: whole related records make a page many times larger.
+
+Each record also carries a `links` block with the relative paths of its relation endpoints. It is not a field, so `exclude[]=links` answers `400`; add `exclude_links` to the query to leave it out.
 
 ### Pagination
 {: .no_toc}
@@ -361,7 +375,13 @@ Follow `page` up to `meta.total_pages`, or use `load_all` in the Python and MATL
 ### Planned records
 {: .no_toc}
 
-Procedures, specimen procedures, sessions and breedings carry a `status` of `planned`, `performed` or `cancelled`. Listings return performed records only unless you add `include_planned=true` or filter on `status` explicitly (`filter{status}=planned`). A record created without `status` is recorded as performed. The public portal never returns planned records.
+Procedures, specimen procedures, sessions and breedings carry a `status` of `planned`, `performed` or `cancelled`. Lists return what happened: they leave out planned and cancelled sessions, procedures, specimen procedures and breedings, planned procedure episodes, the data acquisitions, manipulations, behaviors and epochs of a planned session, and the materials of a planned record.
+
+- Add `include_planned=true`, or filter on the status yourself (`filter{status}=planned`, or `filter{session.status}=planned` for what belongs to a session), to get them. Materials carry `parent_status`.
+- Subjects, specimen sets and specimens are always listed, with their `status`.
+- A record fetched by id is returned whatever its status.
+- A record created without `status` is recorded as performed.
+- The public portal never returns planned records.
 
 ### Combining parameters
 {: .no_toc}
@@ -370,29 +390,83 @@ Procedures, specimen procedures, sessions and breedings carry a `status` of `pla
 /?filter{projects}=<project-id>&sort[]=-date_time&include[]=subjects.*&per_page=200
 ```
 
+## Extra fields
+
+A project can define [extra fields](/webinterface/extra-fields/): named values with a type, such as a number of trials or a spike-sorting status, that its records carry beside the built-in fields. Sessions, subjects and specimen sets take the extra fields of their projects, and a project its own. Behaviors, data acquisitions, procedures, specimens and specimen procedures take those of the projects of their session, subject or specimen set, and experimental interfaces those of the subject or specimen set they are placed on. Consumable stocks take the extra fields of their inventory and equipment those of its setup. Each of these resources returns four fields for them:
+
+| Field | Holds |
+|---|---|
+| `extra_fields` | The values of the record's extra fields as `{name: value}`, for example `{"nTrials": 240, "criterionReached": true}`. |
+| `extra_field_units` | Read-only. The units of those values, by the same names, for example `{"waterReward": "µL"}`. A value is a bare number; a name without an entry has no unit. |
+| `extra_field_ids` | Read-only. The ids of the extra fields behind the record's values that you may open. `include[]=extra_field_ids.*` adds them to the response, with their label, type, unit, description and options. |
+| `free_form_fields` | Keys and values that have no definition, as one JSON object. |
+
+The definitions are records of the [`extrafield`](/api/stem/extrafield/) resource. List the ones a project uses before you read or write values:
+
+```
+/api/private/stem/extrafield/?filter{projects}=<project-id>
+```
+
+### Names
+{: .no_toc}
+
+A name in `extra_fields` is the `key` of the definition. Where you can read two definitions with the same key, one per project, the bare key names the BrainSTEM standard field, else the oldest one, and the other is named `<key>__<first eight characters of its id>`, for example `trialCount__3f9a2c1b`. A name means the same definition in every record you read.
+
+### Filtering on extra fields
+{: .no_toc}
+
+```
+/?filter{extra_fields.nTrials.gt}=100
+/?filter{extra_fields.criterionReached}=true
+/?filter{extra_fields.priority.in}=High
+/?filter{extra_fields.nTrials.isnull}=true        (records without a value)
+/?filter{free_form_fields.sorter}=Kilosort4
+```
+
+- The value is compared as the type of the extra field: numbers and dates take `eq`, `gt`, `gte`, `lt`, `lte`, `range` and `in`; yes/no takes `true` or `false`; text and choices take the text operators.
+- A comparison matches only records that hold a value for the field.
+- A name that is not an extra field you can read is refused.
+- A free-form key is compared as text, or as a number or a date when the operator is a comparison and the value reads as one.
+
+### Writing extra fields
+{: .no_toc}
+
+- **`extra_fields` is merged.** A name you do not send keeps its value, and `null` takes the value away. A name that is no extra field of the record is refused, and the answer lists the names that are.
+- **Values are checked against the definition.** `value_type` is `number`, `integer`, `text`, `boolean`, `choice` or `date`. Text that reads as the type is converted (`"12"` is stored as `12`, `"true"` as `true`). A number must lie within the definition's `minimum` and `maximum` where it has them, a choice is one of its `options`, and a date is text in the form `YYYY-MM-DD`.
+- **An extra field with `record_types`** applies only to records of those types, for example only to extracellular recordings.
+- **`free_form_fields` is replaced as a whole.** Its keys start with a letter and contain only letters, digits and underscores; values are strings, numbers or booleans. On a record with a type, a new key must not repeat a field the type already has in `details`. A specimen set takes a list of `{"key": ..., "value": ...}` rows.
+- **Defining an extra field** is a `POST` to [`extrafield`](/api/stem/extrafield/) with `key`, `label`, `description`, `value_type`, `category`, `record_kind` and the `projects` (or `inventories` or `setups`) whose records get it. To use a BrainSTEM standard field, send `key`, `record_kind`, `projects` and `is_standard: true`: label, type, unit, limits, options and types then come from the standard, and only `projects` can be changed later. The key of a standard field cannot be defined as a project's own extra field for the kinds of record the standard covers.
+
+{: .important }
+> `extra_fields` used to be a free JSON object on projects, subjects and sessions (`extra_content_json` on specimen sets). Those keys and values are now in `free_form_fields`, and `extra_fields` holds only the values of defined extra fields. A script that sends free keys in `extra_fields` gets `400` with the names the record accepts; send them in `free_form_fields`, or define the extra field first.
+
 ## Writing records
 
 - Create with **POST**, update with **PATCH** (send only the fields you change).
 - Required fields are listed on each resource page. The server validates with the same rules as the web forms and answers `400` with `{"field": ["message"]}`.
 - **Lists replace**: sending `projects`, `subjects`, `equipment`, `target_regions` or `tags` replaces the whole list. Read the record first, change the list, send the full list.
-- **JSON payloads replace**: `details` and the coordinate payloads are replaced as a whole. Read, merge, send the full object.
+- **JSON payloads replace**: `details`, the coordinate payloads and `free_form_fields` are replaced as a whole. Read, merge, send the full object. `extra_fields` is the exception: it is merged (see [Extra fields](#extra-fields)).
 - **Type and payload go together**: `type` picks a schema type and the payload must match it. The resource page names the payload field to send (for example `details` on procedures, `details_json` on material usages). The server sets every `*_schema_version` field itself; do not send one.
 - Some records need **form-only inputs** that are not returned in responses, for example `source` on a material usage (inventory, catalog or manual). They are listed under "Form-only inputs" on the resource page.
 - Writes to shared taxonomies and catalog resources by users without approval rights create an **approval request** instead of the record.
 - Deleting a record that other records still reference returns `400` ("still referenced by ...").
+- Changing or deleting a project or lab resource itself, making it public and changing who has access need a token with **Full access** as well as the role; other records are changed and deleted with **Read and write** (see [Access levels](#access-levels)).
+- To create many records from a table, use the [batch import](/api/batch-import/) instead of one request per record.
 
 {: .warning }
 > A list read with `include[]` holds only the linked records you can read. Sending that list back replaces the stored one, so the links to records you cannot see are removed. Read the record without `include[]` before you change one of its lists.
 
 {: .warning }
-> `PUT .../materials/` replaces the whole material collection: every row missing from `items` is deleted, and a request without `items` deletes them all. When you send `stages`, stages missing from them are deleted too. Read the collection with `GET` first, change it, and send it back with its `expected_parent_updated_at`; the server answers `409` if the record changed in between.
+> `PUT .../materials/` replaces the whole material collection: every row missing from `items` is deleted, and a request without `items` deletes them all. When you send `stages`, stages missing from them are deleted too. Read the collection with `GET` first, change it, and send it back with its `expected_parent_updated_at`; the server answers `409` if the record changed in between. After a `409`, read the record again without `include[]`, check what changed and decide anew; do not resend the same request.
 
 ## Other endpoints
 
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/private/recent-activity/` | What changed lately in records you can read. Parameters `limit` (max 200), `actor_filter`, `action_filter`, `model_type`, `search`, `date_from`, `date_to`, `ownership`, `active_projects_only`. |
+| `GET /api/private/import/lookup/`, `POST /api/private/import/validate/`, `POST /api/private/import/run/` | Creating many records from the rows of a table; see [Batch import](/api/batch-import/). |
 | `GET/POST .../stem/project/<id>/export/`, `.../stem/session/<id>/export/` | Project and session exports; see [Exports](/api/export/). |
+| `POST .../<resource>/<id>/set_visibility/` (projects, setups, inventories, behavioral assays, data storages, licenses and protocols) | Make a record public or private with `{"is_public": true}` or `false`; needs **Full access** (see [Access levels](#access-levels)). |
 | `GET .../taxonomies/anatomicalregion/<id>/descendants/` | The regions below a region in its atlas. |
 | `GET/PUT .../procedure/<id>/materials/` (also specimen procedures and interfaces) | Read or replace the ordered material usage rows of a record. |
 | `POST /api/auth/device/`, `POST /api/auth/device/token/`, `GET /api/auth/token/info/` | Device authorization flow and token information. |
@@ -406,10 +480,12 @@ Procedures, specimen procedures, sessions and breedings carry a `status` of `pla
 | `200` / `201` / `204` | success / created / deleted | |
 | `400` `{"field": [...]}` | validation failed | fix the named fields |
 | `400` `["Invalid nested filter field: x"]` | a filter followed a relation that is not nestable | filter by ids instead |
+| `400` `{"detail": "\"x\" is not a valid field name ..."}` | `include[]` or `exclude[]` names a field the resource does not have (`links` is none) | check the field name |
 | `401` | token missing, invalid, expired or revoked | sign in again or create a new token |
 | `403` | no permission for this record or action, or the token's [access level](#access-levels) does not cover it | the message says which: ask a project manager for the role you need, or use a token with the access level the request needs |
 | `404` | no such record, or not visible to you | the record may exist in a project you cannot read |
-| `409` | stale write (material lists) or export job not ready | re-read and retry, or wait |
+| `409` on a write | conflict, or the material list changed since you read it | read the record again, check what changed, then decide; do not resend unchanged |
+| `409` on an export job | the job is not ready | wait, then ask again |
 | `429` | rate limited | wait and retry; do not loop |
 
 ## Rate limits
@@ -421,6 +497,7 @@ Procedures, specimen procedures, sessions and breedings carry a `status` of `pla
 | Authenticated requests | 300 per minute per user |
 | Device flow | 10 session starts and 30 polls per minute |
 | Exports (direct and background jobs together) | 30 per hour per user |
+| [Batch import](/api/batch-import/) | 120 requests per minute and 300 started rows per minute, per user |
 | MCP messages | 300 per minute |
 
 Requests over the limit receive `429` with a `Retry-After` header.

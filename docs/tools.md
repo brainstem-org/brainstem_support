@@ -8,7 +8,7 @@ has_toc: false
 # Tools
 {: .no_toc}
 
-BrainSTEM comes with tools for reaching your data from the environments researchers already work in: Python and MATLAB clients, a command line, a browser-based API explorer, agent skills and an MCP server for AI assistants, and a converter that writes Neurodata Without Borders (NWB) files from BrainSTEM exports.
+BrainSTEM comes with tools for reaching your data from the environments researchers already work in: Python and MATLAB clients, a command line, a browser-based API explorer, agent skills and an MCP server for AI assistants, a converter that writes Neurodata Without Borders (NWB) files from BrainSTEM exports, and an integration with CellExplorer for extracellular electrophysiology.
 
 ## Available tools
 
@@ -21,6 +21,7 @@ BrainSTEM comes with tools for reaching your data from the environments research
 | **MCP server** | Give AI applications such as Claude, ChatGPT and Cursor access to the data model and your records, with one address and a sign-in. | [MCP server](/api/mcp/) |
 | **brainstem-nwb** | Convert a project or session export to NWB files, one per session and subject, with a manifest and a validation report. | [brainstem-nwb](/tools/brainstem-nwb/) |
 | **ndx-brainstem** | The NWB extension that stores the complete BrainSTEM records inside an NWB file. | [ndx-brainstem](/tools/ndx-brainstem/) |
+| **CellExplorer** | Exchange session metadata between BrainSTEM and CellExplorer's session files from MATLAB: sessions, recording details, electrode groups, channel tags and epochs, with every change shown for review. | [CellExplorer](/tools/cellexplorer/) |
 
 ## Which tool should I use?
 
@@ -31,6 +32,7 @@ BrainSTEM comes with tools for reaching your data from the environments research
 - **You want an AI application to answer questions about your records, draft text from them or create single records**: the MCP server, read-only until you allow it to write.
 - **You want a coding agent to run code against BrainSTEM, set up projects in bulk or convert exports**: the agent skills. See [MCP server](/api/mcp/#mcp-server-agent-skills-or-ai-assistant) for what each AI channel can see and change, and the [MCP Server and Agent Skills](/tutorials/mcp-server/) tutorial for both in use.
 - **You need NWB files for analysis or a DANDI upload**: brainstem-nwb, with ndx-brainstem to keep the complete records.
+- **You process extracellular recordings with CellExplorer or NeuroScope2**: the CellExplorer integration, which keeps the session file and the BrainSTEM session the same. It needs the MATLAB API tool.
 
 ## Shared conventions
 

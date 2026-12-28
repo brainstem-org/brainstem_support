@@ -19,7 +19,7 @@ The BrainSTEM Python API tool (`brainstem_python_api_tools`, import name `brains
 
 > **Repository and tutorial:** [brainstem-org/brainstem_python_api_tools](https://github.com/brainstem-org/brainstem_python_api_tools). The repository includes `brainstem_api_tutorial.ipynb` and `brainstem_api_tutorial.py` with runnable examples.
 
-Version 2.1 addresses every resource of the current data model, including specimen sets, specimens, specimen procedures, experimental interfaces, material usages, procedure episodes, anatomical regions and templates, and adds exports, the agent reference and anonymous public reads. Those features need a BrainSTEM server of the current release; older servers answer `404` for them. Check your version with `python -c "import brainstem_api_tools; print(brainstem_api_tools.__version__)"`.
+Version 2.1 addresses every resource of the current data model, including specimen sets, specimens, specimen procedures, experimental interfaces, material usages, procedure episodes, anatomical regions and templates, and adds exports, the agent reference and anonymous public reads. Those features need a BrainSTEM server of the current release; older servers answer `404` for them. Version 2.3 adds [batch import](#batch-import) and [`set_visibility`](#making-a-record-public), for a server with token [access levels](/api/#access-levels). Check your version with `python -c "import brainstem_api_tools; print(brainstem_api_tools.__version__)"`.
 
 ## Installation
 
@@ -27,7 +27,14 @@ Version 2.1 addresses every resource of the current data model, including specim
 pip install brainstem_python_api_tools
 ```
 
-Python 3.10 or newer from version 2.2 on (2.1.1 is the last release for Python 3.8 and 3.9); the only dependency is `requests`.
+{: .note }
+> At the time of writing PyPI serves version 2.1.1. Versions 2.2 and 2.3, with [batch import](#batch-import) and [`set_visibility`](#making-a-record-public), are on the main branch of the repository and not yet published. Until they are, install them from the repository:
+>
+> ```bash
+> pip install git+https://github.com/brainstem-org/brainstem_python_api_tools.git
+> ```
+
+Python 3.10 or newer from version 2.2 on (2.1.1 is the last release for Python 3.8 and 3.9). The package depends on `requests` and, from version 2.3 on, on `filelock`, which keeps two processes from writing the same batch import state file.
 
 ## Authentication
 
@@ -121,6 +128,22 @@ client.load("subject", filters={"tags.name": "control"})              # tags by 
 
 Several filters combine with AND. The operators are listed on the [API page](/api/#query-parameters); a relation can be followed into the related record only when it is nestable (marked on each resource page).
 
+[Extra fields](/api/#extra-fields) are filtered by name, and compared as the type the project gave them:
+
+```python
+client.load("session", filters={"extra_fields.nTrials.gt": 100})
+client.load("session", filters={"extra_fields.criterionReached": "true"})
+
+# the definitions behind a record's values: label, type, unit, description and options
+out = client.load("session", id="<session-id>", include=["extra_field_ids"]).json()
+```
+
+The definitions themselves are the [`extrafield`](/api/stem/extrafield/) model, from version 2.3 on (earlier versions raise `ValueError` for it):
+
+```python
+fields = client.load("extrafield", filters={"projects": "<project-id>"}).json()["extrafields"]
+```
+
 ### Sorting and including
 {: .no_toc}
 
@@ -203,7 +226,7 @@ Type-specific records take `type` and `details`; the fields of each type are on 
 client.save("dataacquisition", data={
     "session": session_id,
     "type": "ExtracellularEphys",
-    "experimental_interfaces": ["<experimental-interface-id>"],
+    "interfaces": ["<experimental-interface-id>"],
     "details": {"nChannels": 64, "sr": {"value": 30000, "unit": "Hz"}},
 })
 ```
@@ -226,6 +249,14 @@ client.save("session", id="<session-id>",
             data={"projects": session["projects"] + ["<other-project-id>"]})
 ```
 
+The values of [extra fields](/api/#extra-fields) are the exception: `extra_fields` is merged, so send only the names you change, and `None` to take a value away. `free_form_fields` is replaced as a whole.
+
+```python
+client.save("session", id="<session-id>", data={"extra_fields": {"nTrials": 240, "criterionReached": True}})
+```
+
+A name the session's projects do not define is refused with `400`, and the answer lists the names that are.
+
 ## Deleting records
 
 ```python
@@ -246,7 +277,7 @@ assert response.status_code == 200
 
 ## Exporting projects and sessions
 
-`export_project` and `export_session` return the [export document](/api/export/) (format 2.1) as a dictionary. Large projects exceed the server's direct request limit; use a background job.
+`export_project` and `export_session` return the [export document](/api/export/) (format 3.0 on the current server) as a dictionary. Large projects exceed the server's direct request limit; use a background job.
 
 ```python
 export = client.export_project("<project-id>")
@@ -259,6 +290,52 @@ export = client.export_project("<project-id>", background=True)   # queued on th
 ```
 
 Export errors raise `ExportError`; an invalid token raises `AuthenticationError`. Exports are limited to 30 per hour.
+
+## Batch import
+
+`import_validate` and `import_rows` (version 2.3 or newer) create many records from the rows of a table through the server's [batch import](/api/batch-import/) endpoints, with the same validation and write rules as the [import tool](/webinterface/import-tool/) in the web interface. Validating works with every access level; running needs a **Read and write** token.
+
+The models, their columns and the choice codes are public pages of the agent reference: `brainstem reference batch-import.md` lists the models and `brainstem reference batch-import/sessions.md` the columns of one.
+
+```python
+client.import_lookup("subject__strain", "C57", species="Mus musculus")
+
+rows = [
+    {"project__name": "Place cells", "session__name": "M03_2026-03-02", "session__session_type": "subject",
+     "session__subjects": "M03"},
+    {"project__name": "Place cells", "session__name": "M03_2026-03-03", "session__session_type": "subject",
+     "session__subjects": "M03"},
+]
+
+# 1. Check every row. Nothing is written.
+check = client.import_validate("sessions", rows)
+for row in check["blocked"]:
+    print(row["row_id"], [m["message"] for m in row["messages"]])
+
+# 2. Write, a few rows per request. Every row's outcome goes to the state file as it happens.
+if check["valid"]:
+    report = client.import_rows("sessions", rows, state_file="sessions.import-state.jsonl", progress=print)
+    print(report["summary"], report["needs_attention"])
+```
+
+- **`import_lookup(field, q, **context)`** returns the names a lookup column accepts among the records you may use; `context` holds the columns it depends on, such as `species`.
+- **`import_validate(model, rows, detail=False, progress=None)`** returns `valid`, `import_model`, `summary`, `rows` and `blocked`, the rows a run would refuse with the reason for each. Any number of rows is accepted; they are validated in several requests.
+- **`import_rows(model, rows, state_file, chunk_size=20, import_id=None, progress=None)`** returns `import_model`, `import_id`, `state_file`, `total`, `summary`, `complete` and `needs_attention`.
+- **Rows** are dictionaries of column values, or `{"row_id": ..., "values": {...}}`. Rows without an id are numbered `row-1`, `row-2` and so on, so do not insert, remove or reorder them during an import.
+- **The state file** records the outcome of every row as the server reports it. Use one per source file and import model and keep it with the source. Calling `import_rows` again with the same server, account, model, rows and state file continues an interrupted import: rows already written are skipped. A missing state file starts a new import and can create duplicates.
+- **Rows that need attention** are `failed` (not written; correct the row and run again), `partial` (some of the row's records were written) and `unknown` (check the records in BrainSTEM before importing them again). A request with a blocked row is refused as a whole and raises `BatchImportError`, whose `validation` says which rows and why.
+- **A run can add to existing records**: an entry to a log, sessions to a collection. The id returned then names the existing record; never delete it to undo the row. For a collection, give its id in `collection__id` to add missing sessions; a name match alone adds none.
+- **Order.** Import one model at a time, the records that others refer to first (projects, then subjects, then sessions, then what belongs to a session), and validate each model after the ones before it have been written.
+
+From a shell, with a CSV file (the header holds the column names, with an optional `row_id` column) or a JSON Lines file:
+
+```bash
+brainstem import lookup subject__strain --q C57 --context species="Mus musculus"
+brainstem import validate sessions sessions.csv   # check only; exit code 2 when rows are blocked
+brainstem import run sessions sessions.csv        # validate, ask, then write; run again to continue
+```
+
+`brainstem import run` keeps its state in `<file>.<model>.import-state.jsonl` (`--state` to choose another file), asks before writing unless `--yes` is given, and prints the report as JSON. The row statuses and the server's limits are described on the [Batch import](/api/batch-import/) page.
 
 ## The agent reference
 
@@ -291,6 +368,9 @@ brainstem save session --id "<session-id>" --data '{"description": "updated"}'
 brainstem delete session --id "<session-id>"
 
 brainstem reference rules.md         # a page of the agent reference, no login needed
+
+brainstem import validate sessions sessions.csv   # batch import; see above
+brainstem import run sessions sessions.csv
 ```
 
 `brainstem load --help` lists every model name the client knows.
@@ -299,6 +379,7 @@ brainstem reference rules.md         # a page of the agent reference, no login n
 
 - `AuthenticationError`: the device flow failed or the token is invalid or expired. Run `brainstem login` or create a new token.
 - `ExportError`: an export was refused or the server does not support exports.
+- `BatchImportError`: a batch import request was refused, or the import cannot continue; `validation` holds the server's validation result when rows were blocked.
 - `ValueError`: unknown model, invalid portal, bad paging arguments or a missing id.
 - `FutureWarning`: a deprecated name was used, for example `brainregion` instead of `anatomicalregion`.
 

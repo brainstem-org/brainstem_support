@@ -70,6 +70,10 @@ A **behavior** record links a **behavioral assay** with a **setup** and the **su
 | Setup type | Open Field Arena |
 | Setup | "Open Field, Room 204": 50×50 cm arena, Room 204 |
 
+## Extra fields of its equipment
+
+The setup's page has an **Extra fields** table: the [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) that every piece of equipment of this setup carries, such as a serial number or a calibration date. **Add extra field** sets up a new one, **Standard fields** adds fields from BrainSTEM's standard list, and **Add from another setup** shares or copies one you already use elsewhere. Contributors of the setup can add and edit them.
+
 ## Permissions
 
 Setups define the permissions of their equipment. You manage permissions through the management tab, where you assign individual users and groups one of four roles. Members can see the setup. Contributors can select its equipment on procedures, data acquisitions, manipulations and experimental interfaces, and can add, edit and remove the equipment installed in it. Managers also manage access. Owners also edit the setup's own fields and delete it.

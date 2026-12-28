@@ -37,6 +37,10 @@ Anywhere a material selector offers a stock lot (procedures, specimen procedures
 
 An inventory cannot be deleted while consumable stocks point to it.
 
+## Extra fields of its consumable stocks
+
+The inventory's page has an **Extra fields** table: the [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) that every stock of this inventory carries, such as an order number or a date opened. **Add extra field** sets up a new one, **Standard fields** adds fields from BrainSTEM's standard list, and **Add from another inventory** shares or copies one you already use elsewhere. Contributors of the inventory can add and edit them.
+
 ## Permissions
 
 You manage permissions through the management tab, where you assign individual users and groups one of four roles. Members can see the inventory. Contributors can add, edit and remove its stock and select its lots when recording materials. Managers also manage access. Owners also edit the inventory's own fields and delete it. This is independent of project access, so sharing data does not share control of your reagents.

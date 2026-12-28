@@ -25,7 +25,7 @@ This tutorial takes you from a new account to your first project, subject and se
 
 ## Follow the "Getting started" checklist
 
-Your dashboard opens with a **Getting started** card that tracks the lab basics in three groups: **Collaborate** (join or create a group, invite your first teammate), **Prepare your environment** (add your first setup, behavioral assay, inventory and data storage) and **Structure your work** (create your first project, subject and session). The sections below follow the same three groups. Once you are done, remove the card with **Add widget** → **Manage widgets**.
+Your dashboard opens with a **Getting started** card that tracks the lab basics in three groups: **Collaborate** (join or create a group, invite your first teammate), **Prepare your environment** (add your first setup, behavioral assay, inventory and data storage) and **Structure your work** (create your first project, subject and session). The sections below follow the same three groups. Once you are done, remove the card with its **x**, or untick it under **Manage widgets**.
 
 ![The Getting started card with eight of nine steps done: the open step, Invite your first teammate, is at the top, and the completed steps are listed below in their three groups]({{site.baseurl}}/assets/images/screenshots/dashboard-getting-started.png){: width="450" }
 {: .screenshot }

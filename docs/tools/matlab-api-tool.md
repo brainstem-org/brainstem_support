@@ -113,6 +113,7 @@ out = client.load('session', ...
 out = client.load('dataacquisition', 'filter', {'type.in', 'ExtracellularEphys'});
 out = client.load('procedure', 'filter', {'target_regions.acronym', 'CA1'});   % nestable relation
 out = client.load('subject', 'filter', {'tags.name', 'control'});              % tags by name
+out = client.load('session', 'filter', {'extra_fields.nTrials.gt', '100'});    % an extra field of the project
 ```
 
 The operators are listed on the [API page](/api/#query-parameters). A relation can be followed into the related record only when it is nestable (marked on each resource page). Included records are sideloaded next to the main list, and only the records you can read are included.
@@ -170,7 +171,7 @@ Type-specific records take `type` and `details`; the fields of each type are on 
 d = struct();
 d.session = session_id;
 d.type = 'ExtracellularEphys';
-d.experimental_interfaces = {'<experimental-interface-id>'};
+d.interfaces = {'<experimental-interface-id>'};
 d.details = struct('nChannels', 64, 'sr', struct('value', 30000, 'unit', 'Hz'));
 client.save(d, 'dataacquisition');
 ```
@@ -196,6 +197,15 @@ client.save(struct('id', s.id, 'projects', {s.projects}), 'session', 'method', '
 
 Records loaded with `include` carry a `brainstem_included` field; saving such a list raises a `BrainSTEM:save:partialList` warning because it may hold only the records you can read.
 
+The values of [extra fields](/api/#extra-fields) are merged: send only the names you change. `free_form_fields` is replaced as a whole.
+
+```matlab
+p = struct('id', '<session-id>', 'extra_fields', struct('nTrials', 240));
+client.save(p, 'session', 'method', 'patch');
+```
+
+The toolbox has no batch import. To create many records from a table, use the [Python API tool](/tools/python-api-tool/#batch-import) or the [batch import endpoints](/api/batch-import/).
+
 ## Deleting records
 
 ```matlab
@@ -214,7 +224,7 @@ client.set_visibility('<project-id>', 'project', true);
 
 ## Exporting projects and sessions
 
-`export_project` and `export_session` return the [export document](/api/export/) (format 2.1) decoded with `jsondecode`. Large projects exceed the server's direct request limit; use a background job.
+`export_project` and `export_session` return the [export document](/api/export/) (format 3.0 on the current server) decoded with `jsondecode`. Large projects exceed the server's direct request limit; use a background job.
 
 ```matlab
 export = client.export_project('<project-id>');

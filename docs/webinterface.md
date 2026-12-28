@@ -15,9 +15,9 @@ The pages in this section describe each part of the interface. The four pages yo
 ### Everyday screens
 {: .no_toc}
 
-- [__Dashboard__]({{"webinterface/dashboard/"|absolute_url}}): The landing page, with widgets you choose and arrange, a getting-started checklist and the recent activity feed
+- [__Dashboard__]({{"webinterface/dashboard/"|absolute_url}}): The landing page, with widgets you choose, arrange and focus on one project, cohort or subject, a getting-started checklist and the recent activity feed
 - [__Submission forms__]({{"webinterface/forms/"|absolute_url}}): Tabbed forms with chained selectors, type-specific fields, the materials editor, coordinates, templates and autosave
-- [__List view__]({{"webinterface/list-view/"|absolute_url}}): Table views with search, configurable filters and columns, the active projects working set, sorting, pagination and bulk actions
+- [__List view__]({{"webinterface/list-view/"|absolute_url}}): Table and list layouts with search, configurable filters and columns, the active projects working set, sorting, pagination and bulk actions
 - [__Single entry view__]({{"webinterface/single-entry-view/"|absolute_url}}): The details page of an entry with its header buttons, related entries and history
 
 ### [Import and export]({{"webinterface/import-and-export/"|absolute_url}})
@@ -25,7 +25,8 @@ The pages in this section describe each part of the interface. The four pages yo
 
 - [__Import tool__]({{"webinterface/import-tool/"|absolute_url}}): Batch entry in a grid and CSV import from templates
 - [__SoftMouse integration__]({{"webinterface/softmouse/"|absolute_url}}): Importing colony data from SoftMouse into subjects, cohorts, licenses and housing logs
-- [__Exports and reports__]({{"webinterface/exports-and-reports/"|absolute_url}}): Print, Word and spreadsheet exports, project data downloads and the STAR Methods report
+- [__Exports and reports__]({{"webinterface/exports-and-reports/"|absolute_url}}): Print, Word and spreadsheet exports, list reports, project data downloads and the STAR Methods report
+- [__Channel layout editor__]({{"webinterface/channel-layout-editor/"|absolute_url}}): Importing CellExplorer, Neuroscope and Open Ephys metadata into a data acquisition, and editing its electrode groups and channel tags
 
 ### [Account and security]({{"webinterface/account-and-security/"|absolute_url}})
 {: .no_toc}
@@ -46,6 +47,7 @@ The pages in this section describe each part of the interface. The four pages yo
 
 - [__Planning__]({{"webinterface/planning/"|absolute_url}}): Planned, performed and cancelled records and the transitions between them
 - [__Deleted entries__]({{"webinterface/deleted-entries/"|absolute_url}}): What deletion does, how to recover deleted entries and the revision history
+- [__Extra fields__]({{"webinterface/extra-fields/"|absolute_url}}): Standard, project-defined and free-form fields for values the forms do not have, as columns and filters
 
 ### [Collaboration]({{"webinterface/collaboration/"|absolute_url}})
 {: .no_toc}

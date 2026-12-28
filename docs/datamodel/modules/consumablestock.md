@@ -41,6 +41,7 @@ The chain runs catalog, stock, use: a [consumable]({{"datamodel/resources/consum
 | ``Cost`` | Cost of the lot (string; maximum length: 100 characters). Example: "$500 USD" |
 | ``Notes`` | Additional information (string; maximum length: 500 characters). |
 | ``Type specific fields`` | Lot-specific fields based on the stock type. Most types record a batch or product identifier; that identifier is what makes a later material usage traceable. See the [Consumable stock types schema]({{"datamodel/schemas/consumablestock/"|absolute_url}}). |
+| ``Extra fields`` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the inventory defines for its stocks, for every type or for some (**Inventory fields**), such as the standard fields Order number, Date opened or Validated, and any other key and value (**Free-form fields**). They are set up on the inventory's page or under **Tools** → **Extra fields**. A key the type already has as a field is refused. |
 
 ## Types of consumable stocks
 

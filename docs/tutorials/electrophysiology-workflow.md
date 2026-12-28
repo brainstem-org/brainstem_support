@@ -213,9 +213,12 @@ The form looks as in [Get started]({{site.baseurl}}/tutorials/get_started/#creat
 | **Number of samples** | 432000000 (4 hours) | |
 | **Frame rate** | | 30 Hz |
 
-![An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, and the details of the recording]({{site.baseurl}}/assets/images/screenshots/ephys-session-data-acquisition.png){: width="1002" }
+![An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, the details of the recording with its electrode groups and channel tags, and its extra fields]({{site.baseurl}}/assets/images/screenshots/ephys-session-data-acquisition.png){: width="1002" }
 {: .screenshot }
-*An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, and the details of the recording*
+*An Extracellular Electrophysiology entry on the Data acquisition tab of a saved session (here rat R02's Reversal 01): its setup, equipment and experimental interface, the details of the recording with its electrode groups and channel tags, and its extra fields*
+
+{: .note }
+> You do not have to type the recording details. **Import from file**, in the **Details** of the Extracellular Electrophysiology entry, fills them from a CellExplorer session file (`.session.mat`), a Neuroscope parameter file (`.xml`) or an Open Ephys recording (`structure.oebin`). Below the details, **Electrode groups** holds the channels of each shank and **Channel tags** marks channels by their role, such as *Bad* or *Ripple*: add them with **+ Add electrode group** and **+ Add channel tag**, or paste a list such as `0-95`. Channels are numbered from 0. See [Channel layout editor]({{site.baseurl}}/webinterface/channel-layout-editor/).
 
 5. On the **Epochs** tab click **Add Epoch** and add *Habituation* (**Start** 00:00:00, **End** 00:30:00) and *Baseline_sleep* (00:30:00 to 04:00:00), relative to the session onset.
 6. Drag both data acquisitions from **Link to epochs** onto *Baseline_sleep* (see [Epochs]({{site.baseurl}}/datamodel/stem/epoch/)). A data acquisition belongs to one epoch only, so link each recording to the epoch that covers it.
@@ -278,6 +281,8 @@ You now have a project with a cohort of four rats; the implant of TM_R001 with i
 
 - **Data model**: [Sessions]({{site.baseurl}}/datamodel/stem/session/), [Procedures]({{site.baseurl}}/datamodel/modules/procedure/), [Experimental interfaces]({{site.baseurl}}/datamodel/modules/experimentalinterface/), [Data acquisition]({{site.baseurl}}/datamodel/modules/dataacquisition/) and its [types]({{site.baseurl}}/datamodel/schemas/dataacquisition/), [Epochs]({{site.baseurl}}/datamodel/stem/epoch/) and [Behaviors]({{site.baseurl}}/datamodel/modules/behavior/).
 - **Stimulation**: record optogenetic or other stimulation as a [manipulation]({{site.baseurl}}/datamodel/modules/manipulation/) of the session, through the interface of an implanted optic fiber.
+- **Channel layout**: describe the shanks and mark bad or reference channels with the [Channel layout editor]({{site.baseurl}}/webinterface/channel-layout-editor/), or fill them from a metadata file.
+- **CellExplorer**: if you process the recordings with CellExplorer, its [BrainSTEM integration]({{site.baseurl}}/tools/cellexplorer/) creates and updates the sessions, recording details, channel tags and epochs of this tutorial from MATLAB, with every change shown for review.
 - **NWB**: convert the export with [Exporting to NWB]({{site.baseurl}}/tutorials/exporting-to-nwb).
 - **Imaging**: the [Two-Photon Imaging Workflow]({{site.baseurl}}/tutorials/two-photon-imaging-workflow) uses the same building blocks.
 - **Sharing**: publish the project and the assay with [Share data publicly]({{site.baseurl}}/tutorials/sharing-project-publicly).

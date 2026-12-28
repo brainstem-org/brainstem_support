@@ -83,7 +83,7 @@ A connection has the same three [access levels](/api/#access-levels) as a token,
 | Tool | What it does | Needs an account |
 |---|---|---|
 | `read_reference` | Reads a page of the [agent reference](/api/reference/) (default `index.md`). | no |
-| `get_schema` | Returns the JSON schema of a type, current or an exact version. | no |
+| `get_schema` | Returns the JSON schema of a type, current or an exact version, or the list of its published versions. | no |
 | `query_records` | Lists records of a resource with filters, includes, sorting and paging (at most 100 per page). Planned and cancelled records are left out unless `include_planned` is set. | for the private portal |
 | `get_record` | Returns one record by id, optionally with included relations. | for the private portal |
 | `region_descendants` | Lists every anatomical region below a region in its atlas hierarchy, to expand a broad brain region term. | for the private portal |
@@ -116,6 +116,8 @@ Every record written through MCP is marked in its revision history ("Created via
 - 300 MCP messages per minute; the underlying REST limits also apply (300 requests per minute, 30 exports per hour).
 - `query_records` returns at most 100 records per call; an export too large for one result returns only its summary, and the application then asks for the record types it needs.
 - One message per request; batches are not supported.
+- No [batch import](/api/batch-import/). The application can read the import models and their columns with `read_reference` (`batch-import.md`), but validating and running an import needs the [Python API tool](/tools/python-api-tool/#batch-import) or the REST API.
+- No background export jobs and no files on your disk; use the Python API tool, the REST API or the web interface for those.
 
 ## MCP server, agent skills or AI assistant
 

@@ -32,7 +32,7 @@ Whether you run a small lab or manage large collaborative projects, BrainSTEM pr
 - **Shared resources and taxonomies**: a catalog of consumables (including hundreds of silicon probe and ECoG array designs), hardware devices and suppliers; species, strains, atlases with brain-region trees and coordinate previews; new entries can be submitted with an RRID or DOI.
 - **Open science**: one-click public sharing of projects, a public portal and API, versioned JSON exports, STAR Methods reports, and conversion to NWB files for DANDI.
 - **Programmable and AI ready**: a REST API with Python and MATLAB tools, permanent URLs for every schema version and a machine-readable reference generated from the server; an in-app assistant that searches your records, an MCP server for Claude, ChatGPT, Cursor and other AI applications, and agent skills for coding agents, all bound by your permissions.
-- **Integrations and import**: batch entry checked row by row, CSV import with a template for every record type, SoftMouse colony import, and an interactive data model to explore how everything connects.
+- **Integrations and import**: batch entry checked row by row, CSV import with a template for every record type, SoftMouse colony import, recording details filled from CellExplorer, Neuroscope and Open Ephys files, session metadata synchronized with CellExplorer, and an interactive data model to explore how everything connects.
 {: .tour-features }
 
 ### How BrainSTEM structures an experiment

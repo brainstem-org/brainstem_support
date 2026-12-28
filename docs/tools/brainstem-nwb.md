@@ -137,7 +137,7 @@ print(result.exit_code, result.manifest.summary)
 ## Limitations
 
 - Metadata only; no time series, electrode positions, imaging planes or trials. Raw-data conversion is planned.
-- Needs export format 2.x; format 2.1 is required for regions, publications, suppliers, user names and log entries.
+- Version 0.1.1 reads export format 2.x; format 2.1 is required for regions, publications, suppliers, user names and log entries. The current BrainSTEM release writes [format 3.0](/api/export/#changes-between-versions), which 0.1.1 refuses with "export format 3.0 is not supported; this release reads format 2.x". Until a release of the converter reads format 3.0, only exports saved before the change convert.
 - Experimenter, lab and institution must be given in the configuration.
 - Brain-surface coordinate systems and approach angles are not written as localization points.
 
