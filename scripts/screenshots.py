@@ -359,8 +359,11 @@ def create_token(page, name: str, read_only: bool = False):
             continue
         page.fill("#id_name", name)
         if read_only:
-            # The native checkbox is hidden and drawn on its label, so tick it through the label.
-            if not page.locator("#id_read_only").is_checked():
+            if page.locator("#id_access_read").count():
+                # A server with access levels: one choice of Read only, Read and write or Full access.
+                page.locator("label[for=id_access_read]").first.click()
+            elif not page.locator("#id_read_only").is_checked():
+                # An older server: the native checkbox is hidden and drawn on its label, so tick it through the label.
                 page.locator("label[for=id_read_only]").first.click()
         with page.expect_navigation():
             page.locator("form.token-form [type=submit]").first.click()
@@ -387,7 +390,8 @@ def create_docs_token(page):
 
 def open_app_consent(page) -> dict:
     """Register an example app with the sign-in (OAuth) server and open the page that asks what to allow it:
-    "Connect an app to BrainSTEM". Returns what the token exchange needs."""
+    "Connect an app to BrainSTEM". Returns what the token exchange needs. The app names no scope, as AI
+    applications do, so the page offers every option the server has."""
     import base64, hashlib, secrets
     from urllib.parse import urlencode
     registered = page.request.post(BASE + "/oauth/register", data={
@@ -400,8 +404,7 @@ def open_app_consent(page) -> dict:
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     query = urlencode({"response_type": "code", "client_id": client_id, "redirect_uri": DOCS_APP_CALLBACK,
-                       "code_challenge": challenge, "code_challenge_method": "S256", "scope": "read write",
-                       "state": "docs"})
+                       "code_challenge": challenge, "code_challenge_method": "S256", "state": "docs"})
     for _ in range(2):
         page.goto(f"{BASE}/oauth/authorize?{query}", wait_until="networkidle")
         if page.locator("#id_current_password, input[name=otp_token]").count():
@@ -691,7 +694,7 @@ TARGETS: list[dict] = [
      "steps": [("call", show_mcp_address), ("call", hide_assistant)]},
     # The page that asks what to allow an app that connects by signing in. The example app is registered for the
     # picture and never allowed, so nothing is connected (the server drops unused registrations after a month).
-    {"slug": "mcp-connect-consent", "go": TOKENS_PAGE, "viewport": {"width": 1100, "height": 900},
+    {"slug": "mcp-connect-consent", "go": TOKENS_PAGE, "viewport": {"width": 1100, "height": 1200},
      "steps": [("call", open_app_consent)], "clip": ".oauth-card"},
     # A token just created, shown once: the demo user's read-only example token, with a stand-in where the token is.
     # The token is revoked as soon as the picture is taken, also when the capture fails (`cleanup`); creating it may

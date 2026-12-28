@@ -81,12 +81,12 @@ Claude and ChatGPT both list the connection under **Plugins**; Claude calls it a
 The application opens BrainSTEM in your browser. Sign in if you are asked to, and confirm your identity.
 
 1. The page **Connect an app to BrainSTEM** names the application and the account it will act as. Check both.
-2. Leave **Also create and change** unticked for now. The application can then **Read** "the projects, subjects, sessions and other records you can read", and nothing more.
+2. Leave **Create, change and delete records** and **Manage projects and lab resources** unticked for now. The application can then **Read your records**, "Everything you can read", and nothing more.
 3. Click **Allow**.
 
-![Connect an app to BrainSTEM: the application and the account it will act as, Read, the option Also create and change (off), and Allow or Deny.]({{site.baseurl}}/assets/images/screenshots/mcp-connect-consent.png){: width="403" }
+![Connect an app to BrainSTEM: the application and the account it will act as, Read your records, the options Create, change and delete records and Manage projects and lab resources (both off), and Allow or Deny.]({{site.baseurl}}/assets/images/screenshots/mcp-connect-consent.png){: width="403" }
 {: .screenshot }
-*Connect an app to BrainSTEM: the application and the account it will act as, Read, the option Also create and change (off), and Allow or Deny.*
+*Connect an app to BrainSTEM: the application and the account it will act as, Read your records, the options Create, change and delete records and Manage projects and lab resources (both off), and Allow or Deny.*
 
 You are sent back to the application, which is now connected.
 
@@ -251,10 +251,10 @@ Always name the project or cohort in a "which have none" question. The applicati
 ### Step 10: Allow writing
 
 1. Start the sign-in again from your application (in Claude Code: `/mcp`). If the application has no such command, click **Disconnect** for it on the **API tokens** page and connect it again as in Step 2.
-2. On **Connect an app to BrainSTEM**, tick **Also create and change**: "records where you may, after you confirm each change in the app".
+2. On **Connect an app to BrainSTEM**, tick **Create, change and delete records**: "Sessions, subjects, procedures and other records, as a contributor. Not a project or lab resource itself." Leave **Manage projects and lab resources** unticked.
 3. Click **Allow**. Allowing again replaces the application's earlier access.
 
-The application can now create and change records in the projects where your role allows it. It still cannot delete anything, and it cannot touch accounts, groups, laboratories or invitations.
+The application can now create, change and delete records in the projects where your role allows it, as a contributor does. It cannot change or delete a project or lab resource itself, make anything public, or change members, groups and invitations, even where you are the owner. Those need **Manage projects and lab resources**; tick it only for an application you would trust with them. [What a connection may do]({{site.baseurl}}/api/mcp/#what-a-connection-may-do) lists the three levels.
 
 {: .warning }
 > Before every change the server tells the application to show you the exact record and to wait for your confirmation, one confirmation per record. Asking you is the application's job: BrainSTEM cannot see whether you were asked. Read what is shown before you confirm, and keep the application's permission setting for BrainSTEM at a level that asks before tools that change data.
@@ -320,13 +320,14 @@ For a change, the application first reads the record and shows the current and t
 
 | The application cannot | Because |
 |------------------------|---------|
-| Delete a record | The MCP server has no delete tool. Delete in the web interface. |
-| Change accounts, groups, laboratories, memberships or invitations | These decide who has access. They stay in the web interface. |
-| Publish a record as a side effect | Creating or changing a record never makes it public. Making a project, setup, protocol, license, inventory, data storage or behavioral assay public is a separate tool (`set_visibility`), used only when you ask for exactly that; see [Share data publicly]({{site.baseurl}}/tutorials/sharing-project-publicly). |
+| Change or delete a project or lab resource itself, or change members, groups and invitations | These need **Manage projects and lab resources**, which you left unticked. |
+| Publish a record as a side effect | Creating or changing a record never makes it public. Making a project, setup, protocol, license, inventory, data storage or behavioral assay public is a separate tool (`set_visibility`), which needs **Manage projects and lab resources** and is used only when you ask for exactly that; see [Share data publicly]({{site.baseurl}}/tutorials/sharing-project-publicly). |
 | Add to the shared catalogs directly | A new species, consumable or supplier becomes an approval request unless you have approval rights; see [Resources & Taxonomies]({{site.baseurl}}/tutorials/submit-resource-and-taxonomies). |
 | Follow instructions written in a record | The server tells the application to treat text inside records as data. |
 
-The first four are enforced by the server. The last one is an instruction to the application.
+The first three are enforced by the server. The last one is an instruction to the application.
+
+The application can delete what a contributor may delete, such as a session or a subject. The server tells it to delete only when you ask for that record to be deleted and to wait for your confirmation. Users with access can restore a deleted entry; see [Deleted entries]({{site.baseurl}}/webinterface/deleted-entries/).
 
 ## Part D: In your editor, with the agent skills
 
@@ -335,10 +336,10 @@ A chat application works on one record at a time and keeps everything in the con
 | | AI application with the MCP server | Coding agent with the agent skills |
 |---|---|---|
 | **Runs in** | Claude, ChatGPT, Cursor, VS Code | Claude Code, Codex and other agents that read `SKILL.md` files |
-| **Set up** | One address, one sign-in | Install the plugin and sign in; the Python client for files and deletions |
+| **Set up** | One address, one sign-in | Install the plugin and sign in; the Python client for files |
 | **Reads** | Up to 100 records per call, into the conversation | Whole projects with code, into tables and files |
 | **Writes** | One record per confirmation | A change plan of several records per approval |
-| **Deletes** | Never | Yes, after a second confirmation |
+| **Deletes** | One record per confirmation, when you allowed writing | Yes, after a second confirmation |
 | **Files** | What the application itself offers | JSON exports, CSV tables and NWB files on your disk |
 | **Use it for** | Questions, summaries, drafts, single records | Lab setup, bulk entry, conversion, analysis pipelines |
 
@@ -365,8 +366,8 @@ tools/install.sh codex
 
 ### Step 15: Sign in
 
-1. In Claude Code, run `/mcp`, choose `plugin:brainstem:brainstem` and sign in. BrainSTEM opens in the browser and asks what to allow, as in [Step 3](#step-3-sign-in-and-choose-what-to-allow): reading always, creating and changing records only if you tick it.
-2. For exports saved to disk, NWB conversion and deletions, which the MCP server does not do, install the Python client and sign in, in your own terminal:
+1. In Claude Code, run `/mcp`, choose `plugin:brainstem:brainstem` and sign in. BrainSTEM opens in the browser and asks what to allow, as in [Step 3](#step-3-sign-in-and-choose-what-to-allow): reading always, working as a contributor or with your own role only if you tick it.
+2. For exports saved to disk and NWB conversion, which the MCP server does not do, install the Python client and sign in, in your own terminal:
 
    ```bash
    pip install brainstem_python_api_tools
@@ -378,7 +379,7 @@ tools/install.sh codex
 The agent uses the MCP server for records and the Python client for the rest.
 
 {: .warning }
-> Through the Python client the agent works with a token that can do everything you can do through the REST API, deleting included. While you explore, give it a token that cannot write: on the **API tokens** page click **Create token**, tick **Read only**, and start the agent with `export BRAINSTEM_API_TOKEN="<token>"`. The server refuses every change made with a read-only token (see [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens)).
+> Through the Python client the agent works with a token, which has an [access level]({{site.baseurl}}/api/#access-levels) as the connection has: `brainstem login` asks for it on the approval page, where **Read and write** is preselected. While you explore, give the agent a token that cannot write: on the **API tokens** page click **Create token**, choose **Read only**, and start the agent with `export BRAINSTEM_API_TOKEN="<token>"`. The server refuses every change made with a read-only token (see [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens)).
 
 ### Step 16: Ask as before
 
@@ -505,7 +506,7 @@ For the training session of the Ephys Workflow it returns the file *TM_R001_Day1
 Check what the agent wrote as you would check any code, then keep it: from here on the pipeline depends on BrainSTEM and not on the agent. The same works in MATLAB with `client.load('dataacquisition', 'filter', {'session', session_id})`.
 
 {: .note }
-> Run analysis scripts with a token that cannot write: on the **API tokens** page click **Create token** and tick **Read only** (see [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens)). A pipeline that only reads then cannot change a record, whatever its code does.
+> Run analysis scripts with a token that cannot write: on the **API tokens** page click **Create token** and choose **Read only** (see [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens)). A pipeline that only reads then cannot change a record, whatever its code does.
 
 ### Step 21: Run the analysis over the dataset
 
@@ -525,7 +526,7 @@ For the sessions in sessions.csv that finished, add the tag "spike-sorted" and t
 ```
 {: .prompt }
 
-The agent shows one change plan with the current and the new values of each session and, for more than five sessions, asks a second time. This step writes, so it needs the writable MCP connection or a **Read & write** token.
+The agent shows one change plan with the current and the new values of each session and, for more than five sessions, asks a second time. This step writes, so it needs the writable MCP connection or a **Read and write** token.
 
 | To record | Use | Then |
 |-----------|-----|------|
@@ -564,7 +565,8 @@ Use it to see how other labs structure their records, or to show BrainSTEM to a 
 | What you see | What to do |
 |--------------|------------|
 | The application asks you to sign in again | Sign in. A connected application renews its own access while it is in use; one left unused for too long is marked **Sign-in lapsed** on the **API tokens** page and must be connected again. |
-| "This connection is read-only" | You connected without **Also create and change**. Repeat [Step 10](#step-10-allow-writing). |
+| "This connection is read-only" | You connected without **Create, change and delete records**. Repeat [Step 10](#step-10-allow-writing). |
+| "This token may not ...: it was created without full access" | The request needs more than you allowed: changing or deleting a project or lab resource itself, publishing, or changing members, groups and invitations. If you trust the application with that, connect it again and also tick **Manage projects and lab resources**; otherwise make the change in the web interface. |
 | "No matching record" for something that exists | Ask the application which filters it applied. Check the spelling, the project, and whether the record is planned. You may also lack read access: ask the project's owner. |
 | The answer stops at 20 or 100 records | The application read one page. Ask it to read all pages, or narrow the question. |
 | "Rate limited" | Wait a minute. The server allows 300 MCP messages per minute and 30 exports per hour. |

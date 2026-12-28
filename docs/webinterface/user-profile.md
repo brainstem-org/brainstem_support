@@ -57,24 +57,31 @@ The projects you mark as active act as a global filter across list views, dashbo
 
 ## API tokens
 
-**Security & access** → **API tokens** opens **API tokens & connected apps**, where you "manage access for your scripts, integrations, and AI assistants". The page has two parts: **Active connections**, which lists everything that can act as you, and **Connect with MCP**, the address an AI application is given.
+**Security & access** → **API tokens** opens **API tokens & connected apps**, where you "Manage the access of your scripts, tools and AI apps". The page has two parts: **Active connections**, which lists everything that can act as you, and **Connect with MCP**, the address an AI application is given.
 
 ![The API tokens page: Active connections with a read-only personal token (Analysis scripts) and a connected app, each with its access level, and the Connect with MCP panel with the server address.]({{site.baseurl}}/assets/images/screenshots/user-profile-api-token-management.png){: width="1440" }
 {: .screenshot }
 *The API tokens page: Active connections with a read-only personal token (Analysis scripts) and a connected app, each with its access level, and the Connect with MCP panel with the server address.*
 
-"A personal token is a key you copy into a script. A connected app is one you approved by signing in; it holds no key you can copy."
+"A personal token is a key you copy into a script or tool. A connected app is one you approved by signing in; it holds no key you can copy."
 
 ### Personal tokens
 {: .no_toc}
 
-**Personal tokens** lists the tokens you created for the [API]({{"api/"|absolute_url}}) and the [API tools]({{"tools/"|absolute_url}}), and the tokens of command-line tools you signed in to through the browser. Each row shows the token's name, its **Access** (**Read & write** or **Read only**), the end of its key, its expiry date and when it was last used. **Delete** ends its access immediately.
+**Personal tokens** lists the tokens you created for the [API]({{"api/"|absolute_url}}) and the [API tools]({{"tools/"|absolute_url}}), and the tokens of command-line tools you signed in to through the browser. Each row shows the token's name, its **Access** (**Read only**, **Read and write** or **Full access**), the end of its key, its expiry date and when it was last used. **Delete** ends its access immediately.
 
 To create one, click **Create token**:
 
 1. Creating a token requires two-factor authentication to be set up ("Set up two-factor authentication before creating an API token.") and a recent confirmation of your identity (**Confirm it's you**; valid for 10 minutes).
 2. Enter a **Token name** that identifies the script or integration. It must differ from your other active tokens.
-3. Tick **Read only** for a token that "can read records you have access to, but cannot create, change, or delete them. Leave unchecked if the integration needs to make changes." See [Read-only tokens]({{"api/#read-only-tokens"|absolute_url}}).
+3. Choose the **Access** the script or integration needs; **Read and write** is preselected. See [Access levels]({{"api/#access-levels"|absolute_url}}).
+
+   | **Access** | The form says |
+   |---|---|
+   | **Read only** | "Reads everything you can read. Changes nothing." |
+   | **Read and write** | "Also creates, changes and deletes sessions, subjects, procedures and other records, as a contributor. Not a project or lab resource itself." |
+   | **Full access** | "Also changes, deletes and publishes projects and lab resources, and changes who has access, where you are a manager or owner. Choose it only for a script or tool you trust with that." |
+
 4. Click **Create token**.
 
 ![A new read-only token (Analysis scripts), shown once after it is created: its name and access level, the token with Copy token, and Done. The token itself is replaced by dots in this picture.]({{site.baseurl}}/assets/images/screenshots/user-profile-token-created.png){: width="681" }
@@ -89,13 +96,13 @@ You can hold up to 10 personal tokens. Each one works until its expiry date, one
 ### Connected apps
 {: .no_toc}
 
-**Connected apps** lists the "apps, such as AI assistants, that you approved by signing in to BrainSTEM". Each row shows the app, its **Access** and when it was connected and last used. An app renews its own access while it is in use and does not count toward the token limit; one left unused for too long is marked **Sign-in lapsed** and has to be connected again from the app. **Disconnect** ends its access immediately; you can reconnect it later.
+**Connected apps** lists the "AI apps and other apps that you approved by signing in to BrainSTEM". Each row shows the app, its **Access** and when it was connected and last used. An app renews its own access while it is in use and does not count toward the token limit; one left unused for too long is marked **Sign-in lapsed** and has to be connected again from the app. **Disconnect** ends its access immediately; you can reconnect it later.
 
-**Connect with MCP** shows the **MCP server address** with **Copy address**. Add it to your AI application and sign in; you choose read-only access or allow changes while connecting. See [MCP server]({{"api/mcp/#connecting"|absolute_url}}) and the tutorial [MCP Server and Agent Skills]({{"tutorials/mcp-server/"|absolute_url}}).
+**Connect with MCP** shows the **MCP server address** with **Copy address**. Add it to your AI application and sign in. The application only reads, unless you allow more when you sign in (see [What a connection may do]({{"api/mcp/#what-a-connection-may-do"|absolute_url}})). See [MCP server]({{"api/mcp/#connecting"|absolute_url}}) and the tutorial [MCP Server and Agent Skills]({{"tutorials/mcp-server/"|absolute_url}}).
 
 **Revoke all access**, at the foot of **Active connections**, deletes every token and disconnects every app at once.
 
-Command-line tools can also sign in through a device flow: the tool shows an 8-character code that you approve in the browser within 15 minutes.
+Command-line tools can also sign in through a device flow: the tool shows an 8-character code that you approve in the browser within 15 minutes. The approval page, **Connect a tool to BrainSTEM**, asks for the same **Access** choice as the **Create token** form; **Approve** creates the token and **Deny** creates nothing.
 
 ## Two-factor authentication
 

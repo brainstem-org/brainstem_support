@@ -29,7 +29,7 @@ BrainSTEM comes with tools for reaching your data from the environments research
 - **You want to look at what an endpoint returns, or try a query, without writing code**: the Web API tool.
 - **Another language, or a pipeline that sends plain HTTP requests**: the [REST API](/api/) directly with a token.
 - **You want an AI application to answer questions about your records, draft text from them or create single records**: the MCP server, read-only until you allow it to write.
-- **You want a coding agent to run code against BrainSTEM, set up projects in bulk or convert exports**: the agent skills. Unlike the MCP server, they can also delete. See [MCP server](/api/mcp/#mcp-server-agent-skills-or-ai-assistant) for what each AI channel can see and change, and the [MCP Server and Agent Skills](/tutorials/mcp-server/) tutorial for both in use.
+- **You want a coding agent to run code against BrainSTEM, set up projects in bulk or convert exports**: the agent skills. See [MCP server](/api/mcp/#mcp-server-agent-skills-or-ai-assistant) for what each AI channel can see and change, and the [MCP Server and Agent Skills](/tutorials/mcp-server/) tutorial for both in use.
 - **You need NWB files for analysis or a DANDI upload**: brainstem-nwb, with ndx-brainstem to keep the complete records.
 
 ## Shared conventions
@@ -37,7 +37,7 @@ BrainSTEM comes with tools for reaching your data from the environments research
 All tools follow the same conventions, so what you learn in one carries over:
 
 - **Environment variables**: `BRAINSTEM_API_TOKEN` holds your Personal Access Token and `BRAINSTEM_API_URL` the server (default `https://www.brainstem.org`). Set them once; no tool needs the token on its command line.
-- **Authentication**: a browser-based device sign-in that always enforces two-factor authentication, or a token created on your [token page](https://www.brainstem.org/private/users/tokens/), with full access or [read-only](/api/#read-only-tokens). See [API authentication](/api/#authentication).
+- **Authentication**: a browser-based device sign-in that always enforces two-factor authentication, or a token created on your [token page](https://www.brainstem.org/private/users/tokens/), with the [access level](/api/#access-levels) the script needs: read only, read and write, or full access. See [API authentication](/api/#authentication).
 - **Model names**: bare lower-case resource names such as `session`, `specimenset`, `experimentalinterface` or `anatomicalregion`; the clients add the app prefix themselves.
 - **Paging**: 100 records per page by default and at most 500; `load_all` follows every page.
 - **Lists replace**: sending a list field replaces the whole list (see the warning below).

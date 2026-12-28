@@ -47,12 +47,12 @@ client = BrainstemClient();                     % picks it up automatically
 client = BrainstemClient('token', '<token>');   % or pass it directly
 ```
 
-For how long a token stays valid, see [API authentication](/api/#authentication). The client warns when fewer than 15 days remain. For a script that only loads records, tick **Read only** when you create the token: loading and the direct exports work, saving and deleting are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)).
+For how long a token stays valid, see [API authentication](/api/#authentication). The client warns when fewer than 15 days remain. For a script that only loads records, choose **Read only** when you create the token: loading and the direct exports work, saving and deleting are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)). What each level may do is listed under [Access levels](/api/#access-levels).
 
 ### Interactive sign-in (desktop MATLAB)
 {: .no_toc}
 
-Without a token in the environment or in the cache, `BrainstemClient()` starts the device flow: it opens the approval page in your browser (and prints the URL in case the browser does not open), and waits until you approve. The token is cached in your MATLAB preferences folder and reused in later sessions. Only a `401` response triggers a new sign-in.
+Without a token in the environment or in the cache, `BrainstemClient()` starts the device flow: it opens the approval page in your browser (and prints the URL in case the browser does not open), and waits until you approve. The approval page asks for the token's **Access** (**Read and write** is preselected; see [Access levels](/api/#access-levels)). The token is cached in your MATLAB preferences folder and reused in later sessions. Only a `401` response triggers a new sign-in.
 
 ```matlab
 client = BrainstemClient();     % opens the browser approval page
@@ -202,6 +202,16 @@ Records loaded with `include` carry a `brainstem_included` field; saving such a 
 client.delete('<session-id>', 'session');
 ```
 
+A **Read and write** token deletes what a project or lab resource contains, such as sessions, subjects, procedures and logs. Deleting a project, lab resource or laboratory itself needs a **Full access** token (see [Access levels](/api/#access-levels)). Users with access can restore a deleted record in the web interface; see [Deleted entries](/webinterface/deleted-entries/).
+
+## Making a record public
+
+```matlab
+client.set_visibility('<project-id>', 'project', true);
+```
+
+`set_visibility` makes a project, setup, inventory, behavioral assay, data storage, license or protocol public, or private again with `false`. It needs a **Full access** token, and it is the only way to publish with a token: `is_public = true` in `save` is refused for a private record. See [Share data publicly](/tutorials/sharing-project-publicly/) for what becomes public.
+
 ## Exporting projects and sessions
 
 `export_project` and `export_session` return the [export document](/api/export/) (format 2.1) decoded with `jsondecode`. Large projects exceed the server's direct request limit; use a background job.
@@ -235,7 +245,7 @@ Errors carry identifiers you can catch: `BrainSTEM:load`, `BrainSTEM:save`, `Bra
 ## Troubleshooting
 
 - **401 Unauthorized**: the client signs you in again automatically; otherwise call `client.logout()` and create a new client, or create a token on your [token page](https://www.brainstem.org/private/users/tokens/).
-- **403 Forbidden**: your role on the project or lab resource does not allow the action. See [permissions](/datamodel/permissions/).
+- **403 Forbidden**: your role on the project or lab resource does not allow the action, or the token's access level does not cover it; the message says which. See [permissions](/datamodel/permissions/) and [Access levels](/api/#access-levels).
 - **404 Not Found**: the record does not exist, is not visible to you, or the server does not have the resource yet.
 - **400 Bad request**: the message names the fields; compare with the resource and schema pages.
 - **Offset errors**: `offset` must be a multiple of `limit`; use `load_all` to avoid manual paging.

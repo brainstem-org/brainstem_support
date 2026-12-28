@@ -85,11 +85,15 @@ One year from when it was created; using it does not extend it. Create a new tok
 
 ### Can I give a script access that cannot change anything?
 
-Yes. On the **API tokens** page, tick **Read only** when you create the token. Such a token reads everything you can read and is refused on every create, change and delete. See [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens).
+Yes. On the **API tokens** page, choose **Read only** under **Access** when you create the token. Such a token reads everything you can read and is refused on every create, change and delete. See [Read-only tokens]({{site.baseurl}}/api/#read-only-tokens).
+
+### Can a script change my records without being able to delete my project?
+
+Yes. A **Read and write** token works as a contributor: it creates, changes and deletes records such as sessions and subjects, but it cannot change or delete a project or lab resource itself, make anything public or change who has access, even where you are the owner. Those need a **Full access** token. See [Access levels]({{site.baseurl}}/api/#access-levels).
 
 ### Can the AI assistant change my data?
 
-The in-app assistant only reads, and only what you may read. An AI application connected through the MCP server reads only unless you allow it to create and change records when you connect it, and it can never delete. A coding agent with the agent skills can do whatever its token allows. [MCP server]({{site.baseurl}}/api/mcp/#mcp-server-agent-skills-or-ai-assistant) compares the three; the [MCP Server and Agent Skills]({{site.baseurl}}/tutorials/mcp-server/) tutorial walks through connecting.
+The in-app assistant only reads, and only what you may read. An AI application connected through the MCP server reads only unless you allow more when you connect it. As a contributor it creates, changes and deletes records such as sessions and subjects; only with full access does it change or delete projects and lab resources, publish, or change who has access. A coding agent with the agent skills can do whatever the access level of its token or connection allows. [MCP server]({{site.baseurl}}/api/mcp/#mcp-server-agent-skills-or-ai-assistant) compares the three; the [MCP Server and Agent Skills]({{site.baseurl}}/tutorials/mcp-server/) tutorial walks through connecting.
 
 ## Still stuck?
 

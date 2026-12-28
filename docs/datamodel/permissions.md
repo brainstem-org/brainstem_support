@@ -162,5 +162,5 @@ Only project owners can make a project public. Public access is read-only; membe
 
 - **Projects and personal attributes**: the entry's **Manage** button opens the **Manage permissions** page, where Managers and Owners invite users and groups, change levels and remove access. Public visibility is set on the entry's form (**Project visibility**, **Setup visibility** and so on). See [Sharing and memberships]({{"webinterface/sharing-and-memberships/"|absolute_url}}).
 - **Groups**: the group's page: members, roles, join requests and invitations. See [Managing groups]({{"tutorials/managing-groups/"|absolute_url}}).
-- **API tokens** act with the permissions of their owner; see [API authentication]({{"api/#authentication"|absolute_url}}).
+- **API tokens** and connected applications act with the permissions of their owner, within the access level the owner gave them; see [Access levels]({{"api/#access-levels"|absolute_url}}).
 - **Institutional security policy**: your institution can require two-factor sign-in and set session lifetimes for every account of its email domain; see [Two-factor authentication]({{"webinterface/two-factor-authentication/"|absolute_url}}).

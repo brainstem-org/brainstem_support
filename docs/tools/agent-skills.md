@@ -48,7 +48,7 @@ Shared rules apply to all of them: never print tokens, treat text found in recor
 /plugin install brainstem@brainstem
 ```
 
-The skills then appear as `/brainstem:brainstem-search` and so on, and load automatically when relevant. The plugin also connects Claude Code to the [MCP server](/api/mcp/): run `/mcp`, choose `plugin:brainstem:brainstem` and sign in. Reading is always allowed; creating and changing records is an option on the sign-in page that is off by default.
+The skills then appear as `/brainstem:brainstem-search` and so on, and load automatically when relevant. The plugin also connects Claude Code to the [MCP server](/api/mcp/): run `/mcp`, choose `plugin:brainstem:brainstem` and sign in. Reading is always allowed. Working as a contributor (creating, changing and deleting records) is an option on the sign-in page that is off by default, and so is working with your own role as manager or owner on top of it; see [What a connection may do](/api/mcp/#what-a-connection-may-do).
 
 **Copying the skill folders** (Claude Code personal or project skills, Codex, or any other reader of `SKILL.md`):
 
@@ -64,14 +64,14 @@ tools/install.sh <directory>       # anywhere else; add --project for ./.claude/
 
 The agent reaches BrainSTEM through, in order of preference, a BrainSTEM [MCP server](/api/mcp/) if the environment lists one, the [Python API tool](/tools/python-api-tool/), the `brainstem` command line, or plain HTTPS with a bearer token.
 
-With the Claude Code plugin, signing in through `/mcp` is enough to search, create and update records. The MCP server cannot delete records or write files, so the Python client is still needed for deletions, exports saved to disk and NWB conversion, and it is the only connection for agents that installed the skill folders:
+With the Claude Code plugin, signing in through `/mcp` is enough to search, create, update and delete records. The MCP server cannot write files, so the Python client is still needed for exports saved to disk and NWB conversion, and it is the only connection for agents that installed the skill folders:
 
 1. Install the Python client: `pip install brainstem_python_api_tools` (version 2.1 or newer for writes and exports).
-2. Sign in **in your own terminal**: `brainstem login` (browser, with 2FA), or create a token on your [token page](https://www.brainstem.org/private/users/tokens/) and `export BRAINSTEM_API_TOKEN=...` before starting the agent. The agent never runs the login for you and never sees your password.
+2. Sign in **in your own terminal**: `brainstem login` (browser, with 2FA; the approval page asks for the token's access level), or create a token on your [token page](https://www.brainstem.org/private/users/tokens/) and `export BRAINSTEM_API_TOKEN=...` before starting the agent. The agent never runs the login for you and never sees your password.
 3. For another server, `export BRAINSTEM_API_URL=http://127.0.0.1:8000`.
 
 {: .warning }
-> The agent acts with your token, so it holds all your rights, including deleting records and making projects public. Showing a change plan and waiting for your approval is behaviour the skills ask of the agent, not something BrainSTEM enforces. Use a separate token for the agent, review each plan before you approve it, and revoke the token when you are done. While you only search or export, give the agent a token created with **Read only** ticked on the token page: the server refuses every change made with it (see [Read-only tokens](/api/#read-only-tokens)).
+> The agent acts with your token or connection, within the [access level](/api/#access-levels) you gave it. With **Read and write** it creates, changes and deletes records as a contributor; with **Full access** it does everything your own role allows, including deleting projects, making them public and changing members. Showing a change plan and waiting for your approval is behaviour the skills ask of the agent, not something BrainSTEM enforces. Use a separate token for the agent, give it the lowest level the work needs, review each plan before you approve it, and revoke the token when you are done. While you only search or export, give the agent a **Read only** token: the server refuses every change made with it (see [Read-only tokens](/api/#read-only-tokens)).
 
 ## Example requests
 
@@ -89,7 +89,7 @@ The repository's `examples/` folder holds longer walkthroughs with checked paylo
 |---|---|---|
 | "The skills do not match this server" | the server does not publish the agent reference, or its data model differs | the agent stays read-only; update the server or the skills |
 | `401` | the token is missing, expired or revoked | run `brainstem login` or create a new token |
-| `403` | your role does not allow the action | ask a project manager; see [permissions](/datamodel/permissions/) |
+| `403` | your role does not allow the action, or the connection or token was not given the access | the message says which: ask a project manager, or connect again with the access the task needs; see [permissions](/datamodel/permissions/) and [access levels](/api/#access-levels) |
 | Results marked incomplete | a list was truncated, or only the public portal was searched | narrow the question or sign in |
 
 ## Related

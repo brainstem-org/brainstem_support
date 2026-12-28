@@ -42,7 +42,7 @@ from brainstem_api_tools import BrainstemClient
 client = BrainstemClient()   # opens a browser window the first time
 ```
 
-If you are already logged in to BrainSTEM, click **Approve**. The token is cached at `~/.config/brainstem/token` with owner-only permissions (`0600`) and reused on later runs.
+If you are already logged in to BrainSTEM, choose the **Access** the token should have (**Read and write** is preselected; see [Access levels](/api/#access-levels)) and click **Approve**. The token is cached at `~/.config/brainstem/token` with owner-only permissions (`0600`) and reused on later runs.
 
 ### Headless environments
 {: .no_toc}
@@ -63,7 +63,7 @@ Create a token on your [token page](https://www.brainstem.org/private/users/toke
 export BRAINSTEM_API_TOKEN="<token>"
 ```
 
-`BrainstemClient()` picks it up automatically. You can also pass it explicitly with `BrainstemClient(token="<token>")`. For a script that only loads records, tick **Read only** when you create the token: `load` and the direct exports work, `save` and `delete` are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)). For how long a token stays valid, see [API authentication](/api/#authentication).
+`BrainstemClient()` picks it up automatically. You can also pass it explicitly with `BrainstemClient(token="<token>")`. For a script that only loads records, choose **Read only** when you create the token: `load` and the direct exports work, `save` and `delete` are refused with `403` (see [Read-only tokens](/api/#read-only-tokens)). What each level may do is listed under [Access levels](/api/#access-levels). For how long a token stays valid, see [API authentication](/api/#authentication).
 
 ### Public data without an account
 {: .no_toc}
@@ -233,6 +233,17 @@ response = client.delete("session", id="<session-id>")
 assert response.status_code == 204
 ```
 
+A **Read and write** token deletes what a project or lab resource contains, such as sessions, subjects, procedures and logs. Deleting a project, lab resource or laboratory itself needs a **Full access** token (see [Access levels](/api/#access-levels)). Users with access can restore a deleted record in the web interface; see [Deleted entries](/webinterface/deleted-entries/).
+
+## Making a record public
+
+```python
+response = client.set_visibility("project", id="<project-id>", is_public=True)
+assert response.status_code == 200
+```
+
+`set_visibility` (version 2.3 or newer) makes a project, setup, inventory, behavioral assay, data storage, license or protocol public, or private again with `is_public=False`. It needs a **Full access** token, and it is the only way to publish with a token: `is_public=True` in `save` is refused for a private record. See [Share data publicly](/tutorials/sharing-project-publicly/) for what becomes public.
+
 ## Exporting projects and sessions
 
 `export_project` and `export_session` return the [export document](/api/export/) (format 2.1) as a dictionary. Large projects exceed the server's direct request limit; use a background job.
@@ -297,7 +308,7 @@ Plain `load`, `save` and `delete` return the response without raising on `4xx` o
 ## Troubleshooting
 
 - **401 Unauthorized**: run `brainstem login` or create a new token on your [token page](https://www.brainstem.org/private/users/tokens/).
-- **403 Forbidden**: your role on the project or lab resource does not allow the action. See [permissions](/datamodel/permissions/).
+- **403 Forbidden**: your role on the project or lab resource does not allow the action, or the token's access level does not cover it; the message says which. See [permissions](/datamodel/permissions/) and [Access levels](/api/#access-levels).
 - **404 Not Found**: the record does not exist, is not visible to you, or the server does not have the resource yet.
 - **400 Bad request**: the body names the fields; compare with the resource and schema pages. For filters, `Invalid nested filter field` means the relation is not nestable.
 - **Unknown model**: upgrade to version 2.1 or newer for the specimen-era resources.
