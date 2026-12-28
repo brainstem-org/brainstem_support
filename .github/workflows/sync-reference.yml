@@ -6,13 +6,12 @@ name: Sync generated reference pages
 # docs/datamodel/schemas/. When the result differs from the branch, the workflow opens (or updates) a pull
 # request so a maintainer can review the diff before it goes live.
 #
-# Run it by hand with "Run workflow" (choose the server and the target branch), or let the weekly schedule
-# catch drift. The interactive data model (docs/assets/datamodel/) is not committed: the Pages workflow
+# Run it by hand with "Run workflow" (choose the server and the target branch), after a BrainSTEM release. It has
+# no schedule. A page whose content did not change is left as it is, so the pull request holds only the pages the
+# release changed. The interactive data model (docs/assets/datamodel/) is not committed: the Pages workflow
 # (pages.yml) fetches it from the server when it builds the site, so this job skips it (--no-assets).
 
 on:
-  schedule:
-    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
   workflow_dispatch:
     inputs:
       server:
