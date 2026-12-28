@@ -47,7 +47,7 @@ Sessions can also be grouped in [__Collections__]({{"datamodel/stem/collection"|
 | `Tags` | Tags for organization and filtering. Shared across all users. |
 | `Data storage` | Where the session's data are held. Several [data storages]({{"datamodel/personal_attributes/datastorage/"|absolute_url}}) can be selected; their order is kept. |
 | `Session name in data storage` | The session's directory or dataset name when it differs from the name above (string; maximum length: 200 characters). Example: "ses01_mem_2024" |
-| `Extra content` | Custom key-value fields that the standard fields do not cover. Values can be text or numbers. Example: {"Room": "B115", "Temperature": "22C"}. [Schema](https://www.brainstem.org/schemas/Session/Array.json) |
+| `Extra fields` | Values the built-in fields do not cover, in two parts. **Project fields** has one input per [extra field]({{"webinterface/extra-fields/"|absolute_url}}) the session's projects set up for sessions, such as the standard fields Number of trials, Sleep scoring or Excluded; each is checked against its type and can be a column and a filter in the sessions list. **Free-form fields** takes any other key and value: the key starts with a letter and holds letters, numbers and underscores only, and the value is text, a number or yes/no. Example: {"Room": "B115"}. [Schema](https://www.brainstem.org/schemas/Session/Array.json) |
 | `Repository links` | External locations of this session's data, such as a DANDI set. Each link names the repository (CRCNS, DANDI, Figshare, GitHub, Globus, Mendeley, Zenodo, Webshare or Other) and its URL, both required. [Schema](https://www.brainstem.org/schemas/Session/Repository.json) |
 
 ## Subject sessions and specimen sessions

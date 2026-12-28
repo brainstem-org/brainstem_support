@@ -56,7 +56,7 @@ Specimen sets can take part in sessions. A [session]({{"datamodel/stem/session/"
 | `Storage conditions` | Current storage conditions, such as temperature and medium (string; maximum length: 100 characters). Example: "-80 °C in OCT", "4 °C in PBS with azide" |
 | `Description` | A rich text description of the set. Pictures can be uploaded and inserted through rich text formatting. |
 | `Tags` | Tags for the set. Great for organizational purposes, quick labeling and filtering. Example: "histology", "pilot" |
-| `Custom fields` | Custom key-value fields that the standard fields do not cover. Values can be text or numbers. |
+| `Extra fields` | Values the built-in fields do not cover, in two parts. **Project fields** has one input per [extra field]({{"webinterface/extra-fields/"|absolute_url}}) the set's projects set up for specimen sets, such as the standard fields Imaging, Atlas registration or Number of labeled cells; each is checked against its type and can be a column and a filter in the specimen sets list. **Free-form fields** takes any other key and value: the key starts with a letter and holds letters, numbers and underscores only, and the value is text, a number or yes/no. [Schema](https://www.brainstem.org/schemas/SpecimenSet/Array.json) |
 | `Type specific fields` | Fields that depend on the selected type, such as the orientation and default thickness of a series or the plate format of a well plate. See the [Specimen set types schema]({{"datamodel/schemas/specimenset/"|absolute_url}}). |
 
 ## Types of specimen sets

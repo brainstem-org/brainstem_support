@@ -44,8 +44,11 @@ The API tools wrap it: `client.agent_reference("resources/session.md")` in Pytho
 | `schemas.md`, `schemas/<Family>.md`, `schemas/<Family>/<Type>.md` | schema families, type tables, property tables, allowed related types, material policies, link to the exact published version |
 | `concepts/<Family>.md` | definitions of the field concepts shared across a family |
 | `recent-activity.md` | the recent-activity feed |
+| `batch-import.md`, `batch-import/<model>.md` | [batch import](/api/batch-import/): endpoints, limits and row outcomes, and one page per import model with its columns, required values and choice codes |
+| `export-format.md` | every record label of the [export](/api/export/) file, with the link tables that have no REST resource |
+| `license.md` | who owns the pages and schemas, and what you may do with them |
 | `guides/*.md` | curated guides: `api-guide`, `client-usage`, `query-planning`, `validation`, `permissions`, `taxonomies`, `project-setup`, `export` |
-| `data/*.json` | the machine-readable documents the pages are rendered from: `manifest`, `api_surface`, `relationships`, `schemas`, `concepts`, `knowledge`, `model_summaries` |
+| `data/*.json` | the machine-readable documents the pages are rendered from: `manifest`, `api_surface` (with the batch import models and limits under `batch_import`), `relationships`, `schemas`, `concepts`, `knowledge`, `model_summaries`, `export_format`, and `datamodel_graph` and `datamodel_types` for the interactive data model |
 
 Every page is small (under 40 KB) and begins with a comment that names the format version, the server commit and the page.
 
@@ -55,10 +58,10 @@ Every page is small (under 40 KB) and begins with a comment that names the forma
 
 | Field | Meaning |
 |---|---|
-| `format_version` | how to read the pages and documents; the major part changes when a page or key would be misread |
+| `format_version` | how to read the pages and documents (`1.6` at the time of writing); the major part changes when a page or key would be misread |
 | `data_model` | the generation of the record structure (currently `specimen-1`); agents stop writing when it is not one they support |
 | `server_commit` | the build the pages describe |
-| `export_format_version` | the [export](/api/export/) format |
+| `export_format_version` | the [export](/api/export/) format (`3.0` at the time of writing) |
 
 ## How agents use it
 

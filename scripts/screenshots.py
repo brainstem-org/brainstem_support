@@ -135,7 +135,13 @@ def open_row_menu(page):
 
 def drop_foreign_rows(page):
     """Leave out of a picture the rows of an activity list or a change history that name another account than the
-    demo user's (someone else's work on the demo records). What remains is unchanged."""
+    demo user's (someone else's work on the demo records), and the rows of a list or a dashboard card that are about a subject outside
+    the demo dataset, whose subjects are all named "... [DEMO]" (a subject someone added to the demo project on a
+    development server, and its procedures). What remains is unchanged."""
+    page.evaluate("""() => document.querySelectorAll('#result_list tbody tr, .dashboard-recent-row').forEach(row => {
+        const subjects = [...row.querySelectorAll('a[href*="/stem/subject/"]')]
+            .map(a => (a.querySelector('.dashboard-recent-label') || a).textContent.trim()).filter(Boolean);
+        if (subjects.length && subjects.every(name => !name.includes('[DEMO]'))) row.remove(); })""")
     page.evaluate("""allowed => { const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g;
         document.querySelectorAll('.dashboard-activity-row, #change-history tbody tr').forEach(row => {
             const found = (row.textContent.match(email) || []).map(e => e.toLowerCase());
@@ -551,6 +557,36 @@ ASSISTANT_QUESTION = [("click_sel", ".brainstem-assistant__launcher"), ("wait", 
                       ("fill", "[class*=brainstem-assistant] textarea", ASSISTANT_QUESTION_TEXT), ("wait", 600)]
 
 
+EPHYS_SESSION = "R02 Steve - Reversal 01"  # the demo session whose extracellular recordings carry a channel layout
+
+
+def ephys_acquisition(suffix: str = "change/"):
+    """A `go` callable: the first extracellular recording of EPHYS_SESSION (by file name), found through the API,
+    because the data acquisition list cannot be searched by file name."""
+    def go(page):
+        if not page.url.startswith(BASE):
+            page.goto(BASE + "/private/", wait_until="networkidle")
+        found = page.evaluate(
+            """async name => {
+                const get = async path => (await fetch(path, {credentials: 'same-origin', headers: {Accept: 'application/json'}})).json();
+                const sessions = (await get('/api/private/stem/session/?filter{name.icontains}=' + encodeURIComponent(name))).sessions || [];
+                if (!sessions.length) return null;
+                const list = (await get('/api/private/modules/dataacquisition/?filter{type}=ExtracellularEphys&filter{session}=' + sessions[0].id)).data_acquisitions || [];
+                list.sort((a, b) => String((a.details || {}).fileName).localeCompare(String((b.details || {}).fileName)));
+                return list.length ? list[0].id : null;
+            }""", EPHYS_SESSION)
+        if not found:
+            raise LookupError(f"no extracellular recording in {EPHYS_SESSION!r}")
+        return f"/private/modules/dataacquisition/{found}/{suffix}"
+    return go
+
+
+CHANNEL_EDITOR = ".form-row.field-type_json"  # the Details section of a data acquisition form, with the layout editor
+# The layout's Visual tab: the browser remembers the tab used last, and channel-layout-editor-list leaves it on List.
+VISUAL_TAB = ("click_sel", ".channel-layout-editor__view:has-text('Visual')")
+# The list layout as the page draws it once Show as list is chosen; set here without saving the choice.
+LIST_LAYOUT_JS = ("document.documentElement.classList.add('changelist-layout-list'); document.body.classList.add('changelist-layout-list');"
+                  "document.querySelectorAll('.list-layout-toggle__option').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === 'list')));")
 TAB = "fieldset.module.selected"  # the open tab of a details or change page
 FORM_CARD = [field("name"), "button[name=_continue]"]  # an add form from its name field down to its buttons
 TARGETS: list[dict] = [
@@ -562,11 +598,48 @@ TARGETS: list[dict] = [
     {"slug": "dashboard-recent-activity", "go": "/private/", "steps": [("call", lambda p: p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).first.click() if p.locator(".header__action__button").filter(has=p.locator("[class*=history], [class*=clock]")).count() else p.locator(".header__action__button").nth(6).click()), ("wait", 1500),
      # The demo user's own activity: other accounts also work on the demo records of a development server.
      ("click", "My Changes"), ("wait", 1500)]},
+    # A widget's settings (Focus on, Name), opened from its cog; nothing is saved.
+    {"slug": "dashboard-widget-settings", "go": "/private/", "steps": [
+        ("click_sel", ".dashboard-item:has-text('Subject status') .dashboard-item-settings"), ("wait", 1500)]},
+    # Add to dashboard on a project's page (the button can sit under More), with the suggested widgets ticked.
+    {"slug": "dashboard-add-to-dashboard", "go": entry("/private/stem/project/", "Neural+dynamics", ""), "steps": [
+        ("js", "document.querySelector('.focus-set__open').click()"), ("wait", 1000)],
+     "after": [("click_sel", ".focus-set-modal__cancel")]},
+    # Extra fields: the list, the standard fields offered, a form's section and a project's table.
+    {"slug": "extra-fields-list", "go": "/private/stem/extrafield/", "viewport": {"width": 1440, "height": 860}},
+    {"slug": "extra-fields-standard-fields", "go": "/private/stem/extrafield/", "steps": [("click", "Standard fields"), ("wait", 1500)]},
+    {"slug": "extra-fields-form-section", "go": ephys_acquisition(), "no_save": True, "viewport": {"width": 1440, "height": 1000},
+     "clip": ".form-row.field-free_form_fields",
+     "steps": [("scroll_to", ".form-row.field-free_form_fields"), ("wait", 500)]},
+    {"slug": "extra-fields-project-table", "go": entry("/private/stem/project/", "Neural+dynamics", ""),
+     "viewport": {"width": 1440, "height": 1000}, "clip": ".extra-field-table__wrapper",
+     "steps": [("scroll_to", ".extra-field-table__wrapper"), ("wait", 500)]},
+    # The electrode groups and channel tags of a recording on its form, the List tab, the import menu and the
+    # read-only layout of the details page. Nothing is saved.
+    {"slug": "channel-layout-editor", "go": ephys_acquisition(), "no_save": True, "viewport": {"width": 1440, "height": 1000},
+     "clip": CHANNEL_EDITOR, "steps": [("call", scroll_to_top(CHANNEL_EDITOR)), VISUAL_TAB, ("wait", 600)]},
+    {"slug": "channel-layout-editor-list", "go": ephys_acquisition(), "no_save": True, "viewport": {"width": 1440, "height": 1000},
+     "clip": ".channel-layout-editor",
+     "steps": [("call", scroll_to_top(CHANNEL_EDITOR)), ("click_sel", ".channel-layout-editor__view:has-text('List')"), ("wait", 600)]},
+    {"slug": "channel-layout-import-menu", "go": ephys_acquisition(), "no_save": True, "viewport": {"width": 1440, "height": 1000},
+     "around": [".type-details-heading", ".ephys-metadata-import__menu"], "pad": 20,
+     "steps": [("call", scroll_to_top(CHANNEL_EDITOR)), VISUAL_TAB, ("click", "Import from file"), ("wait", 600)]},
+    {"slug": "channel-layout-details", "go": ephys_acquisition(""), "viewport": {"width": 1440, "height": 1000},
+     "clip": ".channel-layout-view", "steps": [("scroll_to", ".channel-layout-view"), VISUAL_TAB, ("wait", 500)]},
     # List view
     {"slug": "list-view-procedures", "go": "/private/modules/procedure/", "viewport": {"width": 1440, "height": 680}},
     {"slug": "list-view-sessions", "go": "/private/stem/session/", "viewport": {"width": 1440, "height": 680}},
     # A search and what it found: the list's search box with the query typed, the result count, and the first matching
     # rows (the sidebar has a search box of its own, left alone).
+    # The same list as labelled entries (Show as list), without saving the layout for the demo user.
+    {"slug": "list-view-list-layout", "go": "/private/stem/session/", "viewport": {"width": 1440, "height": 760},
+     "steps": [("js", LIST_LAYOUT_JS), ("wait", 600)]},
+    # The list's Export menu, and the list report it opens.
+    {"slug": "list-view-export-menu", "go": "/private/stem/session/",
+     "around": [".list-view__header__top", ".exportlink__dropdown"], "pad": 16,
+     "steps": [("click_sel", ".exportlink--with-dropdown"), ("wait", 600)]},
+    # The report of a searched list, so its header states what the list was narrowed to.
+    {"slug": "exports-list-report", "go": "/private/stem/subject/report/?q=DEMO", "viewport": {"width": 1440, "height": 820}},
     {"slug": "list-view-manage-filters", "go": "/private/modules/procedure/", "steps": [("click", "Filters"), ("wait", 800)]},
     {"slug": "list-view-region-filter-dialog", "go": "/private/modules/procedure/", "steps": [
         ("click_sel", ".anatomical-region-filter__trigger"), ("wait", 1500), ("wait_gone", ["Loading"], 8000)]},
@@ -625,7 +698,7 @@ TARGETS: list[dict] = [
     # Each Data acquisition tab cropped to the modality's own entry (not the video tracking above it, which records
     # through no interface): its header, setup, equipment, experimental interface and details.
     {"slug": "ephys-session-data-acquisition", "go": entry("/private/stem/session/", "R02+Steve+Reversal+01", ""),
-     "viewport": {"width": 1440, "height": 1100}, "around": acquisition_entry("Extracellular Electrophysiology"),
+     "viewport": {"width": 1440, "height": 1700}, "around": acquisition_entry("Extracellular Electrophysiology"),
      "steps": [("click", "Data acquisition ("), ("wait", 800),
                ("call", scroll_to_top(acquisition_entry("Extracellular Electrophysiology")[0], offset=190)), ("wait", 400)]},
     {"slug": "2p-data-acquisition-tab", "go": entry("/private/stem/session/", "M03+Mirabel+Acquisition+01", ""),

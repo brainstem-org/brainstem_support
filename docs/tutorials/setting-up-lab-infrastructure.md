@@ -110,7 +110,7 @@ The stock is listed as "Silicon probe : Neuropixels 2.0 multishank probe (NP2013
 {: .important }
 > Only stock with the status **Available** or **Reserved** is offered when a procedure records a material. BrainSTEM does not count stock down: set the status by hand when a lot is used up.
 
-The dashboard widgets **Inventory status** and **Expiring stock** summarize your inventories; add them on the dashboard with **Add widget** (see [Dashboard]({{site.baseurl}}/webinterface/dashboard/)).
+The dashboard widgets **Inventory status** and **Expiring stock** summarize your inventories; add them on the dashboard with **Manage widgets** (see [Dashboard]({{site.baseurl}}/webinterface/dashboard/)).
 
 ## End state
 

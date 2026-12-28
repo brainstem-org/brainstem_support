@@ -42,7 +42,7 @@ Under **Choose a model**, pick a **Model family** and then a **Record type**:
 |--------------|--------------|
 | **Projects** | **Projects** |
 | **Subjects** | **Subjects**, **Procedures**, **Subject Logs**, **Log Entries**, **Breedings**, **Cohorts** |
-| **Sessions** | **Sessions**, **Behaviors**, **Data Acquisition**, **Manipulations**, **Collections** |
+| **Sessions** | **Sessions**, **Behaviors**, **Experimental Interfaces**, **Data Acquisition**, **Manipulations**, **Collections** |
 
 Each record type has its own panel. The question-mark button in the panel title opens the help dialog of that entry type. Click **Pin** to keep a panel open while you switch to another record type, for example to keep the Subjects grid next to the Procedures grid; **Pinned** panels stack below the active one.
 
@@ -56,7 +56,7 @@ The project scope sits in the top-right corner of the model card. **All permitte
 - Dropdown cells search the entries you may use. Dependent cells are filtered by their parent and show "filtered by {parent}": strain by species, target regions by atlas, breeding by project, subjects of a behavior by the session's project, experimental interfaces by session, equipment by setup, consumable stock by inventory, catalog consumable by supplier, protocol by type.
 - Tag cells open a tag editor (**Search or create a tag…**).
 - Date cells take **YYYY-MM-DD**, date and time cells add **HH:MM:SS**.
-- Cells with type-specific fields show an **Edit** button (with the number of filled values) that opens the fields of the chosen type: the **Schema** column for procedure, log, data acquisition and manipulation details, the **Coordinates** column for the chosen coordinate system, **Extra content** for custom key and value pairs, and **Repository links** on sessions. Choose the type first; otherwise the editor says "Select a procedure type first."
+- Cells with type-specific fields show an **Edit** button (with the number of filled values) that opens the fields of the chosen type: the **Schema** column for procedure, log, data acquisition and manipulation details, the **Coordinates** column for the chosen coordinate system, **Extra fields** for the inputs of the project's [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) (**Project fields**) and the key and value rows of **Free-form fields**, as on the entry's own form, and **Repository links** on sessions. Choose the type first; otherwise the editor says "Select a procedure type first."
 - **Fields** opens a dialog to show or hide columns (**Search fields…**, **Select all**, **Deselect all**, "N of M fields visible"). Hidden columns keep their values.
 - On narrow screens each row is a card; **Edit row** opens the row's fields in a drawer.
 
@@ -70,14 +70,15 @@ Required cells are in bold.
 | Record type | Cells |
 |-------------|-------|
 | Projects | **Project name**, Description, Authenticated groups, Public (Yes or No), Tags, Can change (users), Managers, Owners |
-| Subjects | **Project**, **Subject name**, **Sex**, **Species**, **Status** (default Active), Strain, Description, Genetic line, Genotype, Subject identifier, Supplier, Breeding, Licenses, Birth date, Death date, Tags, Extra content, Name used in storage |
-| Procedures | **Subject**, **Procedure type**, Date/time, Notes, Protocol, Licenses, Atlas, Target regions, Stock source (inventory, catalog or manual) with Inventory and Consumable stock or Supplier and Catalog consumable, Setup, Equipment, Schema, Coordinate system, Coordinates |
+| Subjects | **Project**, **Subject name**, **Sex**, **Species**, **Status** (default Active), Strain, Description, Genetic line, Genotype, Subject identifier, Supplier, Breeding, Licenses, Birth date, Death date, Tags, Extra fields, Name used in storage |
+| Procedures | **Subject**, **Procedure type**, Date/time, Notes, Protocol, Licenses, Atlas, Target regions, Stock source (inventory, catalog or manual) with Inventory and Consumable stock or Supplier and Catalog consumable, Setup, Equipment, Schema, Coordinate system, Coordinates, Extra fields |
 | Subject Logs | **Subject**, **Log type**, Description, Protocol |
 | Log Entries | **Subject**, **Subject log**, Entry date/time (single-point logs) or Entry start and Entry end (ranged logs such as Housing, Food deprivation, Water deprivation, Habituation, Handling, Training session), Entry notes, Schema |
 | Breedings | **Project**, **Breeding name**, **Maternal subject**, **Paternal subject**, Description, Tags, Start date, End date, Birth date, Weaning date, Litter size, Expected genotype |
-| Sessions | **Project**, **Session name**, Description, Date/time, Tags, Data storage, Name in storage, Extra content, Repository links |
-| Behaviors | **Session**, **Subjects**, **Setup**, **Behavioral assay** (an assay with the same setup type as the setup), Notes |
-| Data Acquisition | **Session**, **Data acquisition type**, **Experimental interfaces** (on the session's subjects or specimen sets, of a type the acquisition type allows), Setup, Equipment, Notes, Schema |
+| Sessions | **Project**, **Session name**, Description, Date/time, Tags, Data storage, Name in storage, Extra fields, Repository links |
+| Behaviors | **Session**, **Subjects**, **Setup**, **Behavioral assay** (an assay with the same setup type as the setup), Notes, Extra fields |
+| Experimental Interfaces | **Interface name**, **Persistence** (default Session), **Target type** (Subject or Specimen set), **Interface type**, Subject or Specimen set, Atlas, Target regions, Equipment, Coordinate system, Coordinates, Schema, Notes, Extra fields |
+| Data Acquisition | **Session**, **Data acquisition type**, **Experimental interfaces** (on the session's subjects or specimen sets, of a type the acquisition type allows), Setup, Equipment, Notes, Schema, Extra fields |
 | Manipulations | **Session**, **Manipulation type**, **Experimental interfaces**, Setup, Equipment, Notes, Schema |
 | Cohorts | **Project**, **Cohort name**, **Subjects**, Description, Tags |
 | Collections | **Project**, **Collection name**, **Sessions**, Description, Tags |
@@ -131,7 +132,7 @@ The **CSV import** tab has three sections: **Projects**, **Subjects** and **Sess
 |---------|-----------|----------------------|
 | **Projects** | **Projects Template** | First |
 | **Subjects** | **Subjects Template**, **Procedures Template**, **Subject Logs Template**, **Cohorts Template** | Subjects, then procedures and subject logs, then cohorts |
-| **Sessions** | **Sessions Template**, **Behaviors Template**, **Data Acquisition Template**, **Manipulations Template**, **Epochs Template**, **Collections Template** | Sessions, then behaviors, data acquisition and manipulations, then epochs and collections |
+| **Sessions** | **Sessions Template**, **Behaviors Template**, **Experimental Interfaces Template**, **Data Acquisition Template**, **Manipulations Template**, **Epochs Template**, **Collections Template** | Sessions, then behaviors and experimental interfaces, then data acquisition and manipulations (which name their interfaces), then epochs and collections |
 
 Breedings and log entries for existing logs are created through batch entry; the CSV tab has no template for them.
 
@@ -155,6 +156,18 @@ Headers follow the pattern `<kind>__<field>`, for example `project__name` or `su
 | Collections | `project__name`, `collection__name`, `collection__sessions` |
 
 A subject without `subject__sex` is imported as Unknown and without `subject__status` as Active. A procedure row creates one procedure; a subject log row adds an entry to the subject's log of that type and creates the log when there is none; a cohort or collection row adds the listed subjects or sessions to an existing cohort or collection of that name in the project.
+
+### Extra fields
+{: .no_toc}
+
+Subjects, procedures, sessions, behaviors and data acquisitions take the values of [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) from columns of their own:
+
+| Column | Holds |
+|--------|-------|
+| `<kind>__extra_field__<key>` | The value of one extra field that the row's project defines for this kind of entry (and, for procedures and data acquisitions, for the row's type), for example `session__extra_field__nTrials` or `subject__extra_field__genotypeConfirmed`. Where you can read two extra fields with the same key, one per project, the second is named with the start of its id as well, such as `subject__extra_field__weight__3f9a2c1b`. |
+| `<kind>__free_form_fields` | The free-form fields as JSON keys and values, for example `{"Room": "B115"}`. The older column name `<kind>__extra_content` is still read. |
+
+The downloadable templates list a column for each of your extra fields, with the right names. A value is read as the extra field's type: a number, an integer, text, yes/no, one of the options of a choice or a date. A column that names no extra field of the row's project, or a value that does not fit the type or the limits, stops the row with an error that names the column to use. Give an extra field either in its own column or as a key in the free-form fields, not in both. Rows for experimental interfaces and specimen procedures take `experimental_interface__…` and `specimen_procedure__…` columns in the same way. Consumable stocks and equipment are not created by the import tool, so there are no columns for their extra fields.
 
 ### How to write values
 {: .no_toc}

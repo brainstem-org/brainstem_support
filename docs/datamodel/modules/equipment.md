@@ -40,6 +40,7 @@ Equipment is the durable apparatus around an experiment. [Hardware devices]({{"d
 | ``Coordinates`` | The item's position and orientation in the selected system. Leave empty when the position is not fixed or not meaningful. |
 | ``Notes`` | Model and serial number, settings, firmware, calibration or known quirks (string; maximum length: 500 characters). |
 | ``Type specific fields`` | Structured details where the equipment type's schema defines them. See the [Equipment types schema]({{"datamodel/schemas/equipment/"|absolute_url}}). |
+| ``Extra fields`` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the setup defines for its equipment, for every type or for some (**Setup fields**), such as the standard fields Serial number, Firmware version, Last calibrated or Calibration due, and any other key and value (**Free-form fields**). They are set up on the setup's page or under **Tools** → **Extra fields**. A key the type already has as a field is refused. |
 
 ## How it fits together
 

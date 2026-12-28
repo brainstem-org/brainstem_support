@@ -16,9 +16,9 @@ nav_order: 3
 
 ## Overview
 
-Every kind of entry has a list view: a table of entries with a search box, filters, configurable columns and bulk actions. Open a list from the left sidebar (for example **Subjects** → **Procedures**). Several entry types also have per-type list pages, for example a list of silicon probe implants only; on these pages every type-specific field is available as a column and the type filter is dropped.
+Every kind of entry has a list view: a table of entries with a search box, filters, configurable columns and bulk actions. The same entries can be shown as a list of labelled values instead of a table, see [Table and list layout](#table-and-list-layout). Open a list from the left sidebar (for example **Subjects** → **Procedures**). Several entry types also have per-type list pages, for example a list of silicon probe implants only; on these pages every type-specific field is available as a column and the type filter is dropped.
 
-Anonymous visitors to the public portal see a reduced list view without filters, sorting, column settings or bulk actions.
+Anonymous visitors to the public portal see a reduced list view without filters, sorting, column settings, exports or bulk actions. They can still switch between the table and the list layout.
 
 ## Toolbar
 
@@ -32,8 +32,9 @@ Above the table you find:
 - **Recover** opens the list of deleted entries you can restore, see [Deleted entries]({{"webinterface/deleted-entries/"|absolute_url}}).
 - **API** opens the same list in the web API.
 - **Templates** (on the procedure list) opens the procedure templates.
-- **Export** downloads the list as a spreadsheet, with its search and filters applied. It is offered on most lists, see [where spreadsheet export is offered]({{"webinterface/exports-and-reports/#spreadsheet"|absolute_url}}).
+- **Export** is a dropdown. **List report (Print / Save as PDF)** opens every entry of the list, with your columns, filters and sort, as a page ready to print; see [List report]({{"webinterface/exports-and-reports/#list-report"|absolute_url}}). **Spreadsheet (CSV, Excel…)** downloads the list as a spreadsheet, with its search and filters applied. It is offered on most lists, see [where spreadsheet export is offered]({{"webinterface/exports-and-reports/#spreadsheet"|absolute_url}}).
 - **Filters** and **Columns** open the dialogs described below. On narrow screens these two buttons are hidden.
+- The two buttons to the right of **Columns**, **Show as table** and **Show as list**, switch the [layout](#table-and-list-layout).
 - The **Created** and **Updated** date filters are shown as tag-style links.
 
 ## Search
@@ -61,6 +62,7 @@ Filters sit in a horizontal toolbar above the table. Each filter is a dropdown w
 | Tags | **Tags** | Only tags present on the listed rows |
 | Planning status | **Status** | **Performed**, **Planned**, **Cancelled**, **Planned or cancelled**; see [Planning]({{"webinterface/planning/"|absolute_url}}) |
 | Active projects | **Active projects** → **Yes** (project list) | Shows your active projects |
+| Extra field | **Number of trials**, **Spike sorting**, **Has a value for** | One filter per [extra field]({{"webinterface/extra-fields/#columns-and-filters"|absolute_url}}) of your projects, by its type: a comparison or a range for numbers and dates, **Yes** / **No** / **Not set** for yes/no, the options and **Not set** for a choice. Grouped under **Extra fields** in the dialog |
 
 Each inline widget has its own ✕ to clear it. The page shows 50 entries per page.
 
@@ -127,9 +129,28 @@ Click **Columns** to open **Manage columns**: "Choose and order the columns show
 - The **Reorder columns** tab lets you drag columns into order or use the move buttons, and hide a column with ✕. The first column is marked **Required** and cannot be hidden or moved.
 - **Restore defaults** returns to the default columns. **Save** reloads the list.
 
-Type-specific fields that have a filter are also offered as columns under **{Entry type} parameters**, for example **Shank length** on consumables. Values with units show as "value unit", lists show three items then "+N more", and empty values show as "—". On per-type list pages every field of the type is a **Type-specific** column, shown by default. An **Extra fields** column shows any extra key: value pairs stored on the entry.
+Type-specific fields that have a filter are also offered as columns under **{Entry type} parameters**, for example **Shank length** on consumables. Values with units show as "value unit", lists show three items then "+N more", and empty values show as "—". On per-type list pages every field of the type is a **Type-specific** column, shown by default.
+
+Lists of entries that carry [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) (sessions, subjects, procedures, data acquisitions and others) offer one column per extra field of your projects under **Extra fields**, headed by its label and unit. The pencil in a cell changes the value without opening the entry. Three more columns summarize them: **Extra fields** shows everything the entry holds, with a pencil that opens it all in one dialog, **Extra fields #** counts the values, and **Free-form fields** shows the keys and values that have no definition. The sessions, subjects and specimen sets lists also offer the extra fields of the entries under them, for example **Behavior: Number of trials** on sessions. **New extra field**, in the dialog, sets up an extra field and shows it as a column.
+
+Catalog lists (consumables, hardware devices, species, strains and behavioral paradigms) offer **RRID** and **External Identifiers** columns under **Identifiers**, and the data storage list offers **Data organization** and **Data protocols**; all four are off until you switch them on.
 
 Your column layout is saved per entry type and per portal. Columns added in later releases stay hidden until you add them. There is no limit to the number of columns.
+
+## Table and list layout
+
+Every list has two layouts. The buttons to the right of **Columns** switch between them:
+
+- **Show as table** (the default) shows one row per entry and one column per field. Long names of linked entries are cut short.
+- **Show as list** shows each entry as a block: its name on a line of its own, then every column you have chosen as "Label: value". Values an entry does not have are left out, and names are written in full.
+
+![The sessions list in the list layout: each session's name, then its columns as labelled values; the column headers have become the Sort by strip.]({{site.baseurl}}/assets/images/screenshots/list-view-list-layout.png){: width="1440" }
+{: .screenshot }
+*The sessions list in the list layout: each session's name, then its columns as labelled values; the column headers have become the Sort by strip.*
+
+Both layouts show the same entries and the same columns, so search, filters, **Columns** and the bulk actions work in either. In the list layout the column headers become a strip of sort links above the entries, one for each column that can be sorted. The list layout suits narrow screens and entries with many columns of which only a few hold a value.
+
+Your choice is saved with your column settings, so each list remembers its own layout. For visitors who are not signed in, the browser remembers it per list.
 
 ## Sorting
 
@@ -157,6 +178,7 @@ Tick the checkboxes of several rows and pick an action from the dropdown (privat
 |--------|-------------|
 | **Export selected entries** | Most entry types, see [Exports and reports]({{"webinterface/exports-and-reports/#batch-exports"|absolute_url}}) |
 | **Delete selected items** | Most entry types |
+| **Set an extra field for the selected {entries}** | Entries that carry extra fields. Gives every ticked entry the same value for one extra field, or clears it; a page says how many entries will change before anything is saved. See [Extra fields]({{"webinterface/extra-fields/#for-many-entries-at-once"|absolute_url}}) |
 | **Assign selected sessions to a project** / **to a collection** / **to a data storage** | Sessions |
 | **Mark selected planned sessions as performed** | Sessions |
 | **Assign selected subjects to a project** / **to a cohort** | Subjects |
@@ -184,7 +206,8 @@ The **Recover** button in the toolbar opens the list of deleted entries of that 
 
 - [Dashboard]({{"webinterface/dashboard/"|absolute_url}}): the other place the active projects switch lives
 - [Single entry view]({{"webinterface/single-entry-view/"|absolute_url}}): the page a row opens
-- [Exports and reports]({{"webinterface/exports-and-reports/"|absolute_url}}): the toolbar **Export** button and **Export selected entries**
+- [Exports and reports]({{"webinterface/exports-and-reports/"|absolute_url}}): the list report and the spreadsheet of the toolbar's **Export** button, and **Export selected entries**
 - [Deleted entries]({{"webinterface/deleted-entries/"|absolute_url}}): the **Recover** button and what **Delete selected items** does
+- [Extra fields]({{"webinterface/extra-fields/"|absolute_url}}): the extra field columns and filters, editing values in the list and **Set an extra field for the selected** entries
 - [Anatomical regions]({{"datamodel/taxonomies/anatomicalregion/"|absolute_url}}): the region trees behind the anatomical region filter
 - [Permissions]({{"datamodel/permissions/"|absolute_url}}): the Member, Contributor, Manager and Owner levels of the **Permissions** filter

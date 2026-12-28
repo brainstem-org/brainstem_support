@@ -23,8 +23,9 @@ BrainSTEM exports your metadata in several forms, from a printable page of one e
 |--------|-------|--------|
 | Print / Save as PDF | Details page **Export** dropdown, batch action | Print-ready page |
 | Download Word | Details page **Export** dropdown, batch action | .docx |
-| Spreadsheet | List toolbar **Export**; **Spreadsheet (CSV, Excel…)** on details pages, change forms and the print page, see [Spreadsheet](#spreadsheet) | CSV, TSV, XLSX, JSON, HTML |
-| Download project data | Project **Export** dropdown | JSON (format 2.1) or Excel workbook |
+| List report | List toolbar **Export** → **List report (Print / Save as PDF)**, see [List report](#list-report) | Print-ready page of the whole list, or .xlsx |
+| Spreadsheet | List toolbar **Export** → **Spreadsheet (CSV, Excel…)**; the same label on details pages, change forms and the print page, see [Spreadsheet](#spreadsheet) | CSV, TSV, XLSX, JSON, HTML |
+| Download project data | Project **Export** dropdown | JSON (format 3.0) or Excel workbook |
 | STAR Methods | Project **Export** dropdown | Preview page or .docx |
 
 Exports are hidden from anonymous visitors on the public portal.
@@ -63,9 +64,33 @@ A spreadsheet export opens the **Export {plural}** page: "Export {plural} fields
 
 | Where | Label | What is exported | Offered for |
 |-------|-------|------------------|-------------|
-| List view toolbar | **Export** | Every entry of the list, with its search and filters applied, not only the current page | Every list of entries: projects, subjects, sessions, collections, cohorts, breedings, specimen sets, specimens, procedures, procedure episodes, data acquisitions, behaviors, manipulations, specimen procedures, experimental interfaces, experimental interface and procedure episode templates, logs, equipment, consumable stocks, personal attributes, consumables, hardware devices, suppliers, journals, publications and the taxonomies. Not on the lists of procedure, data acquisition, manipulation and specimen procedure templates |
+| List view toolbar | **Export** → **Spreadsheet (CSV, Excel…)** | Every entry of the list, with its search and filters applied, not only the current page | Every list of entries: projects, subjects, sessions, collections, cohorts, breedings, specimen sets, specimens, procedures, procedure episodes, data acquisitions, behaviors, manipulations, specimen procedures, experimental interfaces, experimental interface and procedure episode templates, logs, equipment, consumable stocks, personal attributes, consumables, hardware devices, suppliers, journals, publications and the taxonomies. Not on the lists of procedure, data acquisition, manipulation and specimen procedure templates |
 | **Export** dropdown of a details page | **Spreadsheet (CSV, Excel…)** | That entry | Projects, subjects, sessions, collections, cohorts, breedings, specimen sets, specimens, equipment, personal attributes, consumables, hardware devices, suppliers, journals, publications and the taxonomies. Not on the details pages of procedures, data acquisitions, behaviors, manipulations, specimen procedures, experimental interfaces, episodes, logs and consumable stocks |
-| **Export entry** icon of a change form, and the toolbar of an entry's print page | **Spreadsheet (CSV, Excel…)** | That entry | Every kind of entry whose list has **Export** |
+| **Export entry** icon of a change form, and the toolbar of an entry's print page | **Spreadsheet (CSV, Excel…)** | That entry | Every kind of entry whose list offers the spreadsheet |
+
+## List report
+
+A list report is the list written for paper. Printing a list page from the browser gives one screen page of rows, cut to the width of the screen and with long names shortened. The report holds every entry the list matches, with whole names, in the columns you have chosen for the list.
+
+![The Export menu of a list: the list report and the spreadsheet.]({{site.baseurl}}/assets/images/screenshots/list-view-export-menu.png){: width="1385" }
+{: .screenshot }
+*The Export menu of a list: the list report and the spreadsheet.*
+
+In a list view choose **Export** → **List report (Print / Save as PDF)**, or press Ctrl+P (Cmd+P on a Mac): the report opens in a new tab. Signed-in users find it on the lists of the private and the public portal, also on lists that have no spreadsheet export.
+
+- The header names the portal, the kind of entry and the number of entries, with a "Generated {date} · {user}" line.
+- Below it the report states what the list was narrowed to: the search text, every filter in use and **Sorted by**. Without filters it says "No filters".
+- **Columns** in the bar at the top chooses which of your list columns are printed: tick them under **Columns in the report** and click **Update**. When nothing is ticked, the first column, which names the entry, is printed. To print a column that is not in your list, add it with **Columns** in the list view first.
+- **Spreadsheet (.xlsx)** downloads the same table as a workbook.
+- **Print / Save as PDF** opens your browser's print dialog. The page is laid out in landscape, and the type gets smaller as the number of columns grows.
+
+![The list report of a searched subjects list: the search it was narrowed to, the sort order, and every matching subject with whole names; Columns, Spreadsheet (.xlsx) and Print / Save as PDF in the bar at the top.]({{site.baseurl}}/assets/images/screenshots/exports-list-report.png){: width="1440" }
+{: .screenshot }
+*The list report of a searched subjects list: the search it was narrowed to, the sort order, and every matching subject with whole names; Columns, Spreadsheet (.xlsx) and Print / Save as PDF in the bar at the top.*
+
+A report holds 500 rows. A longer list is split into parts: "A report holds 500 rows. Parts: 1 2 3", and the heading reads "Rows 501–1,000 of 1,240 · part 2 of 3". Each part is printed, and downloaded as a workbook, on its own.
+
+The report follows the same rules as the list: it holds only entries you can read, and it applies your [active projects]({{"webinterface/list-view/#active-projects"|absolute_url}}).
 
 ## Batch exports
 

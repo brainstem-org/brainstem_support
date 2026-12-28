@@ -37,6 +37,7 @@ Each behavior records one behavioral assay actually performed, with particular s
 | ``Behavioral assay`` | The lab method performed (**required**). Must reference an existing [behavioral assay]({{"datamodel/personal_attributes/behavioralassay/"|absolute_url}}) where you are at least a Contributor. |
 | ``Order`` | Where this behavior appears among the session's behaviors. Does not imply a start time. |
 | ``Notes`` | What was specific to this occurrence: deviations, technical problems, notable outcomes (string; maximum length: 500 characters). Anything that repeats every run belongs on the assay. |
+| ``Extra fields`` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the session's projects define for behaviors (**Project fields**), such as the standard fields Number of trials, Accuracy or Criterion reached, and any other key and value (**Free-form fields**). A result that every run of the assay produces belongs in an extra field, where it has a column and a filter, not in the notes. |
 
 Behaviors can be linked to [epochs]({{"datamodel/stem/epoch/"|absolute_url}}) of the session.
 

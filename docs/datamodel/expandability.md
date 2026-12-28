@@ -25,10 +25,10 @@ Species, strains, behavioral paradigms, setup types, regulatory authorities, con
 
 Silicon probe and ECoG array designs are imported from reviewed vendor catalogs (Cambridge NeuroTech, NeuroNexus, Neuropixels and others), with their channel layouts drawn as a schematic. Anatomical regions come from the atlases and anatomy ontologies BrainSTEM ships, covering mouse, rat, marmoset, macaque, human, zebrafish, fruit fly and C. elegans, and are not edited by users. The current list is on the [Anatomical references page]({{"datamodel/taxonomies/anatomicalreference/#atlases-in-brainstem"|absolute_url}}).
 
-### Custom fields and tags
+### Extra fields and tags
 {: .no_toc }
 
-Projects, subjects and sessions accept custom key-value fields (**Extra content**), as do specimen sets (**Custom fields**), with text or numeric values, and every entry accepts **tags**, so lab-specific information fits without waiting for a schema change.
+A lab adds its own fields without waiting for a schema change. An [extra field]({{"webinterface/extra-fields/"|absolute_url}}) is set up once for a project, with a label, a key, a type (number, integer, text, yes/no, choice or date), a unit and a description, and from then on every session, subject, procedure, data acquisition or other entry of that kind in the project has an input for it, a column and a filter. Consumable stocks take theirs from their inventory and equipment from its setup. BrainSTEM also keeps a list of **standard fields**, such as Number of trials, Spike sorting or Number of units, that mean the same in every lab that uses them. A single note on one entry goes into its **free-form fields**, a key and a value that can be made an extra field later. Every entry also accepts **tags**, for labels that need no value.
 
 ### Personal attributes and templates
 {: .no_toc }

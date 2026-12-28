@@ -48,6 +48,7 @@ Interfaces are what sessions refer to. [Data acquisitions]({{"datamodel/modules/
 | `Removed at` | Date and time the interface was removed. Leave empty while it is in place. |
 | `Notes` | Notes about the interface (string; maximum length: 500 characters). |
 | `Type specific fields` | Fields that depend on the selected type, such as the channel map of a probe or the core diameter of a fiber. See the [Experimental interface types schema]({{"datamodel/schemas/experimentalinterface/"|absolute_url}}). |
+| `Extra fields` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the projects of the subject or specimen set define for experimental interfaces, for every type or for some (**Project fields**), such as the standard fields Functional, Number of bad channels or Track reconstruction, and any other key and value (**Free-form fields**). A key the type already has as a field is refused. |
 | `Materials` | Ordered list of the [material usages]({{"datamodel/modules/materialusage/"|absolute_url}}) the interface is made of. *See below.* |
 
 {: .important }

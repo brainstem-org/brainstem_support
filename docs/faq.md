@@ -37,7 +37,7 @@ A project holds subjects and sessions and decides who can see them. A cohort is 
 
 ### Can I import my existing spreadsheets?
 
-Yes. The import tool creates subjects, sessions, procedures and other entries from a grid you fill in or a CSV template. See [Import tool]({{site.baseurl}}/webinterface/import-tool/).
+Yes. The import tool creates subjects, sessions, procedures and other entries from a grid you fill in or a CSV template. See [Import tool]({{site.baseurl}}/webinterface/import-tool/). Scripts can do the same through the [batch import]({{site.baseurl}}/api/batch-import/) of the API.
 
 ### My species, strain, probe or device is missing from the lists.
 
@@ -50,6 +50,10 @@ Yes. Deleted entries are kept, and the **Recover** button in the list's toolbar 
 ### Which kind of entry do I use for …?
 
 It depends on what happened: a surgery or injection is a procedure, a weight or health check a subject log, an implanted device an experimental interface, tissue taken out a specimen set, and what was recorded, delivered or done in a session a data acquisition, manipulation or behavior. See [Where do I record it?]({{site.baseurl}}/datamodel/#where-do-i-record-it).
+
+### Can I add a field that BrainSTEM does not have?
+
+Yes. A project can set up extra fields, such as a number of trials or a spike-sorting status, that its sessions, subjects, recordings and other entries then carry. They are checked against their type and can be shown as columns and used as filters. A single note on one entry goes into a free-form field. See [Extra fields]({{site.baseurl}}/webinterface/extra-fields/).
 
 ### Where do my planned sessions go?
 

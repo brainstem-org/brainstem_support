@@ -105,7 +105,7 @@ You are sent back to the application, which is now connected.
 
 The answer lists the projects you can read, *Theta Maze Spatial Learning Study* among them.
 
-3. Look at what the application was given. In Claude, the BrainSTEM entry under **Plugins** shows the **Connector URL** and the tools it offers; on this read-only connection they are the eight **Read-only tools**: `read_reference`, `get_schema`, `query_records`, `get_record`, `search`, `fetch`, `recent_activity` and `export_record`.
+3. Look at what the application was given. In Claude, the BrainSTEM entry under **Plugins** shows the **Connector URL** and the tools it offers; on this read-only connection they are the nine **Read-only tools**: `read_reference`, `get_schema`, `query_records`, `get_record`, `region_descendants`, `search`, `fetch`, `recent_activity` and `export_record`.
 
 The application may ask your permission before it uses a BrainSTEM tool. Both Claude (**Permissions**) and ChatGPT (**Permission**) let you choose when a plugin has to ask. BrainSTEM marks its reading tools as read-only and its writing tools as changing data, so an application can let the first run freely and still ask before the second.
 
@@ -410,7 +410,7 @@ The agent looks up the project, the subject and the probe's interface, asks for 
    ```
    {: .prompt }
 
-   The agent reads the file, looks up species and strain, checks which names exist, and lists every record in the plan. For more than five records it asks a second time. Without AI, the [import tool]({{site.baseurl}}/webinterface/import-tool/) imports the same file with row-by-row checks.
+   The agent reads the file, looks up species and strain, checks which names exist, and lists every record in the plan. For more than five records it asks a second time. Without AI, the [import tool]({{site.baseurl}}/webinterface/import-tool/) imports the same file with row-by-row checks, and the [batch import]({{site.baseurl}}/api/batch-import/) does so from a script.
 
 3. **Convert to NWB.**
 
@@ -522,16 +522,19 @@ The agent runs your code as you would in the terminal and reads the output. A se
 Close the loop, so that the lab can see in BrainSTEM which sessions were analysed and where the results are.
 
 ```text
-For the sessions in sessions.csv that finished, add the tag "spike-sorted" and the extra content fields sorter = "Kilosort 4" and n_units from results.csv.
+For the sessions in sessions.csv that finished, add the tag "spike-sorted", and for their extracellular recordings set the extra fields "Spike sorting" to Done and "Number of units" to the count in results.csv.
 ```
 {: .prompt }
 
-The agent shows one change plan with the current and the new values of each session and, for more than five sessions, asks a second time. This step writes, so it needs the writable MCP connection or a **Read and write** token.
+The agent shows one change plan with the current and the new values of each session and recording and, for more than five records, asks a second time. This step writes, so it needs the writable MCP connection or a **Read and write** token.
+
+**Spike sorting** and **Number of units** are BrainSTEM [standard fields]({{site.baseurl}}/webinterface/extra-fields/#standard-fields) of extracellular recordings. A project uses a standard field once it has been added to it. If the project does not have them yet, BrainSTEM refuses the values and names the extra fields the recording accepts; add the two fields to the project first, on the project's page or under **Tools** → **Extra fields**.
 
 | To record | Use | Then |
 |-----------|-----|------|
 | That a step was done | **Tags**, such as *spike-sorted* or *curated* | Filter the sessions list by tag, or ask "show sessions tagged spike-sorted" |
-| A result or a parameter | **Extra content**: a name with a text or a number, such as `n_units` | Read it back in your scripts from the session's `extra_fields` |
+| A result or a processing status | [**Extra fields**]({{site.baseurl}}/webinterface/extra-fields/) of the project, such as **Number of units** (`nUnits`) and **Spike sorting** (`spikeSorting`) on an extracellular recording. They are checked against their type and can be shown as columns and used as filters | Read it back in your scripts from the record's `extra_fields`, or filter on it, for example `filters={"extra_fields.nUnits.gt": 50}` on data acquisitions |
+| Anything else, such as the sorter you used | **Free-form fields**: a key with a text or a number, without a definition | Read it back from the record's `free_form_fields` |
 | Where published data is | **Repository links**: the repository (DANDI, Zenodo, GitHub and others) and its URL | Shown on the session's page |
 
 BrainSTEM stays the description of the experiment. Keep spike times, traces and figures in your data storage, and record in BrainSTEM that they exist and where.

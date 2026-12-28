@@ -18,7 +18,7 @@ has_toc: false
 
 ## Introduction
 
-A subject is one animal (or planned animal) in the lab: its identity, where it came from, its genetics, lifecycle status and project membership. It is the anchor for everything done in vivo. Flexibility is built in through a rich text description, custom fields (**Extra content**) and tags. Subject-related entries are described through:
+A subject is one animal (or planned animal) in the lab: its identity, where it came from, its genetics, lifecycle status and project membership. It is the anchor for everything done in vivo. Flexibility is built in through a rich text description, [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) and tags. Subject-related entries are described through:
 
 1. [__Procedures__]({{"datamodel/modules/procedure"|absolute_url}}): one-off actions performed on the subject, such as surgeries, implants, injections, drug administrations and endpoints.
 2. [__Procedure episodes__]({{"datamodel/modules/procedureepisode/"|absolute_url}}): the perioperative event that groups related procedures with personnel, licenses, severity and recovery outcome.
@@ -52,7 +52,7 @@ A subject is one animal (or planned animal) in the lab: its identity, where it c
 | `Licenses` | [Licenses]({{"datamodel/personal_attributes/license/"|absolute_url}}) covering work on this animal as a whole. Individual procedures and procedure episodes carry their own licenses too. |
 | `Tags` | Tags for organization and filtering. Shared across all users. |
 | `Subject name used in data storage` | The name of your subject in your local data storage, when it differs from the name above (string; maximum length: 200 characters). |
-| `Extra content` | Custom key-value fields that the standard fields do not cover. Values can be text or numbers. Example: {"Weight": "25g", "Litter": "A3"}. [Schema](https://www.brainstem.org/schemas/Subject/Array.json) |
+| `Extra fields` | Values the built-in fields do not cover, in two parts. **Project fields** has one input per [extra field]({{"webinterface/extra-fields/"|absolute_url}}) the subject's projects set up for subjects, such as the standard fields Genotype confirmed, Histology or Excluded; each is checked against its type and can be a column and a filter in the subjects list. **Free-form fields** takes any other key and value: the key starts with a letter and holds letters, numbers and underscores only, and the value is text, a number or yes/no. Example: {"Litter": "A3"}. [Schema](https://www.brainstem.org/schemas/Subject/Array.json) |
 
 ## Changing species and strain
 

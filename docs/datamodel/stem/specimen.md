@@ -41,6 +41,7 @@ A specimen is not the batch (that is the specimen set), not a live animal (that 
 | `Storage conditions` | Current storage conditions, such as temperature and medium (string; maximum length: 100 characters). |
 | `Termination date and time` | When the item was consumed, discarded, lost or otherwise terminated. |
 | `Notes` | Free-text notes about the item. |
+| `Extra fields` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the specimen set's projects define for specimens, for every type or for some (**Project fields**), such as the standard fields Imaging, Number of labeled cells or Excluded, and any other key and value (**Free-form fields**). [Schema](https://www.brainstem.org/schemas/Specimen/Array.json) |
 | `Type specific fields` | Fields that depend on the selected type, such as the thickness or position of a slice or section. See the [Specimen types schema]({{"datamodel/schemas/specimen/"|absolute_url}}). |
 
 ## Types of specimens

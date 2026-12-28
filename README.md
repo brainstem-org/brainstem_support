@@ -14,7 +14,7 @@ The site is published at [support.brainstem.org](https://support.brainstem.org/)
 | `docs/_includes/` | `datamodel_embed.html` (the focused diagram on model pages). |
 | `scripts/build_reference_docs.py` | Generates the API and schema pages from the server's public reference (`/reference/data/*.json`) and fetches the interactive data model (graph, type summaries, renderer) from it. |
 | `.github/workflows/pages.yml` | Builds the site and deploys it to GitHub Pages on every push to `main` and daily, fetching the interactive data model from the server first (see [Deployment](#deployment)). |
-| `.github/workflows/sync-reference.yml` | Weekly job that regenerates the API and schema pages from production and opens a pull request when they changed. |
+| `.github/workflows/sync-reference.yml` | Job started by hand ("Run workflow") that regenerates the API and schema pages from production and opens a pull request when they changed. |
 | `scripts/screenshots.py` | Takes the documentation's screenshots from a BrainSTEM instance with the demo dataset (`docs/assets/images/screenshots/`). |
 | `docs/assets/images/diagrams/` | Hand-authored SVG illustrations of the data model's concepts. |
 | `AUTHORING.md` | What each kind of page must contain, and how the site is kept in step with the server. |
@@ -31,7 +31,7 @@ python scripts/build_reference_docs.py --server https://www.brainstem.org --clea
 python scripts/build_reference_docs.py --brainstem /path/to/brainstem --clean
 ```
 
-The sync workflow regenerates the pages every Monday and on demand ("Run workflow") and opens a pull request with the diff. The interactive data model is ignored by git; the Pages workflow fetches it at every build.
+The sync workflow regenerates the pages when you start it ("Run workflow", after a BrainSTEM release) and opens a pull request with the pages that changed. The interactive data model is ignored by git; the Pages workflow fetches it at every build.
 
 ## Deployment
 

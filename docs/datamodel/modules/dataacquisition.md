@@ -36,7 +36,8 @@ The signal is linked to what produced it through [experimental interfaces]({{"da
 | ``Experimental interfaces`` | The interfaces the signal was acquired through (**required**; one or more). The choices are the interfaces installed on the session's subjects or specimen sets, limited to interface types that fit the acquisition type. The order you select them in is stored; list them in the order of your channel or stream layout. |
 | ``Setup`` | Form-only filter for the equipment field. Not stored. |
 | ``Equipment`` | Equipment used to acquire the data. Must reference existing [equipment]({{"datamodel/modules/equipment/"|absolute_url}}) in setups where you are at least a Contributor. Example: "Intan RHD2000" |
-| ``Data`` | Type-specific fields covering the file, format and acquisition parameters. See the [Data acquisition types schema]({{"datamodel/schemas/dataacquisition/"|absolute_url}}). For extracellular recordings this includes electrode groups and channel tags for the probe layout. |
+| ``Details`` | Type-specific fields covering the file, format and acquisition parameters; the heading names the type, for example "Details · Extracellular Electrophysiology". See the [Data acquisition types schema]({{"datamodel/schemas/dataacquisition/"|absolute_url}}). The channel-based types include **Electrode groups** and **Channel tags**, edited in the [channel layout editor](#channel-layout-and-import-from-file). |
+| ``Extra fields`` | The [extra fields]({{"webinterface/extra-fields/"|absolute_url}}) the session's projects define for data acquisitions, for every type or for some (**Project fields**), and any other key and value (**Free-form fields**). They are for where the processing of a recording stands and what came out of it, such as the standard fields Spike sorting, Number of units (`nUnits`) or Number of ROIs; how the data was recorded belongs in the details. |
 | ``Order`` | Where this acquisition appears among the session's entries. Does not imply a start time. |
 | ``Image`` | A representative preview, such as a field of view or an example trace. Illustrative only; it is not the dataset. |
 | ``Notes`` | Deviations, quality problems or other context (string; maximum length: 500 characters). |
@@ -106,6 +107,17 @@ See the schema for field details: [Data acquisition types]({{"datamodel/schemas/
 `General time-series`: Continuous time‑dependent data (e.g., neural firing, physiological signals, behavioral readouts) for analyzing temporal patterns and dynamics.
 
 
+## Channel layout and import from file
+
+**Extracellular Electrophysiology**, **Electroencephalography (EEG)**, **Electroneurogram (ENG)** and **General time-series** describe a recording by its channels. Their details hold the same fields: **File name**, **Format**, **Data-type**, **Number of channels**, **Number of samples**, **Sampling rate**, **Least significant bit**, **Electrode groups** and **Channel tags**.
+
+- **Electrode groups** are the sets of channels that belong together, such as the sites of one shank, each with an optional label. A channel belongs to one group.
+- **Channel tags** name channels and electrode groups by their role, such as *Bad*, *Ripple* or *Theta*.
+- Channels are numbered from 0. Electrode groups are numbered from 1, by their position in the list.
+
+On the form these two fields are edited in the channel layout editor, and **Import from file** fills the details from a CellExplorer session file (`.session.mat`), a Neuroscope parameter file (`.xml`) or an Open Ephys recording (`structure.oebin`). The details page shows the layout read-only. See [Channel layout editor]({{"webinterface/channel-layout-editor/"|absolute_url}}) for both.
+
+[CellExplorer]({{"tools/cellexplorer/"|absolute_url}}) can keep these details in step from MATLAB: it sends the recording details and electrode groups of a session to its extracellular data acquisition, and exchanges the channel tags both ways.
 
 ## Permissions
 
