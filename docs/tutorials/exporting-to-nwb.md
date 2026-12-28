@@ -28,8 +28,8 @@ BrainSTEM exports a project, or a single session with everything it touches, as 
 {: .note }
 > You need read access to the project (Member or above). Exports count against a limit of 30 per hour per user.
 
-{: .warning }
-> BrainSTEM now writes export format 3.0, and `brainstem-nwb` 0.1.1 reads format 2.x only: it stops with "export format 3.0 is not supported; this release reads format 2.x". Until a release of the converter reads format 3.0, only export files saved before the change can be converted. See the [converter page]({{site.baseurl}}/tools/brainstem-nwb/) for its current state.
+{: .note }
+> BrainSTEM writes export format 3.0, which needs `brainstem-nwb` 0.2 or newer. Version 0.1.1 stops with "export format 3.0 is not supported; this release reads format 2.x": upgrade with `pip install -U brainstem-nwb`.
 
 ## Step 1: Export the project or session
 
@@ -170,7 +170,8 @@ This adds a `/general/brainstem` group with one table per record kind (projects,
 ## Limitations
 
 - **Metadata only.** No time series, electrode positions, imaging planes, position or video data, or trials. Raw-data conversion is planned.
-- **Export format 2.x required** by version 0.1.1; format 2.1 is needed for regions, publications, suppliers, user names and log entries. Exports of the current BrainSTEM release are format 3.0 and are refused (see the warning at the top).
+- **Export format 2.x or 3.0**, with version 0.2 or newer; format 2.1 or newer is needed for regions, publications, suppliers, user names and log entries.
+- **Extra fields** of sessions and subjects are written into the notes and the subject description. Those of other records are in the manifest and, with the extension output, in its tables.
 - **Experimenter, lab and institution** must come from the configuration file.
 - **Brain-surface coordinate systems and approach angles** are not written as localization points.
 - **Sessions without a start time** get no file.

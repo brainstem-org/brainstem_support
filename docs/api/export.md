@@ -88,7 +88,7 @@ export = client.export_project('<project-id>', 'background', true);
 | 2.2 | Removed the `procedures` and `specimen_procedures` fields of data acquisitions and manipulations. The procedure behind a recording is reached through its interfaces and `modules.procedureinterface`. |
 
 {: .important }
-> A program that reads exports must check `export_info.format_version`. [brainstem-nwb](/tools/brainstem-nwb/) 0.1.1 reads format 2.x and refuses a 3.0 file; see its [limitations](/tools/brainstem-nwb/#limitations).
+> A program that reads exports must check `export_info.format_version`. [brainstem-nwb](/tools/brainstem-nwb/) reads format 3.0 from version 0.2 on; 0.1.1 reads format 2.x and refuses a 3.0 file.
 
 ## What the file does not contain
 

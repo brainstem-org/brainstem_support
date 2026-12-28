@@ -156,7 +156,7 @@ A row that asks for more than the token allows is `blocked` by validation, befor
 
 ## With the Python client
 
-Version 2.3 of the [Python API tool](/tools/python-api-tool/#batch-import) wraps the three endpoints (see its [installation note](/tools/python-api-tool/#installation) while 2.3 is not yet on PyPI):
+Version 2.3 of the [Python API tool](/tools/python-api-tool/#batch-import) wraps the three endpoints:
 
 ```python
 client.import_lookup("subject__strain", "C57", species="Mus musculus")
